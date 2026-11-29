@@ -88,7 +88,6 @@ const title = [
 ];
 const authors = [
   ["Hani AbuSharkh", "Higher Colleges of Technology and", "United Arab Emirates University, Al Ain, UAE", "habusharkh@hct.ac.ae"],
-  ["Rafat Damseh", "United Arab Emirates University", "Al Ain, UAE", "rdamseh@uaeu.ac.ae"],
 ];
 const aw = Math.floor(FULL / authors.length);
 title.push(new Table({
