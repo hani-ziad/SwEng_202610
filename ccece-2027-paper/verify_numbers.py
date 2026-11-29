@@ -572,9 +572,23 @@ check("7-day within .502 (rerun)", .502, float(el["th7_gb_within_mean"]))
 check("calendar cut train 1,803", 1803, float(el["calendar_n_train"]), 0); check("calendar cut test 781", 781, float(el["calendar_n_test"]), 0)
 check("calendar cut date 19 Jan 2018", 1, int(el["calendar_cut_date"] == "2018-01-19"), 0)
 check("1-60 day sprints GB pooled .751", .751, float(el["dur_1_60_gb_pooled"]))
-# reopened-issue audit, seven shared projects (29 Nov 2026)
-ra = pd.read_csv(f"{R}/ccece-2027-paper/reviewer_checks/reopen_audit_7projects.csv", comment="#")
-check("reopen audit 3.7% of commitments", 3.7, 100 * ra.end_mismatch.sum() / ra.pairs.sum(), 0.05)
-check("reopen audit LSST 0.1%", 0.1, float(ra.set_index("project").pct["Lsstcorp Data management"]), 0.05)
-check("reopen audit Apache Mesos 16%", 16, float(ra.set_index("project").pct["Apache Mesos"]), 0.5)
+# replayed resolution history, whole pipeline rerun (29 Nov 2026, reviewer_checks/reopen_rerun.py)
+rr = pd.read_csv(f"{R}/ccece-2027-paper/reviewer_checks/reopen_rerun.csv").set_index(["labels", "check"]).value
+bp = pd.read_csv(f"{R}/ccece-2027-paper/reviewer_checks/reopen_rerun_by_project.csv").set_index("project")
+check("replay: exported run reproduces count .881", .881, rr[("exported", "spill_plan_auc_count")])
+check("replay: exported run reproduces open count .945", .945, rr[("exported", "spill_mid_auc_open_count")])
+check("replay: added completions 3.1% of commitments", 3.1, 100 * (rr[("both", "completed_replayed")] - rr[("both", "completed_exported")]) / rr[("both", "commitments_exported")], 0.05)
+check("replay: LSST 0.1%", 0.1, bp.added_completions_pct["Lsstcorp Data management"], 0.05)
+check("replay: Apache Mesos 14%", 14, bp.added_completions_pct["Apache Mesos"], 0.5)
+check("replay: 107 commitments dropped", 107, rr[("both", "commitments_exported")] - rr[("both", "commitments_replayed")], 0)
+check("replay: 12 spillover labels changed", 12, rr[("both", "sprints_spillover_label_changed")], 0)
+check("replay: 1,690 non-empty sprints", 1690, rr[("both", "sprints_nonempty_both")], 0)
+for k, v in (("spill_plan_auc_count", .854), ("spill_plan_auc_gb", .801), ("spill_plan_gb_minus_count", -.053),
+             ("spill_plan_gb_minus_count_lo", -.091), ("spill_plan_gb_minus_count_hi", -.017), ("spill_mid_auc_open_count", .934),
+             ("spill_mid_auc_gb", .947), ("spill_mid_gb_minus_open", .013), ("spill_mid_gb_minus_open_lo", -.005),
+             ("spill_mid_gb_minus_open_hi", .028), ("late_plan_auc_gb", .747)):
+    check(f"replay: {k}", v, rr[("replayed", k)])
+# pooled training across projects (reviewer_checks/cross_project_chronology.py)
+cc = pd.read_csv(f"{R}/ccece-2027-paper/reviewer_checks/cross_project_chronology.csv").set_index("task")
+check("half the test sprints start before another project's training sprint", 0.5, cc.share["late_closure"], 0.01)
 print("FAILS:", fails)

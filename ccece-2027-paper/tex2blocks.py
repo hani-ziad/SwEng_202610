@@ -87,7 +87,8 @@ def table(env):
     return {"k": "table", "wide": env.startswith("\\begin{table*}"), "num": REF[lab], "cap": inline(cap),
             "rows": cells, "align": tab.group(1)}
 
-for part in re.split(r"(\\begin\{table\*?\}.*?\\end\{table\*?\}|\\begin\{figure\}.*?\\end\{figure\}|\\section\{[^}]*\}|\\subsection\{[^}]*\}|\\label\{[^}]*\})", main, flags=re.S):
+star = None
+for part in re.split(r"(\\begin\{table\*?\}.*?\\end\{table\*?\}|\\begin\{figure\}.*?\\end\{figure\}|\\section\*?\{[^}]*\}|\\subsection\{[^}]*\}|\\label\{[^}]*\})", main, flags=re.S):
     if not part or not part.strip():
         continue
     p = part.strip()
@@ -98,6 +99,8 @@ for part in re.split(r"(\\begin\{table\*?\}.*?\\end\{table\*?\}|\\begin\{figure\
         cap = re.search(r"\\caption\{(.*?)\}\n\\label", p, re.S).group(1)
         lab = re.search(r"\\label\{([^}]+)\}", p).group(1)
         blocks.append({"k": "figure", "file": img.group(2), "width": float(img.group(1) or 1), "num": REF[lab], "cap": inline(cap)})
+    elif p.startswith("\\section*{"):  # unnumbered (Acknowledgment): bold run-in heading on the next paragraph
+        star = p[10:-1]
     elif p.startswith("\\section{"):
         blocks.append({"k": "h1", "text": p[9:-1]})
     elif p.startswith("\\subsection{"):
@@ -108,7 +111,11 @@ for part in re.split(r"(\\begin\{table\*?\}.*?\\end\{table\*?\}|\\begin\{figure\
         for para in re.split(r"\n\s*\n", p):
             para = para.strip().replace("\\balance", "").strip()
             if para:
-                blocks.append({"k": "p", "runs": inline(para)})
+                runs = inline(para)
+                if star:
+                    runs = [{"t": star + ". ", "b": True}] + runs
+                    star = None
+                blocks.append({"k": "p", "runs": runs})
 
 blocks.append({"k": "h1", "text": "References", "nonum": True})
 for m in re.finditer(r"\\bibitem\{(r\d+)\}(.*?)(?=\\bibitem|\\end\{thebibliography\})", bib, re.S):

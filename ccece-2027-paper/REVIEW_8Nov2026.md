@@ -114,3 +114,23 @@ Cut to make room: "The 70% cut is also the most favourable one", the rest of the
 Cut to make room: the sentence pointing to Table II in the introduction, the Hearty et al. clause in Related Work (still cited in Table I), "several sprints are often open at once", and "We ran no hyperparameter search". verify_numbers.py: four more checks.
 
 Not done: label renaming throughout, per-project count tables, dependence-aware bootstrap, external per-project account, weekday row in Table II (no room in 6 pages); "cannot be distinguished" kept, since it already claims no more than an undetected difference.
+
+## Outside review, 29 Nov 2026 (night)
+
+Verdict received: major revision. Applied:
+
+| # | Comment | Change |
+|---|---|---|
+| 1 | Show how correcting resolution dates changes the comparisons | New `reviewer_checks/reopen_rerun.py`: the whole Phase 1-3 pipeline rerun with every TAWOS resolution event replayed (each issue's resolution date answers "resolved at time t?" from its history). Exported run reproduces .881 and .945. Replayed: completions at the planned end +3.1% of commitments (LSST 0.1%, Apache Mesos 13.8%; `reopen_rerun_by_project.csv`), 107 commitments dropped as already resolved at the start, 12 of 1,690 spillover labels change. Planning: count .854 vs GB .801 (diff -.053 [-.091, -.017]); mid-sprint: open count .934 vs GB .947 (+.013 [-.005, .028]); late-closure GB .747. Threats (Reconstruction) and one abstract sentence. The 3.7% figure from the journal rebuild is no longer quoted here. |
+| 2 | Chronology across projects | New `reviewer_checks/cross_project_chronology.py`: 393 of 786 late-closure and 255 of 511 spillover test sprints start before some training sprint of another project. Section III-D now says so, that the calendar cut covers late closure only, and why the count-vs-model finding is conservative (a leak can only help the models). |
+| 3 | "Cannot be distinguished" is not equivalence | Abstract and conclusion now say "no clear difference". |
+| 4 | "Late closure is unaffected" too broad | Now: the label uses the completion stamp, but issue-derived inputs still use resolution dates. |
+| 5 | Retrospective assessment vs predictive leakage | Related work: the end-of-sprint feature "suits a retrospective assessment but would leak the outcome into a warning given before the end"; Obike et al. "do not say whether the split came first"; "we do not claim their results are wrong". IV-H: "mechanisms", not "mistakes". |
+| m1 | "Sections D and D" | Subsection references now print with the section number (III-D, IV-D) everywhere. |
+| m2 | "administrative lags" overstates | "It is also sensitive to short closing lags". |
+| m3 | Table II intervals | Caption says row 2 resamples sprints (projects fixed) and row 8 resamples projects. |
+| m6 | No AI-use statement | Acknowledgment added (Claude wrote and ran the analysis code and drafted and edited the text; the first author set the questions, approved the design and checked every number and reference). |
+
+Cut to stay at 6 pages: the Confluence-free half-threshold numbers and the issues-completed and days-late details (one summary sentence kept), two sentences in the timing-rule paragraph, the GB-determinism note, the LOPO always-late F1 note, GB on non-empty sprints only, "Only 32% of commitments..." in the abstract, the next-working-day label paragraph, the per-project range of late-closure AUC, the group-ablation sentence and the share of sprints open at each checkpoint. verify_numbers.py: the 3.7% checks replaced by 20 replay and chronology checks; FAILS: none.
+
+Not done: m5 (the project rate is already "the project's training late rate"), m7 (clean run from a fresh clone).
