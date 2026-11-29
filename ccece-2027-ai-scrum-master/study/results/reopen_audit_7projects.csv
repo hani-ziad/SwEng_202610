@@ -1,0 +1,11 @@
+# Copied 29 Nov 2026 from journal-ieee-access-2027/results/tawos_all_clean/reopen_by_project.csv (jr/reopen_audit_tawos.py).
+# Commitments of the seven CCECE projects shared with the journal cohort, rebuilt by the journal code; Confluence Cloud is not in that cohort.
+# end_mismatch: resolved by the planned end per the replayed TAWOS resolution events, unfinished per the final resolution date.
+project,pairs,end_mismatch,pct
+Apache Mesos,1549,253,16.33
+Appcelerator Studio,1301,88,6.76
+Atlassian Confluence Server,1050,17,1.62
+Lsstcorp Data management,8866,9,0.1
+Mule,2573,224,8.71
+The Titanium SDK,3393,133,3.92
+Titanium Mobile Platform,1171,6,0.51

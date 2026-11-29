@@ -175,6 +175,12 @@ def expected():
         "chrono same": f"same call on {ch['same_call']} of the {ch['n']} sprints (Cohen's $\\kappa$ {ch['kappa']:.2f})",
         "chrono auc": f"pooled AUC of {ch['auc_M_tv']:.2f} against {ch['auc_M']:.2f}",
     })
+    # added 29 Nov 2026: reopened-issue audit for the seven projects with an unfinished share
+    # (copied from the journal repo's jr/reopen_audit_tawos.py output, see results/reopen_audit_7projects.csv)
+    ra = pd.read_csv(R / "reopen_audit_7projects.csv", comment="#").set_index("project")
+    e["reopen share"] = f"counts {100 * ra.end_mismatch.sum() / ra.pairs.sum():.1f}\\% of commitments as unfinished"
+    e["reopen range"] = (f"from {ra.pct['Lsstcorp Data management']:.1f}\\% in LSST to "
+                         f"{ra.pct['Apache Mesos']:.0f}\\% in Apache Mesos")
     return e
 
 

@@ -99,7 +99,9 @@ def plain(e):
     P("It is one AI model with one prompt. The raters are the same kind of model as the agents, so they may share blind "
       "spots, and no person has settled the cases where they disagreed. The boards have no issue titles or descriptions, which is where an agent might add most. Public Jira also "
       "hides private issues, about a quarter of the issue numbers in these projects, so the boards may be missing some "
-      "work. The study shows the test works and catches both failures. It does not show agents can never add value.")
+      "work. Jira also keeps only the last date an issue was resolved, so an issue finished on time and reopened "
+      "later looks unfinished: that is 3.7% of the committed issues in the seven projects scored for unfinished work "
+      "(16% in Apache Mesos). The study shows the test works and catches both failures. It does not show agents can never add value.")
     d.save(G / "Plain_Explanation.docx")
 
 
@@ -229,6 +231,10 @@ def manual(e):
       "(week-12-method-preliminary-results/sprint-risk-prediction/results/leakage_case_studies.json).")
     B("Hidden issues: a median of 26% of issue numbers since each project's first sprint issue are missing from public "
       "Jira (ccece-2027-paper/reviewer_checks/hidden_issues.csv). Quoted in Limits of the replay.")
+    B("Reopened issues (29 Nov 2026): 3.7% of commitments in the seven projects with an unfinished share were resolved "
+      "by the planned end but have a later final resolution date (LSST 0.1%, Apache Mesos 16%). Source: the journal "
+      "repository's jr/reopen_audit_tawos.py, copied to study/results/reopen_audit_7projects.csv. Quoted in Limits of "
+      "the replay and checked by study.paper_numbers.")
     H("8. Build the PDF")
     P("Paste CCECE_2027_Grounding_AI_Scrum_Master.tex into the Overleaf project \"Grounding the AI Scrum Master - "
       "CCECE 2027\", compile with IEEEtran, check it is at most 6 pages (exactly 6 on 15 Nov, last page references only) with no warnings, and download the PDF into this "

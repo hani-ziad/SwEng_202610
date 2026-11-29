@@ -58,6 +58,8 @@ What the study cannot show: one model with one prompt (the ablation is a single 
 
 **Hidden issues (noted 14 Nov 2026).** Public Jira hides private and deleted issues. Across the eight TAWOS projects a median of 26% of issue numbers since the first sprint issue are missing (`../ccece-2027-paper/reviewer_checks/hidden_issues.csv`), so the boards all arms saw may be incomplete. The paper's Limits of the replay say so.
 
+**Reopened issues (noted 29 Nov 2026).** Jira keeps only each issue's final resolution date. Replaying the resolution events in the TAWOS database (journal repository, `jr/reopen_audit_tawos.py`), 3.7% of commitments in the seven projects with an unfinished share were resolved by the planned end but are counted unfinished (LSST 0.1%, Apache Mesos 16%; `study/results/reopen_audit_7projects.csv`). The paper's Limits of the replay say so.
+
 **From the companion audit (8 Nov 2026).** The model arm's 0.751 is pooled over projects and falls to 0.634 within a project; 40% of late closures are one to three days late, and sprints planned to end on a Friday or weekend close late 57% of the time against 28% otherwise.
 
 ## How to run
