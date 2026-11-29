@@ -15,8 +15,7 @@ Predicting Sprint Outcomes from Reconstructed Jira State: Count Baselines and a 
 
 ## Authors
 1. **Hani AbuSharkh**, Higher Colleges of Technology and United Arab Emirates University, Al Ain, UAE, habusharkh@hct.ac.ae (corresponding and presenting author)
-
-Sole author for now (29 Nov 2026). Co-authors may be added later.
+2. **Salah Bouktif**, United Arab Emirates University, Al Ain, UAE, salahb@uaeu.ac.ae
 
 ## Keywords / Index Terms
 Scrum; sprint analytics; Jira; machine learning; data leakage; baselines
