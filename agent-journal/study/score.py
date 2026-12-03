@@ -51,12 +51,12 @@ def parse(text):
 def load(tag, reqs, pts):
     """Answers count only when given for the exact request text in the request file (req_hash), so answers to an
     older prompt version, such as the first pilot's, are never mixed in."""
-    from study.run import rhash
+    from study.run import is_pilot
     want = dict(zip(reqs.request_id, reqs.hash))
     rows = []
     for l in open(OUTS / tag / "calls.jsonl", encoding="utf-8"):
         c = json.loads(l)
-        if c.get("error") or c.get("req_hash") != want.get(c["request_id"]):
+        if c.get("error") or c.get("req_hash") != want.get(c["request_id"]) or is_pilot(c):
             continue
         rows.append({"request_id": c["request_id"], **(parse(c.get("text")) or {"warn": np.nan, "p_bad": np.nan, "doubt": np.nan}),
                      "tokens_in": c.get("tokens_in"), "tokens_out": c.get("tokens_out"), "usd": c.get("usd")})
@@ -211,7 +211,7 @@ def variant_check(d, pts, n=N_BOOT):
     for p in sorted(OUTS.glob("*/variant_calls.jsonl")):
         for l in open(p, encoding="utf-8"):
             c = json.loads(l)
-            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]):
+            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]) and not is_pilot(c):
                 vrows.append({"model_tag": p.parent.name, "request_id": c["request_id"], **(parse(c.get("text")) or {"warn": np.nan})})
     if not vrows:
         return None

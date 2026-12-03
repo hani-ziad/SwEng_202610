@@ -49,6 +49,12 @@ KEYS = {"anthropic": "STUDY_ANTHROPIC_KEY", "openai": "STUDY_OPENAI_KEY", "googl
         "openrouter": "STUDY_OPENROUTER_KEY"}
 
 
+def is_pilot(c):
+    """Pilot answers never count for the full grid (plan, rule 1). Calls before this flag existed (Opus, 4 Dec 2026)
+    were pilot calls exactly when they were not sent in a batch."""
+    return c["pilot"] if "pilot" in c else "batch" not in c
+
+
 def rhash(r):
     """Fingerprint of the exact text sent; an answer counts only for the request text it was given."""
     import hashlib
@@ -162,7 +168,7 @@ def run_batch(a, m, todo, log, spent):
             res = post(API, _hdr(), body, timeout=600)
             state.append({"id": res["id"], "status": res.get("processing_status", "in_progress"),
                           "submitted": datetime.now(timezone.utc).isoformat(), "custom_ids": [r["request_id"] for r in part],
-                          "req_hash": {r["request_id"]: rhash(r) for r in part},
+                          "req_hash": {r["request_id"]: rhash(r) for r in part}, "pilot": a.pilot,
                           "est_usd": round(sum(cost(r) for r in part), 2)})
             state_file.write_text(json.dumps(state, indent=1))
             print(f"Sent batch {res['id']}: {len(part)} requests, about ${state[-1]['est_usd']:.2f}", flush=True)
@@ -182,7 +188,7 @@ def run_batch(a, m, todo, log, spent):
                 with urllib.request.urlopen(req, timeout=600) as resp, open(log, "a", encoding="utf-8") as f:
                     for line in resp:
                         x = json.loads(line)
-                        rec = {"request_id": x["custom_id"], "req_hash": b.get("req_hash", {}).get(x["custom_id"]),
+                        rec = {"request_id": x["custom_id"], "req_hash": b.get("req_hash", {}).get(x["custom_id"]), "pilot": b.get("pilot", False),
                                "model_tag": a.model, "model_requested": m["id"], "time": b["submitted"], "batch": b["id"]}
                         res = x["result"]
                         if res["type"] == "succeeded":
@@ -236,7 +242,7 @@ def main():
     if log.exists():
         for l in open(log):
             c = json.loads(l)
-            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]):
+            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]) and is_pilot(c) == a.pilot:
                 done.add(c["request_id"])
             spent += c.get("usd") or 0.0
     todo = [r for r in reqs if r["request_id"] not in done]
@@ -250,7 +256,7 @@ def main():
     def one(r):
         if state["stop"]:
             return
-        rec = {"request_id": r["request_id"], "req_hash": rhash(r), "model_tag": a.model, "model_requested": m["id"],
+        rec = {"request_id": r["request_id"], "req_hash": rhash(r), "pilot": a.pilot, "model_tag": a.model, "model_requested": m["id"],
                "time": datetime.now(timezone.utc).isoformat()}
         t0 = time.time()
         for attempt in range(6):
