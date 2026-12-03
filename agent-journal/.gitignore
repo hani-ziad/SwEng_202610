@@ -5,4 +5,6 @@ study/data/redhat/issue_text_frame.csv
 study/data/redhat/boards.jsonl
 study/requests/requests.jsonl.gz
 study/requests/probe.jsonl.gz
+study/requests/variant.jsonl.gz
+study/data/masked_terms.csv
 __pycache__/

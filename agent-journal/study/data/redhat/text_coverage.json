@@ -1,8 +1,8 @@
 {
-  "pairs": 2556,
-  "pairs_with_text": 2554,
-  "pairs_text_replayed": 1346,
-  "issues_missing_from_pull": 2,
-  "pulled": "2026-12-03T20:38:28.954Z",
-  "median_characters": 700.5
+  "pairs": 6016,
+  "pairs_with_text": 6011,
+  "pairs_text_replayed": 3251,
+  "issues_missing_from_pull": 5,
+  "pulled": "part 1 2026-12-03T20:38Z; part 2 2026-12-03T20:55:10.086Z",
+  "median_characters": 647.0
 }

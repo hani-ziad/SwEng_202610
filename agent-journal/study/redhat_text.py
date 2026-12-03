@@ -1,7 +1,7 @@
 """Red Hat issue text as it stood at each sampled sprint's start (step 7, Red Hat).
 
-Input: study/data/redhat/redhat_text_pull.json.gz, pulled on 4 Dec 2026 (00:38 Dubai) from Red Hat's public Jira
-(redhat.atlassian.net, no login) for the 2,072 committed issues of the 150 sampled sprints (2 no longer visible):
+Input: study/data/redhat/redhat_text_pull.json.gz, pulled on 4 Dec 2026 in two parts (00:38 and 00:55 Dubai) from Red Hat's public Jira
+(redhat.atlassian.net, no login) for the committed issues of the 300 sampled sprints (3 no longer visible):
 summary, description, created and resolution dates, and every summary and description change, each text cut to
 800 characters (study/redhat_pull.js, run in the browser on redhat.atlassian.net).
 Rule, the same as the journal's TAWOS rule (jr/text_features.py): text at t0 is the To value of the last change

@@ -2,8 +2,8 @@
 
 Two datasets, both from the journal repository (time-ordered split, nonempty sprints):
   tawos    300 test sprints (last 30% of each project's sprints), at most 20 per project, then a random draw.
-  redhat   150 test sprints that started on or after 1 July 2026, after the training data of the LLMs
-           tested, at most 20 per project, then a random draw. Issue text comes from study/redhat_text.py.
+  redhat   300 test sprints that started on or after 1 July 2026, after the training data of the LLMs
+           tested, at most 40 per project, then a random draw. Issue text comes from study/redhat_text.py.
 Nothing here looks at an LLM. Every random choice uses SEED, fixed before any run.
 
   Outcome   more than two thirds of the committed issues unresolved at the planned end (carry_ratio > 2/3).
@@ -53,11 +53,11 @@ from jr.run import IN_SETS, PLAN_SETS, youden  # noqa: E402
 from phase2.models import feature_columns, make_classifier  # noqa: E402
 
 SEED = 2027
-CAP = 20
+CAP = {"tawos": 20, "redhat": 40}  # Red Hat has fewer projects, so a higher cap gives the same 300 sprints
 CUT = 2 / 3
 DATASETS = {  # name: (journal frame folder, sample size, earliest start date of a sampled sprint)
     "tawos": ("tawos_all_clean", 300, None),
-    "redhat": ("redhat_clean", 150, "2026-07-01"),
+    "redhat": ("redhat_clean", 300, "2026-07-01"),
 }
 FEATURES = {"start": PLAN_SETS["strict+new"], "half": IN_SETS["ours"]}
 HEADLINE = {
@@ -117,7 +117,7 @@ def main():
         pool = pool[["sprint_id", "project"]]
         rng = np.random.default_rng(SEED)
         capped = pool.groupby("project", group_keys=False).apply(
-            lambda g: g.sample(min(len(g), CAP), random_state=int(rng.integers(1 << 31))))
+            lambda g: g.sample(min(len(g), CAP[name]), random_state=int(rng.integers(1 << 31))))
         chosen = capped.sample(min(n, len(capped)), random_state=SEED).sprint_id.tolist()
         info = {"dataset": name, "seed": SEED, "since": since, "pool_test_sprints": len(pool),
                 "pool_after_cap": len(capped), "sampled": len(chosen), "outcome": "carry_ratio > 2/3", "levels": {}}

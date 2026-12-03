@@ -1,6 +1,6 @@
 # The multi-LLM agent study in plain words
 
-Updated 4 December 2026 (version 2).
+Updated 4 December 2026 (version 3).
 
 ## The idea
 
@@ -14,7 +14,7 @@ At the sprint's planned end, more than two thirds of the issues the team committ
 
 ## The boards
 
-We took 300 real sprints from 26 open-source projects (the TAWOS dataset), all from the later part of each project's history, so the models never trained on them. We added 150 sprints from Red Hat's public Jira that started between July and October 2026. These are newer than anything the LLMs were trained on, so the LLMs cannot have seen them before. We show each sprint twice: on day 0, and at halfway. The board shows what a Scrum Master would see then: the team's last few sprints, the committed issues with their story points, how old they are, and their titles and descriptions. At halfway it also shows which issues are already resolved. We hide project names, issue keys, people and dates.
+We took 300 real sprints from 26 open-source projects (the TAWOS dataset), all from the later part of each project's history, so the models never trained on them. We added 300 sprints from Red Hat's public Jira that started between July and October 2026. These are newer than anything the LLMs were trained on, so the LLMs cannot have seen them before. We show each sprint twice: on day 0, and at halfway. The board shows what a Scrum Master would see then: the team's last few sprints, the committed issues with their story points, how old they are, and their titles and descriptions. At halfway it also shows which issues are already resolved. We hide project names, issue keys, people and dates.
 
 ## The three models
 
@@ -40,8 +40,12 @@ The assistant sees each board four ways: with no model, with the good model, wit
 
 TAWOS has been public since 2022, so an LLM may remember it. We test this: each LLM sees the start of 100 issues from each dataset and must guess the project and finish the text. The Red Hat issues are too new to be remembered, so they show what "never seen" looks like. If an LLM does much better on TAWOS, it remembers it, and we check that the results hold without those sprints.
 
+We hide project names, but the project can still be guessed from what the work is about: a simple text program guessed it for 7 in 10 TAWOS boards. Hiding more words hardly helped. Knowing the project is not the same as knowing how a sprint ended, though, so we test that directly: if an LLM remembered TAWOS, it would do better on TAWOS than on the brand-new Red Hat sprints.
+
+We also ask the same question in a second wording on part of the sprints, to check that the answers do not depend on how we phrased it.
+
 ## What is done and what is next
 
-Done: the sprints from both datasets, the three models, the boards, the questions (10,800 per LLM plus 200 memory questions), the program that sends them, and the program that will score the answers, tested on made-up answers. Nothing has been sent to any LLM yet.
+Done: the sprints from both datasets, the three models, the boards, the questions (14,400 per LLM, plus 800 in the second wording and 200 memory questions), the program that sends them, and the program that will score the answers, tested on made-up answers. Nothing has been sent to any LLM yet.
 
 Next: Hani approves the plan, gets the API keys, and runs a small pilot (160 questions, about $1.50). Then the full runs on four LLMs, then two colleagues rate a sample of the warnings.

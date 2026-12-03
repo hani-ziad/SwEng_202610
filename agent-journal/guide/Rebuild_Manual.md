@@ -1,6 +1,6 @@
 # Rebuild manual: multi-LLM agent study
 
-Every step to rebuild the study by hand. Updated 4 December 2026 (version 2: Red Hat, three fault types, memory probe).
+Every step to rebuild the study by hand. Updated 4 December 2026 (version 3: Red Hat 300 sprints, three fault types, memory probe, wording and identifiability checks).
 
 ## 1. What you need
 
@@ -13,7 +13,7 @@ Every step to rebuild the study by hand. Updated 4 December 2026 (version 2: Red
 
 1. For each dataset take the journal's planning frame (nonempty sprints) and its halfway checkpoint frame: TAWOS `tawos_all_clean`, Red Hat `redhat_clean`.
 2. Keep sprints in the test part of both (the last 30% of each project's sprints, by start date). Red Hat: only sprints that started on or after 1 July 2026.
-3. From each project keep at most 20 at random, then draw 300 (TAWOS) or 150 (Red Hat) at random (seed 2027).
+3. From each project keep at most 20 (TAWOS) or 40 (Red Hat) at random, then draw 300 sprints from each dataset at random (seed 2027).
 4. Outcome: more than two thirds of the committed issues unresolved at the planned end (`carry_ratio > 2/3`).
 5. Time-ordered check: split each project's training sprints by start date, oldest 70% and newest 30%. Fit on the oldest part, score the newest part: that AUC is the one shown on the board, and Youden's J on those scores gives the alarm threshold. Then refit on all training sprints and score the sample.
    - good: gradient boosting (depth 3, rate 0.05, 200 rounds), journal features `strict+new` at the start and `ours` at halfway, plus project;
@@ -25,18 +25,22 @@ Run: `python -m study.sample`. Output: `study/data/<dataset>/points.csv`, `study
 
 ## 2b. Red Hat issue text (`study/redhat_pull.js`, `study/redhat_text.py`)
 
-1. List the committed issue ids of the 150 Red Hat sprints (command in the comment at the top of `redhat_pull.js`).
-2. Open https://redhat.atlassian.net in a browser (no login), open the console, paste `redhat_pull.js` with the ids, and wait until `window.__RH.done` is true (about 5 minutes for 2,072 issues).
+1. List the committed issue ids of the 300 Red Hat sprints (command in the comment at the top of `redhat_pull.js`). We pulled them in two parts on 4 Dec 2026 (the first 150 sprints, then the issues of the added 150) and merged them into one file.
+2. Open https://redhat.atlassian.net in a browser (no login), open the console, paste `redhat_pull.js` with the ids, and wait until `window.__RH.done` is true (about 5 to 10 minutes per 2,000 issues).
 3. Run the export lines at the end of the file: it downloads `redhat_text_pull.json.gz` (texts cut to 800 characters). Put it in `study/data/redhat/`.
 4. `python -m study.redhat_text`: each issue's title and description at the sprint start (the To value of the last change at or before the start; else the From value of the first later change; else the current text).
 
 ## 3. The boards and requests (`study/build.py`)
 
-For each of the 900 points (600 TAWOS, 300 Red Hat) write the board: plan, team record, scope, progress (halfway only), then each committed issue in random order with resolved or open (halfway only: Jira resolution date at or before the checkpoint; TAWOS from `tawos_issue.csv`, Red Hat from the journal's pull), story points at the start, age, earlier sprints, and title plus description at the start, masked (product and organisation names, issue keys, people, links, versions, dates) and cut to 300 characters. At most 30 issues. Issue type, priority and assignee are left out because only their final values exist.
+For each of the 1,200 points (600 per dataset) write the board: plan, team record, scope, progress (halfway only), then each committed issue in random order with resolved or open (halfway only: Jira resolution date at or before the checkpoint; TAWOS from `tawos_issue.csv`, Red Hat from the journal's pull), story points at the start, age, earlier sprints, and title plus description at the start, masked (product and organisation names, issue keys, people, links, versions, dates; the extra masking of project-specific words in `project_terms()` is used only by the identifiability check) and cut to 300 characters. At most 30 issues. Issue type, priority and assignee are left out because only their final values exist.
 
 Each board goes out four times per run: L (board only) and G_good, G_weak, G_faulty (board plus one model line). Three runs. The system prompt is in the code (`SYSTEM`).
 
-Run: `python -m study.build`. Output: `study/data/<dataset>/boards.jsonl`, `study/requests/requests.jsonl.gz` (10,800 lines), `study/requests/manifest.json`.
+Run: `python -m study.build`. Output: `study/data/<dataset>/boards.jsonl`, `study/requests/requests.jsonl.gz` (14,400 lines), `study/requests/variant.jsonl.gz` (800 lines: the second wording, 100 sprints per dataset, G_good and G_faulty, run 1), `study/requests/manifest.json`.
+
+## 3c. Identifiability check (`study/identify.py`)
+
+A text classifier (TF-IDF of words and word pairs, logistic regression, 5-fold cross-validation grouped by sprint) names the project of each committed issue from raw, name-masked and project-term-masked text; a board's guess is the most common guess among its issues. `python -m study.identify` writes `study/results/identifiability.csv`.
 
 ## 3b. Memory probe (`study/probe.py`)
 
@@ -46,12 +50,12 @@ Run: `python -m study.build`. Output: `study/data/<dataset>/boards.jsonl`, `stud
 
 1. Put the exact model id for each vendor in `study/models.json` (find it with `python -m study.run --list <vendor>`). Check the prices there against the vendor's page.
 2. Pilot: `python -m study.run --model opus --pilot` (20 boards per dataset, run 1, 160 calls).
-3. Full run: `python -m study.run --model opus --max-usd 100`, then `--set probe`. It can be stopped and started again; finished calls are skipped.
+3. Full run: `python -m study.run --model opus --max-usd 150`, then `--set variant` and `--set probe`. It can be stopped and started again; finished calls are skipped.
 4. Every call is in `study/outputs/<tag>/calls.jsonl`.
 
 ## 5. The results (`study/score.py`)
 
-`python -m study.probe score`, then `python -m study.score` reads every log, parses each answer, and writes `study/results/summary.csv` (each LLM, arm and checkpoint), `hypotheses.csv` (H1 to H5 with intervals, per dataset), `hypotheses_excluding_recognised.csv` (the same without sprints whose probed issue the LLM recognised), `model_baselines.csv` and `parse.csv`. Intervals: 2,000 bootstrap resamples of sprints within project. `python -m study.score --selftest` runs the same code on made-up answers with known effects, to show it finds them.
+`python -m study.probe score`, then `python -m study.score` reads every log, parses each answer, and writes `study/results/summary.csv` (each LLM, arm and checkpoint), `hypotheses.csv` (H1 to H5 with intervals, per dataset), `hypotheses_excluding_recognised.csv` (the same without sprints whose probed issue the LLM recognised), `prompt_variant.csv` (wording check), `model_baselines.csv` and `parse.csv`. Intervals: 2,000 bootstrap resamples of sprints within project. `python -m study.score --selftest` runs the same code on made-up answers with known effects, to show it finds them.
 
 ## 6. Optional: comments
 

@@ -11,6 +11,7 @@ Models are listed in study/models.json (tag, vendor, exact model id, temperature
     python -m study.run --model opus --pilot             pilot: 20 boards per dataset x 4 arms, run 1 (160 calls)
     python -m study.run --model opus                     the full grid for that model (10,800 calls)
     python -m study.run --model opus --set probe         the memory probe (200 calls)
+    python -m study.run --model opus --set variant       the prompt-wording check (800 calls)
     python -m study.run --model opus --max-usd 40        stop when the estimated spend passes 40 dollars
 
 Safe to stop and restart: requests already answered are skipped. Every call is written to
@@ -35,7 +36,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SETS = {"main": (HERE / "requests" / "requests.jsonl.gz", "calls.jsonl"),
-        "probe": (HERE / "requests" / "probe.jsonl.gz", "probe_calls.jsonl")}
+        "probe": (HERE / "requests" / "probe.jsonl.gz", "probe_calls.jsonl"),
+        "variant": (HERE / "requests" / "variant.jsonl.gz", "variant_calls.jsonl")}
 OUTS = HERE / "outputs"
 MAX_TOKENS = 500
 PILOT_BOARDS = 20  # per dataset

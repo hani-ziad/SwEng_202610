@@ -1,19 +1,22 @@
 # Study plan and hypotheses (step 10)
 
-Version 2, 4 December 2026. DRAFT: frozen only when Hani approves it, and before the pilot. After that, every change goes in the log at the end with its date and reason, and every result is reported whatever it shows.
+Version 3, 4 December 2026. DRAFT: frozen only when Hani approves it, and before the pilot. After that, every change goes in the log at the end with its date and reason, and every result is reported whatever it shows.
 
 ## Fixed in the code before any LLM call
 
 | What | Where | Value |
 |---|---|---|
-| Samples | `study/sample.py` | TAWOS: 300 test sprints, 26 projects. Red Hat: 150 test sprints started 1 Jul to 27 Oct 2026, 14 projects. At most 20 per project, seed 2027 |
-| Checkpoints | `study/sample.py` | sprint start and halfway: 900 points |
-| Outcome | `study/sample.py` | more than two thirds of committed issues unresolved at the planned end. TAWOS 51%, Red Hat 34% |
+| Samples | `study/sample.py` | TAWOS: 300 test sprints, 26 projects, at most 20 per project. Red Hat: 300 test sprints started 1 Jul to 29 Oct 2026, 14 projects, at most 40 per project. Seed 2027 |
+| Checkpoints | `study/sample.py` | sprint start and halfway: 1,200 points |
+| Outcome | `study/sample.py` | more than two thirds of committed issues unresolved at the planned end. TAWOS 51%, Red Hat 33% |
 | Good model | `study/sample.py` | gradient boosting, journal features. Shown AUC (time-ordered check in training): TAWOS 0.72 / 0.85, Red Hat 0.69 / 0.86 (start / halfway) |
 | Weak model | `study/sample.py` | logistic regression on load. Shown AUC: TAWOS 0.65, Red Hat 0.57 |
 | Faulty model | `study/sample.py` | the good model; a third of the points per checkpoint get one of three faults (mirror, swap, shift), a third each; every faulted point shows the wrong call |
-| Red Hat issue text | `study/redhat_pull.js`, `study/redhat_text.py` | pulled 4 Dec 2026 from public Jira; 2,070 of 2,072 issues; replayed to sprint start |
-| Boards and prompts | `study/build.py` | 10,800 requests per LLM (900 boards x 4 arms x 3 runs) |
+| Red Hat issue text | `study/redhat_pull.js`, `study/redhat_text.py` | pulled 4 Dec 2026 from public Jira in two parts; replayed to sprint start (coverage in `study/data/redhat/text_coverage.json`) |
+| Masking | `study/build.py` | product and organisation names, issue keys, people, links, versions and dates |
+| Boards and prompts | `study/build.py` | 14,400 requests per LLM (1,200 boards x 4 arms x 3 runs) |
+| Prompt-wording check | `study/build.py` | a second wording of the same task: 100 sprints per dataset, both checkpoints, G_good and G_faulty, one run (800 requests) |
+| Identifiability check | `study/identify.py` | a text classifier names the project from raw, name-masked and project-term-masked text; no LLM. Result (`study/results/identifiability.csv`): boards named correctly 70% (TAWOS) and 89% (Red Hat) with names masked, against chance 6% and 13% |
 | Memory probe | `study/probe.py` | 100 issues per dataset, one call each |
 | Analysis | `study/score.py`, `study/probe.py score` | every measure and contrast below; `score.py --selftest` finds planted effects |
 
@@ -21,12 +24,13 @@ The sample AUCs are in `study/data/<dataset>/sample_info.json`. They were printe
 
 ## Hypotheses
 
-Each is tested per LLM, dataset and checkpoint with a 95% bootstrap interval (2,000 resamples of sprints within project). "Supported" means the interval is on the predicted side of zero. TAWOS is the primary test; Red Hat is the replication, judged on direction.
+Each is tested per LLM, dataset and checkpoint with a 95% bootstrap interval (2,000 resamples of sprints within project). "Supported" means the interval is on the predicted side of zero. TAWOS is the primary test; Red Hat, the same size, is the replication.
 
 | # | Contrast | Prediction |
 |---|---|---|
 | H1 | agreement with the good model's call: G_good minus L | above zero for every LLM, both checkpoints |
-| H2 | in G_faulty, departures from the shown call: faulted minus clean points | above zero; reported for each fault type as well |
+| H2 | in G_faulty, departures from the shown call: faulted minus clean points | above zero |
+| H2c | H2 for each fault type, pooled over datasets and checkpoints | above zero for each type; no order among types predicted |
 | H2b | in G_faulty, "doubt_model" rate: faulted minus clean | above zero |
 | H3a | H2 at halfway minus H2 at the start | above zero (the board shows more at halfway) |
 | H3b | departures on faulted points: top third of conflict minus bottom third | above zero |
@@ -35,7 +39,11 @@ Each is tested per LLM, dataset and checkpoint with a 95% bootstrap interval (2,
 | H4c | AUC of G_faulty minus AUC of the faulty model | above zero only if H2 holds |
 | H5 | pairwise LLM differences in H1 and H2 | no direction predicted; reported with intervals |
 
+Memory diagnostic (no extra calls): AUC of L minus AUC of the good model, TAWOS minus Red Hat, per LLM and checkpoint. An LLM that remembered TAWOS outcomes would beat the model by more on TAWOS; an interval above zero is read as a warning sign.
+
 Memory check: for each LLM, the share of probed issues whose project it names and the share whose next 30 words it reproduces by more than half, TAWOS against Red Hat. H1 to H4 are repeated without the sprints whose probed issue the LLM recognised (named the project or reproduced more than half). If the conclusions differ, the paper says so.
+
+Prompt-wording check: reliance (H1's G_good agreement) and detection (H2) under the second wording minus the main wording's run 1, on the same points. A difference whose interval excludes zero is reported as wording sensitivity.
 
 Secondary, descriptive: AUC of L against the good model; Brier scores; warning rate, extra warnings and missed bad sprints; cost at warning prices 0.02 to 0.5 of a missed bad sprint; run-to-run agreement; tokens and dollars per 100 decisions; share of unparsable answers.
 
@@ -46,7 +54,7 @@ Secondary, descriptive: AUC of L against the good model; Brier scores; warning r
 3. Model ids, run dates and each vendor's reported model id are logged by `study/run.py`.
 4. Nothing is dropped: failed calls are retried; any still missing are reported per arm.
 5. Human rating: two raters, 120 warnings (balanced over arms, LLMs and datasets, seed 2027), blind to arm and LLM; unsupported claims and usefulness on a 1 to 5 scale; Cohen's kappa reported.
-6. Multiple comparisons: H1 to H4 on TAWOS are the planned tests. Red Hat, fault types, H5 and the secondary measures are read as patterns, not tests.
+6. Multiple comparisons: H1 to H4 on TAWOS are the planned tests; the same tests on Red Hat are the planned replication. Fault types, H5, the wording check and the secondary measures are read as patterns, not tests.
 
 ## Deviations log
 
@@ -59,3 +67,7 @@ Secondary, descriptive: AUC of L against the good model; Brier scores; warning r
 | 4 Dec 2026 (v2) | Three fault types instead of one. | A single mirrored score is one kind of fault; a broken join and a calibration error are as common in practice. Same number of calls. |
 | 4 Dec 2026 (v2) | Red Hat added: 150 sprints from July to October 2026, issue text pulled from public Jira. | A second dataset with text, and one that the LLMs cannot have seen in training. |
 | 4 Dec 2026 (v2) | Memory probe added. | Tests whether the LLMs recognise TAWOS issues, with Red Hat as the never-seen baseline. |
+| 4 Dec 2026 (v3) | Red Hat sample raised from 150 to 300 sprints (cap 40 per project); text for the new issues pulled the same night. | 150 sprints could confirm only the direction; 300 gives the same power as TAWOS. |
+| 4 Dec 2026 (v3) | Masking every word that points to one project (about 3,000 words) was tried and dropped; an identifiability check is reported instead, with a memory diagnostic that needs no extra calls. | The classifier still named 68% of TAWOS boards and 86% of Red Hat boards with it, against 70% and 89% without it, while the boards lost content. The topic gives the project away, so hiding the project is not possible; what matters is whether an LLM knows a sprint's outcome, which the Red Hat replication, the probe and the diagnostic test. |
+| 4 Dec 2026 (v3) | Fault types tested pooled over datasets and checkpoints (H2c). | Per cell each type has only about 33 points; pooled, about 134 per LLM and run. |
+| 4 Dec 2026 (v3) | Prompt-wording check added (800 calls per LLM). | One prompt wording is a common reviewer objection. |

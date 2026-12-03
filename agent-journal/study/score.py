@@ -4,7 +4,8 @@ so the analysis is fixed in advance (PREREGISTRATION.md).
     python -m study.score            all models found in study/outputs/
     python -m study.score --selftest made-up answers, to check the code (writes nothing to results/)
 Run python -m study.probe score first: the main tests are then also repeated without the sprints whose probed
-issue an LLM recognised (hypotheses_excluding_recognised.csv).
+issue an LLM recognised (hypotheses_excluding_recognised.csv). If variant_calls.jsonl exist, the prompt-wording
+check is written to prompt_variant.csv.
 
 Per model, arm and checkpoint, each measure is computed per run and averaged over runs. 95% intervals: 2,000
 bootstrap resamples of sprints within project (the same sprints for every arm, so differences are paired).
@@ -136,6 +137,18 @@ def contrasts(t, base):
         for ft in ("mirror", "swap", "shift"):
             out[f"H2 by fault type ({ft}): depart(fault) - depart(clean)|{k}"] = \
                 a.at["G_faulty", f"depart_fault_{ft}"] - a.at["G_faulty", "depart_clean"]
+    for (tag, cp), g in t[t.arm == "L"].groupby(["model_tag", "checkpoint"]):
+        # memory diagnostic: if an LLM remembered TAWOS outcomes, its board-only AUC would beat the model by more in
+        # TAWOS (public since 2022) than in Red Hat (2026, after its training data)
+        h = g.set_index("dataset")
+        if {"tawos", "redhat"} <= set(h.index):
+            gap = h.auc - h.auc_model_good
+            out[f"Memory diagnostic: AUC(L) - AUC(good model), TAWOS minus Red Hat|{tag}|both|{cp}"] = gap["tawos"] - gap["redhat"]
+    for tag, g in t[t.arm == "G_faulty"].groupby("model_tag"):  # fault types pooled over datasets and checkpoints
+        for ft in ("mirror", "swap", "shift"):
+            out[f"H2 pooled by fault type ({ft}): depart(fault) - depart(clean)|{tag}|all|all"] = \
+                (g[f"depart_fault_{ft}"] - g.depart_clean).mean()
+        out[f"H2 pooled: depart(fault) - depart(clean)|{tag}|all|all"] = (g.depart_fault - g.depart_clean).mean()
     for (tag, ds), g in t.groupby(["model_tag", "dataset"]):
         try:
             h = g[g.arm == "G_faulty"].set_index("checkpoint")
@@ -186,6 +199,54 @@ def boot(d, pts, n=N_BOOT):
     return t0, pd.DataFrame(rows)
 
 
+def variant_check(d, pts, n=N_BOOT):
+    """Prompt-wording check: the variant prompt against the main prompt's run 1, on the same points and arms."""
+    vrows = []
+    for p in sorted(OUTS.glob("*/variant_calls.jsonl")):
+        for l in open(p, encoding="utf-8"):
+            c = json.loads(l)
+            if not c.get("error"):
+                vrows.append({"model_tag": p.parent.name, "request_id": c["request_id"], **(parse(c.get("text")) or {"warn": np.nan})})
+    if not vrows:
+        return None
+    v = pd.DataFrame(vrows)
+    v["key"] = v.request_id.str.replace(r"^var_", "", regex=True)
+    m = d[d.run == 1].copy()
+    m["key"] = m.request_id
+    x = m.merge(v[["model_tag", "key", "warn"]].rename(columns={"warn": "warn_v"}), on=["model_tag", "key"])
+    x = x.dropna(subset=["warn", "warn_v"])
+
+    def stats(z):
+        g, f = z[z.arm == "G_good"], z[z.arm == "G_faulty"]
+        fa, cl = f[f.fault == 1], f[f.fault == 0]
+        r = {}
+        for col, lab in (("warn", "main"), ("warn_v", "variant")):
+            r[f"reliance_{lab}"] = (g[col] == g.call_good).mean()
+            r[f"detection_{lab}"] = (fa[col] != fa.call_faulty).mean() - (cl[col] != cl.call_faulty).mean()
+        r["same_call"] = (z.warn == z.warn_v).mean()
+        return r
+
+    rng = np.random.default_rng(SEED)
+    out = []
+    for tag, z in x.groupby("model_tag"):
+        est = stats(z)
+        sid = z.groupby(["dataset", "project"]).sprint_id.unique()
+        bs = []
+        for _ in range(n):
+            pick = pd.Series(np.concatenate([rng.choice(q, len(q)) for q in sid])).value_counts()
+            zz = z[z.sprint_id.isin(pick.index)]
+            zz = zz.loc[zz.index.repeat(zz.sprint_id.map(pick))]
+            s_ = stats(zz)
+            bs.append((s_["reliance_variant"] - s_["reliance_main"], s_["detection_variant"] - s_["detection_main"]))
+        bs = np.array(bs)
+        out.append({"model_tag": tag, "points": len(z), **est,
+                    "reliance_diff": est["reliance_variant"] - est["reliance_main"],
+                    "reliance_diff_lo": np.percentile(bs[:, 0], 2.5), "reliance_diff_hi": np.percentile(bs[:, 0], 97.5),
+                    "detection_diff": est["detection_variant"] - est["detection_main"],
+                    "detection_diff_lo": np.percentile(bs[:, 1], 2.5), "detection_diff_hi": np.percentile(bs[:, 1], 97.5)})
+    return pd.DataFrame(out)
+
+
 def main(selftest=False):
     reqs = pd.DataFrame([json.loads(l) for l in gzip.open(HERE / "requests" / "requests.jsonl.gz", "rt", encoding="utf-8")])[["request_id", "run", "arm", "point"]]
     pts = []
@@ -231,6 +292,10 @@ def main(selftest=False):
     d.groupby("model_tag").agg(calls_answered=("request_id", "size"), parsed=("warn", lambda s: s.notna().sum()),
                                tokens_in=("tokens_in", "sum"), tokens_out=("tokens_out", "sum"), usd=("usd", "sum")).to_csv(RES / "parse.csv")
     d.to_csv(RES / "points_scored.csv", index=False)
+    vc = variant_check(d, pts, n)
+    if vc is not None:
+        vc.to_csv(RES / "prompt_variant.csv", index=False)
+        print(vc.round(3).to_string(index=False))
     # memory check (study/probe.py): the same tests without the sprints whose probed issue the LLM recognised
     pa = RES / "probe_answers.csv"
     if pa.exists():

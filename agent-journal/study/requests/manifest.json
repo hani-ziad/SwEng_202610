@@ -1,5 +1,5 @@
 {
-  "prompt_version": "v2 (4 Dec 2026, two datasets, three fault types; draft until the plan is frozen)",
+  "prompt_version": "v3 (4 Dec 2026, two datasets of 300 sprints, three fault types; draft until the plan is frozen)",
   "arms": [
     "L",
     "G_good",
@@ -21,16 +21,17 @@
       "chars_per_board_max": 10600
     },
     "redhat": {
-      "boards": 300,
-      "boards_truncated": 52,
-      "halfway_done_matches_frame": 150,
-      "halfway_boards": 150,
-      "halfway_committed_matches_frame": 150,
-      "issue_lines_without_text": 4,
-      "chars_per_board_median": 4054.0,
+      "boards": 600,
+      "boards_truncated": 116,
+      "halfway_done_matches_frame": 300,
+      "halfway_boards": 300,
+      "halfway_committed_matches_frame": 300,
+      "issue_lines_without_text": 10,
+      "chars_per_board_median": 4347.5,
       "chars_per_board_max": 11084
     }
   },
-  "requests": 10800,
-  "sha256_requests_text": "94b7c64045e9012a73e015326469048d200d33745d026e359ab4d621c478d976"
+  "requests": 14400,
+  "variant_requests": 800,
+  "sha256_requests_text": "bb6065cc3ee44267717f8d7e693967f88561f817477fc4238923e965e768df13"
 }

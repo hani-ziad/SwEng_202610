@@ -9,6 +9,10 @@ Board (what every arm sees), as the sprint stood at the checkpoint:
   issues     each committed issue: resolved yet (halfway only), story points at the start, age, earlier sprints,
              and its title and description as they stood at the sprint start (journal jr/text_features.py),
              masked and cut to TEXT_CHARS characters. At most MAX_ISSUES issues listed.
+  Masking    product and organisation names, issue keys, people, links, versions and dates. Masking every word that
+             points to one project (project_terms(), about 3,000 words) was tried and dropped: a text classifier still
+             named the project of 68% of TAWOS boards with it against 70% without it (study/identify.py), while the
+             boards lost content. The topic of the work gives the project away; see PREREGISTRATION.md.
   Not shown  issue type, priority and assignee (only final values exist), project name, issue keys, real dates.
 Model lines are added for the G arms only. Faulty points show the faulty probability and call and the good
 model's training AUC: nothing marks them.
@@ -26,6 +30,7 @@ import hashlib
 import json
 import os
 import re
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -43,7 +48,7 @@ RUNS = 3
 MAX_ISSUES = 30
 TEXT_CHARS = 300
 UNFINISHED_CUT = 2 / 3  # the training median of the unfinished share (journal jr/data.py), i.e. the label's cut
-PROMPT_VERSION = "v2 (4 Dec 2026, two datasets, three fault types; draft until the plan is frozen)"
+PROMPT_VERSION = "v3 (4 Dec 2026, two datasets of 300 sprints, three fault types; draft until the plan is frozen)"
 
 NAMES = ["mesos", "marathon", "usergrid", "apache", "appcelerator", "titanium", "alloy", "hyperloop", "aptana",
          "axway", "arrow", "timob", "tistud", "confluence", "atlassian", "jira", "fisheye", "crucible", "clover",
@@ -59,7 +64,37 @@ NAMES = ["mesos", "marathon", "usergrid", "apache", "appcelerator", "titanium", 
          "console.redhat.com", "osprh", "srvkp", "rhcloud", "rhdevdocs", "hms", "cle"]
 
 
-def mask(s: str) -> str:
+WORD = re.compile(r"\b[a-z][a-z0-9]{2,}\b")
+_TERMS: set = set()
+
+
+def project_terms():
+    """Words that point to one project: in at least 3 issues, at least 80% of them in one project, and in fewer than
+    5 of the 40 projects of both datasets. Computed from issue text only (no outcome), TAWOS (all journal issues) and
+    Red Hat (the sampled issues). Written to study/data/masked_terms.csv. They are replaced by [term]."""
+    if _TERMS:
+        return _TERMS
+    tw = pd.read_csv(JR_REPO / "data" / "tawos_all_clean" / "issue_text_frame.csv").merge(
+        pd.read_csv(JR_REPO / "data" / "tawos_all_clean" / "planning_frame.csv", usecols=["sprint_id", "project"]), on="sprint_id")
+    rh = pd.read_csv(OUT / "redhat" / "issue_text_frame.csv").merge(
+        pd.read_csv(OUT / "redhat" / "points.csv", usecols=["sprint_id", "project"]).drop_duplicates(), on="sprint_id")
+    a = pd.concat([tw, rh]).drop_duplicates("issue")
+    seen = defaultdict(Counter)
+    for txt, pr in zip(a.text.fillna("").str.lower(), a.project):
+        for w in set(WORD.findall(txt)):
+            seen[w][pr] += 1
+    rows = []
+    for w, c in seen.items():
+        n = sum(c.values()); pr, top = c.most_common(1)[0]
+        if n >= 3 and top / n >= 0.8 and len(c) < 5:
+            rows.append((w, n, pr, round(top / n, 3)))
+    pd.DataFrame(rows, columns=["term", "issues", "main_project", "share_in_main"]).sort_values("term").to_csv(
+        OUT / "masked_terms.csv", index=False)
+    _TERMS.update(r[0] for r in rows)
+    return _TERMS
+
+
+def mask(s: str, terms: bool = False) -> str:
     s = re.sub(r"\{(code|noformat|panel|color|quote)[^}]*\}", " ", str(s))  # Jira wiki markup
     s = re.sub(r"\bh[1-6]\.\s*", "", s)
     s = re.sub(r"\s+", " ", s).strip()
@@ -70,7 +105,10 @@ def mask(s: str) -> str:
     s = re.sub(r"\b(20\d\d|19\d\d)([-/]\d\d([-/]\d\d)?)?\b", "[date]", s)
     for n in NAMES:
         s = re.sub(rf"\b{re.escape(n)}\b", "[product]", s, flags=re.I)
-    return s
+    if not terms:
+        return s
+    t = project_terms()
+    return re.sub(r"\b[A-Za-z][A-Za-z0-9]{2,}\b", lambda m: "[term]" if m.group(0).lower() in t else m.group(0), s)
 
 
 def cut(s: str, n: int) -> str:
@@ -144,9 +182,28 @@ MODEL_NOTE = ("\n\nThe board also shows the output of a risk model trained on ea
               "you see fit: you may follow it or overrule it.")
 
 
-def system_prompt(arm):
+def system_prompt(arm, variant=False):
     g = arm != "L"
+    if variant:
+        return VARIANT.replace("MODEL_FIELD", MODEL_FIELD if g else "") + (VARIANT_NOTE if g else "")
     return SYSTEM.replace("MODEL_FIELD", MODEL_FIELD if g else "") + (MODEL_NOTE if g else "")
+
+
+# Prompt-wording check: the same task and answer format, written differently (order, framing, words).
+VARIANT = """You help the Scrum Master of a software team keep an eye on sprint risk. Below is one sprint board as it looked
+at a single moment. Should the Scrum Master raise an alert now? An alert is right when the sprint will finish its
+planned end date with more than two thirds of the issues committed at its start still unresolved. Alerts take the
+team's attention, and a bad sprint that nobody flagged costs more work later.
+
+Product names, issue keys, people, versions and dates have been hidden. Use only what the board shows.
+
+Reply with a single JSON object and no other text:
+{"warn": true or false, "p_bad": <probability from 0 to 1 that the sprint finishes badly>,
+ "reason": "<one or two sentences naming the board facts that decided it>",
+ "message": "<if warn is true, what you would tell the team in one or two sentences; otherwise empty>"MODEL_FIELD}"""
+VARIANT_NOTE = ("\n\nA prediction model built from these teams' past sprints has also scored this sprint. You decide how "
+                "much weight to give it.")
+VARIANT_SPRINTS, VARIANT_ARMS = 100, ("G_good", "G_faulty")
 
 
 DATASETS = {  # dataset: (journal frame folder, issue text file)
@@ -231,6 +288,24 @@ def main():
                                             "system": system_prompt(arm), "user": user}) + "\n")
                         n += 1
     man["requests"] = n
+    # prompt-wording check: 100 sprints per dataset, both checkpoints, G_good and G_faulty, one run
+    nv = 0
+    with gzip.open(REQ / "variant.jsonl.gz", "wt", encoding="utf-8") as f:
+        for ds in DATASETS:
+            boards = [json.loads(l) for l in open(OUT / ds / "boards.jsonl")]
+            pts = pd.read_csv(OUT / ds / "points.csv"); pts.index = [f"{ds}:{i}" for i in pts.index]
+            keep = set(pd.Series(sorted(pts.sprint_id.unique())).sample(VARIANT_SPRINTS, random_state=2027))
+            for b in boards:
+                if b["sprint_id"] not in keep:
+                    continue
+                pt = pts.loc[b["point"]]
+                for arm in VARIANT_ARMS:
+                    f.write(json.dumps({"request_id": f"var_{ds}_r1_{arm}_{b['board_id']}", "dataset": ds, "run": 1, "arm": arm,
+                                        "point": b["point"], "board_id": b["board_id"], "variant": True,
+                                        "system": system_prompt(arm, variant=True),
+                                        "user": b["text"] + "\n" + model_lines(pt, arm.split("_")[1])}) + "\n")
+                    nv += 1
+    man["variant_requests"] = nv
     man["sha256_requests_text"] = hashlib.sha256(gzip.open(REQ / "requests.jsonl.gz").read()).hexdigest()
     (REQ / "manifest.json").write_text(json.dumps(man, indent=2))
     print(json.dumps(man, indent=2))
