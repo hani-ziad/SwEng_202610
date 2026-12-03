@@ -50,11 +50,12 @@ Secondary, descriptive: AUC of L against the good model; Brier scores; warning r
 ## Rules
 
 1. Pilot first: 20 boards per dataset, run 1, all four arms, one LLM (160 calls). The pilot checks the prompt, parsing and cost only. Its answers are not used in any test, and the pilot boards stay in the full run.
-2. If more than 5% of an LLM's answers cannot be parsed, the prompt may be fixed once, for all LLMs, and logged here.
-3. Model ids, run dates and each vendor's reported model id are logged by `study/run.py`.
-4. Nothing is dropped: failed calls are retried; any still missing are reported per arm.
-5. Human rating: two raters, 120 warnings (balanced over arms, LLMs and datasets, seed 2027), blind to arm and LLM; unsupported claims and usefulness on a 1 to 5 scale; Cohen's kappa reported.
-6. Multiple comparisons: H1 to H4 on TAWOS are the planned tests; the same tests on Red Hat are the planned replication. Fault types, H5, the wording check and the secondary measures are read as patterns, not tests.
+2. LLMs are run one vendor at a time, Claude first (Opus 5.5, then Sonnet 5.5), the others after. This plan is frozen before the first full Claude run, and the later LLMs get exactly the same requests (`study/requests/manifest.json` gives the SHA-256). Looking at the Claude results changes nothing in the design; any change after that goes in the log and is applied to every LLM.
+3. If more than 5% of an LLM's answers cannot be parsed, the prompt may be fixed once, for all LLMs, and logged here.
+4. Model ids, run dates and each vendor's reported model id are logged by `study/run.py`.
+5. Nothing is dropped: failed calls are retried; any still missing are reported per arm.
+6. Human rating: two raters, 120 warnings (balanced over arms, LLMs and datasets, seed 2027), blind to arm and LLM; unsupported claims and usefulness on a 1 to 5 scale; Cohen's kappa reported.
+7. Multiple comparisons: H1 to H4 on TAWOS are the planned tests; the same tests on Red Hat are the planned replication. Fault types, H5, the wording check and the secondary measures are read as patterns, not tests.
 
 ## Deviations log
 
