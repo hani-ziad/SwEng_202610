@@ -50,7 +50,7 @@ A text classifier (TF-IDF of words and word pairs, logistic regression, 5-fold c
 
 1. Put the exact model id for each vendor in `study/models.json` (find it with `python -m study.run --list <vendor>`). Check the prices there against the vendor's page.
 2. Pilot: `python -m study.run --model opus --pilot` (20 boards per dataset, run 1, 160 calls).
-3. Full run: `python -m study.run --model opus --max-usd 150`, then `--set variant` and `--set probe`. It can be stopped and started again; finished calls are skipped.
+3. Full run: `python -m study.run --model opus --batch --max-usd 95` (Claude models: batch mode, half price, answers within 24 hours; rerun the same command to keep waiting, to send what the cap held back, or to resend errors). Then `--set variant` and `--set probe` the same way. GPT, Gemini and the open model run without `--batch`. It can be stopped and started again; finished calls are skipped.
 4. Every call is in `study/outputs/<tag>/calls.jsonl`.
 
 ## 5. The results (`study/score.py`)

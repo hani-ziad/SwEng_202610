@@ -1,6 +1,8 @@
 # Study plan and hypotheses (step 10)
 
-Version 3, 4 December 2026. DRAFT: frozen only when Hani approves it, and before the pilot. After that, every change goes in the log at the end with its date and reason, and every result is reported whatever it shows.
+Version 3. **FROZEN on 4 December 2026 at 01:27 (Dubai), approved by Hani AbuSharkh, before any LLM call.** From now on every change goes in the deviations log with its date and reason, applies to every LLM, and every result is reported whatever it shows.
+
+Frozen state: code at commit abf09de (repository SwEng_202610, folder agent-journal). SHA-256 of the uncompressed request files: main `bb6065cc3ee44267717f8d7e693967f88561f817477fc4238923e965e768df13` (14,400 requests), wording check `0e36aba74f58379a2862f78a07e3ea8ecd20bc64a21cbb5c06938b13e5102c95` (800), memory probe `5ca411d704ac9fdd57f704114ade7d74c00bc68c5e33d660fd0f725ed6195409` (200). Changes to how requests are sent (batch mode, retries) do not change any request and are not deviations.
 
 ## Fixed in the code before any LLM call
 

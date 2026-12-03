@@ -1,6 +1,6 @@
 # Study design: does an LLM assistant notice when a sprint-risk model is wrong?
 
-Draft for Hani, 4 December 2026 (version 3, after two strict self-reviews the same night). Nothing has been sent to any LLM. The samples, models, boards, run script and analysis code are built (`study/`). When Hani approves it, it is frozen with the hypotheses in `PREREGISTRATION.md` before the pilot.
+Version 3, 4 December 2026, after two strict self-reviews the same night. Nothing has been sent to any LLM. The samples, models, boards, run script and analysis code are built (`study/`). Approved and frozen by Hani on 4 December 2026 (01:27 Dubai), with the hypotheses in `PREREGISTRATION.md`.
 
 ## Question
 

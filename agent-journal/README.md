@@ -33,7 +33,7 @@ python -m study.identify                   # identifiability check, about 4 minu
 python -m study.score --selftest           # checks the analysis code on made-up answers
 python -m study.run --list anthropic       # model ids your key can use
 python -m study.run --model opus --pilot   # pilot: 160 calls, about $1.50
-python -m study.run --model opus           # full grid: 14,400 calls
+python -m study.run --model opus --batch --max-usd 95   # full grid, Claude batch mode (half price): 14,400 calls
 python -m study.run --model opus --set variant   # prompt-wording check: 800 calls
 python -m study.run --model opus --set probe
 python -m study.probe score                # memory check
@@ -46,4 +46,4 @@ Steps 1 and 6 to 10 are built; nothing has been sent to any LLM. Two strict self
 
 Samples: TAWOS 300 sprints, 26 projects, 51% bad; Red Hat 300 sprints, 14 projects, 33% bad. Model AUC on the samples (start / halfway): good 0.70 / 0.87 (TAWOS) and 0.71 / 0.86 (Red Hat); weak 0.53 and 0.49; faulty 0.50 / 0.70 and 0.58 / 0.67. Halfway resolved counts on the boards match the journal frames on all 600 sprints.
 
-Waiting for Hani: approve `DESIGN.md` and `PREREGISTRATION.md` (tell Dr Salah about the Red Hat set, the three fault types and the memory checks); API keys (step 4); exact model ids in `study/models.json`; optionally run `07_comments.sql`.
+**Plan frozen on 4 December 2026 (01:27 Dubai), approved by Hani** (see the top of `PREREGISTRATION.md` for the commit and request hashes). Run order: Claude first (Opus, Sonnet, Haiku, batch mode, paid from the Max plan's monthly API credit), then GPT, Gemini and the open model. API keys are read from `STUDY_ANTHROPIC_KEY`, `STUDY_OPENAI_KEY`, `STUDY_GEMINI_KEY`, `STUDY_OPENROUTER_KEY`.

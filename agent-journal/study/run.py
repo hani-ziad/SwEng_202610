@@ -14,6 +14,8 @@ Models are listed in study/models.json (tag, vendor, exact model id, temperature
     python -m study.run --model opus --set probe         the memory probe (200 calls)
     python -m study.run --model opus --set variant       the prompt-wording check (800 calls)
     python -m study.run --model opus --max-usd 40        stop when the estimated spend passes 40 dollars
+    python -m study.run --model opus --batch --max-usd 95   Claude batch mode: half price, answers within 24 hours;
+                                                         rerun the same command to keep waiting or to send the rest
 
 Safe to stop and restart: requests already answered are skipped. Every call is written to
 study/outputs/<tag>/calls.jsonl (probe: probe_calls.jsonl): request id, the exact model id the vendor reports, time, seconds, input and
@@ -113,11 +115,94 @@ def list_models(vendor):
     print("\n".join(ids))
 
 
+BATCH_CHUNK = 4000          # requests per Anthropic batch (limit: 100,000 or 256 MB)
+BATCH_DISCOUNT = 0.5        # Anthropic batch price: half the standard rate
+EST_OUT_TOKENS = 250        # output tokens per call assumed when checking a batch against --max-usd
+API = "https://api.anthropic.com/v1/messages/batches"
+
+
+def _hdr():
+    return {"x-api-key": key("anthropic"), "anthropic-version": "2023-06-01"}
+
+
+def run_batch(a, m, todo, log, spent):
+    """Anthropic Message Batches: half price, answers within 24 hours (usually under one hour).
+    Safe to stop and rerun the same command: batches already sent are tracked in batches_<set>.json and only polled."""
+    if m["vendor"] != "anthropic":
+        sys.exit("--batch is for the Claude models only so far; run the others without --batch.")
+    state_file = log.parent / f"batches_{a.set}.json"
+    state = json.loads(state_file.read_text()) if state_file.exists() else []
+    pending_ids = {cid for b in state if b["status"] != "ended" for cid in b["custom_ids"]}
+    send = [r for r in todo if r["request_id"] not in pending_ids]
+    if send:
+        rate_in, rate_out = m["usd_in"] * BATCH_DISCOUNT, m["usd_out"] * BATCH_DISCOUNT
+        cost = lambda r: ((len(r["system"]) + len(r["user"])) / 3.8 * rate_in + EST_OUT_TOKENS * rate_out) / 1e6
+        if a.max_usd is not None:
+            room, keep = a.max_usd - spent - sum(b["est_usd"] for b in state if b["status"] != "ended"), []
+            for r in send:  # requests are ordered run 1, then run 2, then run 3, so a cut keeps whole runs first
+                if room - cost(r) < 0:
+                    break
+                room -= cost(r); keep.append(r)
+            if len(keep) < len(send):
+                print(f"Spending cap: sending {len(keep)} of {len(send)} requests now; rerun later for the rest.")
+            send = keep
+        for i in range(0, len(send), BATCH_CHUNK):
+            part = send[i:i + BATCH_CHUNK]
+            body = {"requests": [{"custom_id": r["request_id"], "params": {
+                "model": m["id"], "max_tokens": MAX_TOKENS, "system": r["system"],
+                "messages": [{"role": "user", "content": r["user"]}],
+                **({"temperature": m["temperature"]} if m.get("temperature") is not None else {})}} for r in part]}
+            res = post(API, _hdr(), body, timeout=600)
+            state.append({"id": res["id"], "status": res.get("processing_status", "in_progress"),
+                          "submitted": datetime.now(timezone.utc).isoformat(), "custom_ids": [r["request_id"] for r in part],
+                          "est_usd": round(sum(cost(r) for r in part), 2)})
+            state_file.write_text(json.dumps(state, indent=1))
+            print(f"Sent batch {res['id']}: {len(part)} requests, about ${state[-1]['est_usd']:.2f}", flush=True)
+    waiting = [b for b in state if b["status"] != "ended"]
+    if not waiting:
+        print("Nothing waiting.")
+    while waiting:
+        for b in waiting:
+            info = get(f"{API}/{b['id']}", _hdr())
+            b["status"] = info["processing_status"]
+            c = info.get("request_counts", {})
+            print(f"  batch {b['id']}: {b['status']}, done {c.get('succeeded', 0)}, errors {c.get('errored', 0)}, "
+                  f"still running {c.get('processing', 0)}", flush=True)
+            if b["status"] == "ended":
+                req = urllib.request.Request(info["results_url"], headers=_hdr())
+                n_ok = 0
+                with urllib.request.urlopen(req, timeout=600) as resp, open(log, "a", encoding="utf-8") as f:
+                    for line in resp:
+                        x = json.loads(line)
+                        rec = {"request_id": x["custom_id"], "model_tag": a.model, "model_requested": m["id"],
+                               "time": b["submitted"], "batch": b["id"]}
+                        res = x["result"]
+                        if res["type"] == "succeeded":
+                            msg = res["message"]; u = msg["usage"]
+                            usd = (u["input_tokens"] * m["usd_in"] + u["output_tokens"] * m["usd_out"]) * BATCH_DISCOUNT / 1e6
+                            rec.update(model_reported=msg.get("model"), tokens_in=u["input_tokens"], tokens_out=u["output_tokens"],
+                                       usd=round(usd, 6), error=None,
+                                       text="".join(c_.get("text", "") for c_ in msg.get("content", []) if c_.get("type") == "text"))
+                            n_ok += 1
+                        else:
+                            rec.update(error=f"batch {res['type']}: {json.dumps(res.get('error', ''))[:300]}")
+                        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                print(f"  batch {b['id']} saved: {n_ok} answers", flush=True)
+            state_file.write_text(json.dumps(state, indent=1))
+        waiting = [b for b in state if b["status"] != "ended"]
+        if waiting:
+            time.sleep(60)
+    calls = [json.loads(l) for l in open(log)] if log.exists() else []
+    print(f"Finished. Calls logged: {len(calls)}, with errors: {sum(1 for c in calls if c.get('error'))}. "
+          f"Spent (estimate): ${sum(c.get('usd') or 0 for c in calls):.2f}. Rerun the same command to resend any errors.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model"); ap.add_argument("--list"); ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--max-usd", type=float, default=None); ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--set", choices=sorted(SETS), default="main")
+    ap.add_argument("--batch", action="store_true", help="Claude only: half price, answers within 24 hours")
     a = ap.parse_args()
     if a.list:
         return list_models(a.list)
@@ -148,6 +233,8 @@ def main():
     todo = [r for r in reqs if r["request_id"] not in done]
     print(f"{a.model}: {len(reqs)} requests, {len(done & {r['request_id'] for r in reqs})} already done, "
           f"{len(todo)} to send. Spent so far (estimate): ${spent:.2f}", flush=True)
+    if a.batch:
+        return run_batch(a, m, todo, log, spent)
     lock = threading.Lock()
     state = {"spent": spent, "n": 0, "stop": False}
 
