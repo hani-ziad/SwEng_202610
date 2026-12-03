@@ -123,7 +123,8 @@ def list_models(vendor):
 
 BATCH_CHUNK = 4000          # requests per Anthropic batch (limit: 100,000 or 256 MB)
 BATCH_DISCOUNT = 0.5        # Anthropic batch price: half the standard rate
-EST_OUT_TOKENS = 250        # output tokens per call assumed when checking a batch against --max-usd
+EST_OUT_TOKENS = 330        # output tokens per call assumed for --max-usd (Opus pilot 2, 4 Dec 2026: mean 325)
+CHARS_PER_TOKEN = 2.3       # request characters per input token (Opus pilot 2: TAWOS 1,755 tokens, Red Hat 2,770)
 API = "https://api.anthropic.com/v1/messages/batches"
 
 
@@ -142,7 +143,7 @@ def run_batch(a, m, todo, log, spent):
     send = [r for r in todo if r["request_id"] not in pending_ids]
     if send:
         rate_in, rate_out = m["usd_in"] * BATCH_DISCOUNT, m["usd_out"] * BATCH_DISCOUNT
-        cost = lambda r: ((len(r["system"]) + len(r["user"])) / 3.8 * rate_in + EST_OUT_TOKENS * rate_out) / 1e6
+        cost = lambda r: ((len(r["system"]) + len(r["user"])) / CHARS_PER_TOKEN * rate_in + EST_OUT_TOKENS * rate_out) / 1e6
         if a.max_usd is not None:
             room, keep = a.max_usd - spent - sum(b["est_usd"] for b in state if b["status"] != "ended"), []
             for r in send:  # requests are ordered run 1, then run 2, then run 3, so a cut keeps whole runs first
