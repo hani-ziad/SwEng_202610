@@ -1,0 +1,68 @@
+\documentclass[10pt,a4paper,landscape]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.6cm]{geometry}
+\usepackage{helvet}\renewcommand{\familydefault}{\sfdefault}
+\usepackage{array,booktabs,xcolor,colortbl,longtable}
+\definecolor{me}{HTML}{E6F0FB}\definecolor{you}{HTML}{FFF4E0}\definecolor{done}{HTML}{EAF6EC}
+\setlength{\parindent}{0pt}\pagestyle{empty}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+{\LARGE\bfseries Multi-LLM agent journal paper: work plan}\\[2pt]
+{\small Hani AbuSharkh. Saved 4 December 2026. Question: when the risk model is wrong, does the AI assistant notice, and does that depend on which LLM it is?}
+
+\medskip
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{}r L{7.2cm} L{2.2cm} L{8.6cm} L{4.2cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Step} & \textbf{Who} & \textbf{Notes} & \textbf{Status (4 Dec 2026)}\\
+\midrule
+\endhead
+1 & Write the one-page study design & Claude & Question, arms, sample size, hypotheses & Not started\\
+\rowcolor{done}2 & Agree the design with Dr Salah & Hani & He should approve before anything is built & Done (Hani, 4 Dec)\\
+\rowcolor{done}3 & Choose the target journal & Hani & IEEE journal & Decided: IEEE; exact journal to confirm\\
+\rowcolor{you}4 & Get API keys and a budget for three or four vendors & Hani & Anthropic, OpenAI, Google and one open model. See page 2 & In progress\\
+\rowcolor{you}5 & Find two human raters & Hani & Colleagues with Scrum experience & Two people in mind\\
+\rowcolor{me}6 & Enlarge the sample to a few hundred sprints & Claude & From the journal's TAWOS and Red Hat data & Not started\\
+\rowcolor{me}7 & Add issue descriptions and comments to the boards & Claude & Replayed to the checkpoint, names masked & Not started\\
+\rowcolor{me}8 & Build the risk model at three quality levels & Claude & Good, weak and deliberately wrong & Not started\\
+\rowcolor{me}9 & Write the run script & Claude & Fixed temperature, every call logged & Not started\\
+\rowcolor{me}10 & Record the plan and hypotheses before any run & Claude & Hani approves it & Not started\\
+\rowcolor{you}11 & Run the pilot and the full grid & Hani & One command on the laptop with his keys & Claude will say when\\
+\rowcolor{you}12 & Rate a sample of warnings, blind & Hani and two raters & Claude prepares the sheets & Claude will say when\\
+\rowcolor{me}13 & Score results, intervals and costs & Claude & From the files the runs produce & After step 11\\
+\rowcolor{me}14 & Write the paper, guides and number checks & Claude & Hani reviews & After step 13\\
+\rowcolor{me}15 & Strict review and fixes & Claude & & After step 14\\
+\rowcolor{you}16 & Confirm authors and the AI-use note, then submit & Hani & & Last\\
+\bottomrule
+\end{longtable}
+{\small Colours: orange = Hani, blue = Claude, green = done.}
+
+\newpage
+{\Large\bfseries Step 4: how to get the API keys}
+
+\medskip
+\textbf{What an API key is.} A password that lets a script send prompts to a model and pay per use. It is separate from a chat subscription.
+
+\medskip
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}L{3.2cm} L{6.2cm} L{4.6cm} L{9.6cm}@{}}
+\toprule
+\textbf{Vendor} & \textbf{Where to get the key} & \textbf{Model to test (price per million tokens, in / out)} & \textbf{Free research credit}\\
+\midrule
+Anthropic & console.anthropic.com: create an account, add credit by card, create a key & Claude Opus 5.5 (\$4 / \$20) & External Researcher Access Program: \$1,000 for AI safety and alignment research; reviewed on the first Monday of each month\\
+OpenAI & platform.openai.com: same steps & GPT-6.2 Sol (\$2 / \$10) or Astra (\$8 / \$40) & Researcher Access Program: up to \$1,000; reviewed in March, June, September and December\\
+Google & aistudio.google.com: create a key; a free tier covers some models & Gemini 3.1 Pro (\$2 / \$12) or Gemini 4 Carbon (\$4 / \$20) & Gemini Academic Program (application form; details not checked)\\
+Open model & openrouter.ai: one account and one key for many open models & DeepSeek or GPT-OSS 120B (about \$0.15--0.30 / \$0.60--1.20) & None needed; the cost is small\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{Rough budget (Claude's estimate, to be confirmed by the pilot).} 300 sprints, two checkpoints, four arms, three runs = about 360 calls per LLM, about 11 million input and 1 million output tokens per LLM.
+Opus 5.5 about \$65; GPT-6.2 Sol about \$32; Gemini 3.1 Pro about \$35; open model about \$5. With a pilot, reruns and a margin: plan for \$300 to \$500 in total. Batch mode halves the price at Anthropic and OpenAI.
+
+\medskip
+\textbf{Rules.} (1) Never paste a key into a chat. Set it on the laptop as an environment variable. (2) Set a monthly spending limit on every account. (3) Prices were read from price-tracking sites on 4 Dec 2026, not from the vendors' own pages; check the vendor page before paying. (4) Confirm that each vendor's API is offered in the UAE before paying.
+
+\medskip
+\textbf{Order.} Apply for the OpenAI and Anthropic research credits now (free, slow). Open the Anthropic and Google accounts first; they are enough for the pilot.
+\end{document}
