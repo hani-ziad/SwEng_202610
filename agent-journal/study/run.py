@@ -253,6 +253,10 @@ def main():
                 break
             except urllib.error.HTTPError as e:
                 msg = e.read().decode(errors="replace")[:500]
+                if e.code == 400 and "temperature" in msg and m.get("temperature") is not None:
+                    m["temperature"] = None  # the model refuses a temperature: run at its default, and say so
+                    rec["temperature_dropped"] = True
+                    continue
                 if e.code in (429, 500, 502, 503, 504, 529) and attempt < 5:
                     time.sleep(min(60, 2 ** attempt * 3)); continue
                 rec.update(error=f"HTTP {e.code}: {msg}", attempts=attempt + 1); break

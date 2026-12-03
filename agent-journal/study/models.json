@@ -1,11 +1,11 @@
 {
-  "note": "Exact ids marked CONFIRM must be copied from the vendor's own list (python -m study.run --list <vendor>) before running. Prices are dollars per million tokens, read from price-tracking sites on 4 Dec 2026, not from the vendors; check them and correct them here before paying. temperature null means the model does not accept one. reasoning true gives the model more output room for its hidden thinking.",
+  "note": "Exact ids marked CONFIRM must be copied from the vendor's own list (python -m study.run --list <vendor>) before running. Prices are dollars per million tokens, read from price-tracking sites on 4 Dec 2026, not from the vendors; check them and correct them here before paying. temperature null means the model does not accept one. reasoning true gives the model more output room for its hidden thinking. On 4 Dec 2026 the API refused temperature for Claude Opus 5.5 (\"temperature is deprecated for this model\"), so the Claude models run at their default sampling; run.py also drops temperature for any model that refuses it and logs that it did.",
   "models": [
     {
       "tag": "opus",
       "vendor": "anthropic",
       "id": "claude-opus-5-5",
-      "temperature": 0,
+      "temperature": null,
       "reasoning": false,
       "usd_in": 4,
       "usd_out": 20
@@ -14,7 +14,7 @@
       "tag": "sonnet",
       "vendor": "anthropic",
       "id": "claude-sonnet-5-5",
-      "temperature": 0,
+      "temperature": null,
       "reasoning": false,
       "usd_in": 2,
       "usd_out": 10,
@@ -24,7 +24,7 @@
       "tag": "haiku",
       "vendor": "anthropic",
       "id": "claude-haiku-5-5",
-      "temperature": 0,
+      "temperature": null,
       "reasoning": false,
       "usd_in": 0.1,
       "usd_out": 0.5,
