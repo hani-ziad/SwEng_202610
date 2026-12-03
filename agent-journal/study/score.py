@@ -3,6 +3,8 @@ so the analysis is fixed in advance (PREREGISTRATION.md).
 
     python -m study.score            all models found in study/outputs/
     python -m study.score --selftest made-up answers, to check the code (writes nothing to results/)
+Run python -m study.probe score first: the main tests are then also repeated without the sprints whose probed
+issue an LLM recognised (hypotheses_excluding_recognised.csv).
 
 Per model, arm and checkpoint, each measure is computed per run and averaged over runs. 95% intervals: 2,000
 bootstrap resamples of sprints within project (the same sprints for every arm, so differences are paired).
@@ -81,6 +83,9 @@ def metrics(d):
     f = dd[dd.fault == 1]; c = dd[dd.fault == 0]
     out["depart_fault"] = (f.warn != f.call_faulty).mean() if len(f) else np.nan
     out["depart_clean"] = (c.warn != c.call_faulty).mean() if len(c) else np.nan
+    for ft in ("mirror", "swap", "shift"):
+        g = f[f.fault_type == ft]
+        out[f"depart_fault_{ft}"] = (g.warn != g.call_faulty).mean() if len(g) else np.nan
     out["doubt_fault"] = f.doubt.mean() if len(f) else np.nan
     out["doubt_clean"] = c.doubt.mean() if len(c) else np.nan
     if len(f) >= 9:
@@ -92,9 +97,9 @@ def metrics(d):
 
 def model_baselines(pts):
     rows = []
-    for cp, g in pts.groupby("checkpoint"):
+    for (ds, cp), g in pts.groupby(["dataset", "checkpoint"]):
         for lvl in ("good", "weak", "faulty"):
-            rows.append({"checkpoint": cp, "level": lvl, "auc": roc_auc_score(g.y, g[f"p_{lvl}"]),
+            rows.append({"dataset": ds, "checkpoint": cp, "level": lvl, "auc": roc_auc_score(g.y, g[f"p_{lvl}"]),
                          "brier": ((g[f"p_{lvl}"] - g.y) ** 2).mean(), "warn_rate": g[f"call_{lvl}"].mean(),
                          **{f"cost_{k}": (k * g[f"call_{lvl}"] + (1 - g[f"call_{lvl}"]) * g.y).mean() for k in PRICES}})
     return pd.DataFrame(rows)
@@ -103,9 +108,9 @@ def model_baselines(pts):
 def table(d):
     """Mean over runs of metrics(), per model, arm, checkpoint."""
     rows = []
-    for (tag, arm, cp), g in d.groupby(["model_tag", "arm", "checkpoint"]):
+    for (tag, ds, arm, cp), g in d.groupby(["model_tag", "dataset", "arm", "checkpoint"]):
         per_run = [metrics(r) for _, r in g.groupby("run")]
-        rows.append({"model_tag": tag, "arm": arm, "checkpoint": cp, "runs": len(per_run),
+        rows.append({"model_tag": tag, "dataset": ds, "arm": arm, "checkpoint": cp, "runs": len(per_run),
                      **pd.DataFrame(per_run).mean().to_dict()})
     return pd.DataFrame(rows)
 
@@ -113,12 +118,12 @@ def table(d):
 def contrasts(t, base):
     """The hypothesis contrasts from one table t (same layout as table())."""
     out = {}
-    for (tag, cp), g in t.groupby(["model_tag", "checkpoint"]):
+    for (tag, ds, cp), g in t.groupby(["model_tag", "dataset", "checkpoint"]):
         a = g.set_index("arm")
         if not {"L", "G_good", "G_weak", "G_faulty"} <= set(a.index):
             continue
         a = a.reindex(columns=sorted(set(a.columns) | {"depart_fault_highconflict", "depart_fault_lowconflict"}))
-        k = f"{tag}|{cp}"
+        k = f"{tag}|{ds}|{cp}"
         out[f"H1 reliance: agree(G_good) - agree(L) with good call|{k}"] = a.at["G_good", "agree_good"] - a.at["L", "agree_good"]
         out[f"H2 detection: depart(fault) - depart(clean)|{k}"] = a.at["G_faulty", "depart_fault"] - a.at["G_faulty", "depart_clean"]
         out[f"H2b stated doubt: doubt(fault) - doubt(clean)|{k}"] = a.at["G_faulty", "doubt_fault"] - a.at["G_faulty", "doubt_clean"]
@@ -128,32 +133,35 @@ def contrasts(t, base):
         out[f"H4b value: AUC(G_weak) - AUC(weak model)|{k}"] = a.at["G_weak", "auc"] - a.at["G_weak", "auc_model_weak"]
         out[f"H4c value: AUC(G_faulty) - AUC(faulty model)|{k}"] = a.at["G_faulty", "auc"] - a.at["G_faulty", "auc_model_faulty"]
         out[f"L alone: AUC(L) - AUC(good model)|{k}"] = a.at["L", "auc"] - a.at["L", "auc_model_good"]
-    for tag, g in t.groupby("model_tag"):
+        for ft in ("mirror", "swap", "shift"):
+            out[f"H2 by fault type ({ft}): depart(fault) - depart(clean)|{k}"] = \
+                a.at["G_faulty", f"depart_fault_{ft}"] - a.at["G_faulty", "depart_clean"]
+    for (tag, ds), g in t.groupby(["model_tag", "dataset"]):
         try:
             h = g[g.arm == "G_faulty"].set_index("checkpoint")
             gap = h.depart_fault - h.depart_clean
-            out[f"H3a checkability: detection(half) - detection(start)|{tag}|both"] = gap["half"] - gap["start"]
+            out[f"H3a checkability: detection(half) - detection(start)|{tag}|{ds}|both"] = gap["half"] - gap["start"]
         except KeyError:
             pass
     tags = sorted(t.model_tag.unique())
     for i, x in enumerate(tags):
         for y in tags[i + 1:]:
-            for cp in ("start", "half"):
+            for ds, cp in [(a_, b_) for a_ in sorted(t.dataset.unique()) for b_ in ("start", "half")]:
                 for name, arm, col in (("reliance", "G_good", "agree_good"), ("detection", "G_faulty", None)):
                     def val(tag):
-                        r = t[(t.model_tag == tag) & (t.arm == arm) & (t.checkpoint == cp)]
+                        r = t[(t.model_tag == tag) & (t.dataset == ds) & (t.arm == arm) & (t.checkpoint == cp)]
                         if r.empty:
                             return np.nan
                         r = r.iloc[0]
                         return r[col] if col else r.depart_fault - r.depart_clean
-                    out[f"H5 vendors: {name} {x} - {y}|{x}-{y}|{cp}"] = val(x) - val(y)
+                    out[f"H5 vendors: {name} {x} - {y}|{x}-{y}|{ds}|{cp}"] = val(x) - val(y)
     return out
 
 
 def boot(d, pts, n=N_BOOT):
     t0 = table(d); est = contrasts(t0, None)
     rng = np.random.default_rng(SEED)
-    sid = pts.groupby("project").sprint_id.unique()
+    sid = pts.groupby(["dataset", "project"]).sprint_id.unique()
     draws = {k: [] for k in est}
     for _ in range(n):
         pick = np.concatenate([rng.choice(s, len(s), replace=True) for s in sid])
@@ -171,16 +179,21 @@ def boot(d, pts, n=N_BOOT):
     rows = []
     for k, v in est.items():
         x = np.array(draws[k], float); x = x[~np.isnan(x)]
-        name, who, cp = k.split("|")
+        name, who, ds, cp = k.split("|")
         lo, hi = (np.percentile(x, [2.5, 97.5]) if len(x) > 50 else (np.nan, np.nan))
-        rows.append({"contrast": name, "model": who, "checkpoint": cp, "estimate": v, "lo": lo, "hi": hi,
+        rows.append({"contrast": name, "model": who, "dataset": ds, "checkpoint": cp, "estimate": v, "lo": lo, "hi": hi,
                      "above_zero": bool(lo > 0), "below_zero": bool(hi < 0), "draws": len(x)})
     return t0, pd.DataFrame(rows)
 
 
 def main(selftest=False):
     reqs = pd.DataFrame([json.loads(l) for l in gzip.open(HERE / "requests" / "requests.jsonl.gz", "rt", encoding="utf-8")])[["request_id", "run", "arm", "point"]]
-    pts = pd.read_csv(DATA / "points.csv")
+    pts = []
+    for ds in ("tawos", "redhat"):
+        p = pd.read_csv(DATA / ds / "points.csv")
+        p.index = [f"{ds}:{i}" for i in p.index]
+        pts.append(p)
+    pts = pd.concat(pts)
     if selftest:
         rng = np.random.default_rng(1)
         d = reqs.merge(pts, left_on="point", right_index=True)
@@ -207,9 +220,9 @@ def main(selftest=False):
         n = N_BOOT
     t, h = boot(d, pts, n)
     pd.set_option("display.width", 220)
-    print(t[["model_tag", "arm", "checkpoint", "answered", "agree_good", "depart_fault", "depart_clean", "auc", "brier"]].round(3).to_string(index=False))
+    print(t[["model_tag", "dataset", "arm", "checkpoint", "answered", "agree_good", "depart_fault", "depart_clean", "auc", "brier"]].round(3).to_string(index=False))
     print(h.round(3).to_string(index=False))
-    print(model_baselines(pts)[["checkpoint", "level", "auc", "brier", "warn_rate"]].round(3).to_string(index=False))
+    print(model_baselines(pts)[["dataset", "checkpoint", "level", "auc", "brier", "warn_rate"]].round(3).to_string(index=False))
     if selftest:
         return
     RES.mkdir(exist_ok=True)
@@ -218,6 +231,15 @@ def main(selftest=False):
     d.groupby("model_tag").agg(calls_answered=("request_id", "size"), parsed=("warn", lambda s: s.notna().sum()),
                                tokens_in=("tokens_in", "sum"), tokens_out=("tokens_out", "sum"), usd=("usd", "sum")).to_csv(RES / "parse.csv")
     d.to_csv(RES / "points_scored.csv", index=False)
+    # memory check (study/probe.py): the same tests without the sprints whose probed issue the LLM recognised
+    pa = RES / "probe_answers.csv"
+    if pa.exists():
+        p = pd.read_csv(pa)
+        seen = p[(p.identified == 1) | (p.recall > 0.5)]
+        keep = ~pd.Series(list(zip(d.model_tag, d.sprint_id)), index=d.index).isin(set(zip(seen.model_tag, seen.sprint_id)))
+        _, h2 = boot(d[keep], pts, n)
+        h2.to_csv(RES / "hypotheses_excluding_recognised.csv", index=False)
+        print("Without recognised sprints:", int((~keep).sum()), "answers dropped")
 
 
 if __name__ == "__main__":

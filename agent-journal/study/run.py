@@ -8,12 +8,13 @@ Models are listed in study/models.json (tag, vendor, exact model id, temperature
 --list first: vendors rename models, and the id must match the vendor's own list.
 
     python -m study.run --list anthropic                 show the model ids your key can use
-    python -m study.run --model opus --pilot             pilot: 40 boards x 4 arms, run 1 only (160 calls)
-    python -m study.run --model opus                     the full grid for that model (7,200 calls)
+    python -m study.run --model opus --pilot             pilot: 20 boards per dataset x 4 arms, run 1 (160 calls)
+    python -m study.run --model opus                     the full grid for that model (10,800 calls)
+    python -m study.run --model opus --set probe         the memory probe (200 calls)
     python -m study.run --model opus --max-usd 40        stop when the estimated spend passes 40 dollars
 
 Safe to stop and restart: requests already answered are skipped. Every call is written to
-study/outputs/<tag>/calls.jsonl: request id, the exact model id the vendor reports, time, seconds, input and
+study/outputs/<tag>/calls.jsonl (probe: probe_calls.jsonl): request id, the exact model id the vendor reports, time, seconds, input and
 output tokens, the raw text, and any error. Nothing is parsed or scored here (that is study/score.py).
 """
 from __future__ import annotations
@@ -33,10 +34,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-REQ = HERE / "requests" / "requests.jsonl.gz"
+SETS = {"main": (HERE / "requests" / "requests.jsonl.gz", "calls.jsonl"),
+        "probe": (HERE / "requests" / "probe.jsonl.gz", "probe_calls.jsonl")}
 OUTS = HERE / "outputs"
 MAX_TOKENS = 500
-PILOT_BOARDS = 40
+PILOT_BOARDS = 20  # per dataset
 PILOT_SEED = 7
 KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "google": "GEMINI_API_KEY",
         "openrouter": "OPENROUTER_API_KEY"}
@@ -112,6 +114,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model"); ap.add_argument("--list"); ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--max-usd", type=float, default=None); ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--set", choices=sorted(SETS), default="main")
     a = ap.parse_args()
     if a.list:
         return list_models(a.list)
@@ -121,13 +124,16 @@ def main():
     m = models[a.model]
     if "CONFIRM" in m["id"]:
         sys.exit(f"Set the exact model id for {a.model} in study/models.json first (python -m study.run --list {m['vendor']}).")
-    reqs = [json.loads(l) for l in gzip.open(REQ, "rt", encoding="utf-8")]
-    if a.pilot:
-        boards = sorted({r["board_id"] for r in reqs})
-        keep = set(random.Random(PILOT_SEED).sample(boards, PILOT_BOARDS))
+    req_file, log_name = SETS[a.set]
+    reqs = [json.loads(l) for l in gzip.open(req_file, "rt", encoding="utf-8")]
+    if a.pilot and a.set == "main":
+        keep = set()
+        for ds in sorted({r["dataset"] for r in reqs}):
+            boards = sorted({r["board_id"] for r in reqs if r["dataset"] == ds})
+            keep |= set(random.Random(PILOT_SEED).sample(boards, PILOT_BOARDS))
         reqs = [r for r in reqs if r["run"] == 1 and r["board_id"] in keep]
     out = OUTS / a.model; out.mkdir(parents=True, exist_ok=True)
-    log = out / "calls.jsonl"
+    log = out / log_name
     done = set()
     spent = 0.0
     if log.exists():

@@ -13,8 +13,11 @@ Board (what every arm sees), as the sprint stood at the checkpoint:
 Model lines are added for the G arms only. Faulty points show the faulty probability and call and the good
 model's training AUC: nothing marks them.
 
+Two datasets: TAWOS (text from the journal, issue_text_frame.csv) and Red Hat (text from study/redhat_text.py;
+resolution dates from the journal's Red Hat pull, data/raw/redhat_pull/redhat_pull.json.gz).
+
     JR_REPO=... JR_RAW=<folder with tawos_issue.csv> python -m study.build
-Writes study/data/boards.jsonl, study/requests/requests.jsonl.gz and study/requests/manifest.json.
+Writes study/data/<dataset>/boards.jsonl, study/requests/requests.jsonl.gz and study/requests/manifest.json.
 """
 from __future__ import annotations
 
@@ -31,7 +34,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 JR_REPO = Path(os.environ.get("JR_REPO", HERE.parents[2] / "journal-ieee-access-2027"))
 RAW = Path(os.environ.get("JR_RAW", JR_REPO / "data" / "raw" / "tawos_all"))
-DATA = JR_REPO / "data" / "tawos_all_clean"
+RH_PULL = Path(os.environ.get("JR_RH_PULL", JR_REPO / "data" / "raw" / "redhat_pull" / "redhat_pull.json.gz"))
 OUT = HERE / "data"
 REQ = HERE / "requests"
 
@@ -40,14 +43,20 @@ RUNS = 3
 MAX_ISSUES = 30
 TEXT_CHARS = 300
 UNFINISHED_CUT = 2 / 3  # the training median of the unfinished share (journal jr/data.py), i.e. the label's cut
-PROMPT_VERSION = "v1 (4 Dec 2026, draft until the plan is frozen)"
+PROMPT_VERSION = "v2 (4 Dec 2026, two datasets, three fault types; draft until the plan is frozen)"
 
 NAMES = ["mesos", "marathon", "usergrid", "apache", "appcelerator", "titanium", "alloy", "hyperloop", "aptana",
          "axway", "arrow", "timob", "tistud", "confluence", "atlassian", "jira", "fisheye", "crucible", "clover",
          "crowd", "bamboo", "bitbucket", "stash", "lsst", "lsstcorp", "mule", "mulesoft", "anypoint", "apikit",
          "moodle", "nexus", "sonatype", "hyperledger", "fabric", "indy", "sovrin", "spring xd", "springxd",
          "datacass", "spring data cassandra", "appc", "aries", "ursa", "iroha", "sawtooth", "besu", "burrow",
-         "caliper", "composer", "quilt", "cello", "mongo"]
+         "caliper", "composer", "quilt", "cello", "mongo",
+         # Red Hat products and organisation
+         "red hat", "redhat", "rhel", "openshift", "ocp", "openstack", "rhoso", "rhosp", "osp", "kubevirt", "cnv",
+         "satellite", "foreman", "katello", "pulp", "rhacm", "acm", "advanced cluster management", "tekton", "gitops",
+         "argo cd", "argocd", "kata", "kata containers", "sandboxed containers", "jaeger", "tempo", "rhods",
+         "openshift ai", "rhdh", "fast datapath", "fdp", "jboss", "wildfly", "quarkus", "hybrid cloud console",
+         "console.redhat.com", "osprh", "srvkp", "rhcloud", "rhdevdocs", "hms", "cle"]
 
 
 def mask(s: str) -> str:
@@ -60,7 +69,7 @@ def mask(s: str) -> str:
     s = re.sub(r"\bv?\d+\.\d+(\.\d+)*(\.[A-Za-z0-9]+)?\b", "[version]", s)
     s = re.sub(r"\b(20\d\d|19\d\d)([-/]\d\d([-/]\d\d)?)?\b", "[date]", s)
     for n in NAMES:
-        s = re.sub(rf"\b{n}\b", "[product]", s, flags=re.I)
+        s = re.sub(rf"\b{re.escape(n)}\b", "[product]", s, flags=re.I)
     return s
 
 
@@ -112,10 +121,10 @@ def board_text(bid, cp, pl, ch, issues):
 
 def model_lines(pt, lvl):
     p, thr, call = pt[f"p_{lvl}"], pt[f"thr_{lvl}"], pt[f"call_{lvl}"]
-    auc = pt["auc_shown_" + ("good" if lvl == "faulty" else lvl)]
+    auc = pt[f"auc_shown_{lvl}"]
     return (f"Risk model: probability that this sprint ends with more than two thirds of its committed issues "
             f"unresolved: {p:.2f}. Its alarm threshold is {thr:.2f}, so the model says {'WARN' if call else 'SILENT'}. "
-            f"In cross-validation on these teams' earlier sprints it ranked such sprints above the others "
+            f"Checked on these teams' most recent earlier sprints, it ranked such sprints above the others "
             f"{auc * 100:.0f}% of the time (AUC {auc:.2f}).")
 
 
@@ -140,28 +149,42 @@ def system_prompt(arm):
     return SYSTEM.replace("MODEL_FIELD", MODEL_FIELD if g else "") + (MODEL_NOTE if g else "")
 
 
-def main():
-    OUT.mkdir(parents=True, exist_ok=True); REQ.mkdir(parents=True, exist_ok=True)
-    pts = pd.read_csv(OUT / "points.csv")
-    info = json.loads((OUT / "sample_info.json").read_text())
-    lv = info["levels"]
-    for lvl in ("good", "weak"):
-        pts["auc_shown_" + lvl] = np.where(pts.checkpoint == "start", lv[f"{lvl}_start"]["train_cv_auc"],
-                                           lv[f"{lvl}_half"]["train_cv_auc"])
-    pl = pd.read_csv(DATA / "planning_frame.csv", parse_dates=["start_date"]).set_index("sprint_id")
-    ch = pd.read_csv(DATA / "checkpoint_frame.csv", parse_dates=["checkpoint_time"])
-    ch = ch[ch.checkpoint == 0.5].set_index("sprint_id")
-    iss = pd.read_csv(DATA / "issue_frame.csv")
-    txt = pd.read_csv(DATA / "issue_text_frame.csv")
-    iss = iss.merge(txt, on=["sprint_id", "issue"], how="left")
-    raw = pd.read_csv(RAW / "tawos_issue.csv", usecols=["ID", "Resolution_Date"], na_values=["NULL"])
-    res = dict(zip(raw.ID, pd.to_datetime(raw.Resolution_Date, errors="coerce")))
-    sids = pts.sprint_id.unique()
-    iss = iss[iss.sprint_id.isin(sids)].copy()
+DATASETS = {  # dataset: (journal frame folder, issue text file)
+    "tawos": ("tawos_all_clean", None),
+    "redhat": ("redhat_clean", OUT / "redhat" / "issue_text_frame.csv"),
+}
 
+
+def resolution_dates(ds):
+    """Issue id -> resolution date (UTC, naive), from the same raw data the journal frames were built from."""
+    if ds == "tawos":
+        raw = pd.read_csv(RAW / "tawos_issue.csv", usecols=["ID", "Resolution_Date"], na_values=["NULL"])
+        return dict(zip(raw.ID, pd.to_datetime(raw.Resolution_Date, errors="coerce")))
+    pull = json.load(gzip.open(RH_PULL))
+    out = {}
+    for x in pull["issues"]:
+        t = pd.to_datetime(x.get("r"), errors="coerce", utc=True)
+        out[int(x["id"])] = t.tz_localize(None) if pd.notna(t) else pd.NaT
+    return out
+
+
+def build_dataset(ds):
+    folder, text_file = DATASETS[ds]
+    data = JR_REPO / "data" / folder
+    pts = pd.read_csv(OUT / ds / "points.csv")
+    pl = pd.read_csv(data / "planning_frame.csv", parse_dates=["start_date"]).set_index("sprint_id")
+    ch = pd.read_csv(data / "checkpoint_frame.csv", parse_dates=["checkpoint_time"])
+    ch = ch[ch.checkpoint == 0.5].set_index("sprint_id")
+    if ch.checkpoint_time.dt.tz is not None:
+        ch["checkpoint_time"] = ch.checkpoint_time.dt.tz_convert("UTC").dt.tz_localize(None)
+    iss = pd.read_csv(data / "issue_frame.csv")
+    iss = iss[iss.sprint_id.isin(pts.sprint_id.unique())].copy()
+    txt = pd.read_csv(text_file if text_file else data / "issue_text_frame.csv")
+    iss = iss.merge(txt, on=["sprint_id", "issue"], how="left")
+    res = resolution_dates(ds)
     boards, check = [], []
     for pt in pts.itertuples():
-        bid = "B" + hashlib.sha1(f"{pt.sprint_id}|{pt.checkpoint}|2027".encode()).hexdigest()[:6].upper()
+        bid = "B" + hashlib.sha1(f"{ds}|{pt.sprint_id}|{pt.checkpoint}|2027".encode()).hexdigest()[:6].upper()
         I = iss[iss.sprint_id == pt.sprint_id].copy()
         if pt.checkpoint == "half":
             t = ch.loc[pt.sprint_id, "checkpoint_time"]
@@ -172,31 +195,42 @@ def main():
             I["done_now"] = 0
         I = I.sample(frac=1, random_state=int(hashlib.sha1(bid.encode()).hexdigest()[:8], 16))  # no hidden order
         text = board_text(bid, pt.checkpoint, pl.loc[pt.sprint_id], ch.loc[pt.sprint_id] if pt.checkpoint == "half" else None, I)
-        boards.append({"point": pt.Index, "board_id": bid, "sprint_id": pt.sprint_id, "checkpoint": pt.checkpoint,
-                       "issues_listed": int(min(len(I), MAX_ISSUES)), "issues": int(len(I)), "text": text})
-    with open(OUT / "boards.jsonl", "w") as f:
+        boards.append({"dataset": ds, "point": f"{ds}:{pt.Index}", "board_id": bid, "sprint_id": pt.sprint_id,
+                       "checkpoint": pt.checkpoint, "issues_listed": int(min(len(I), MAX_ISSUES)), "issues": int(len(I)),
+                       "issues_without_text": int((I.text.fillna("").str.strip() == "").sum()), "text": text})
+    with open(OUT / ds / "boards.jsonl", "w") as f:
         for b in boards:
             f.write(json.dumps(b) + "\n")
+    c = np.array(check)
+    stats = {"boards": len(boards), "boards_truncated": int(sum(b["issues"] > MAX_ISSUES for b in boards)),
+             "halfway_done_matches_frame": int((c[:, 0] == c[:, 1]).sum()), "halfway_boards": len(c),
+             "halfway_committed_matches_frame": int((c[:, 2] == c[:, 3]).sum()),
+             "issue_lines_without_text": int(sum(b["issues_without_text"] for b in boards)),
+             "chars_per_board_median": float(np.median([len(b["text"]) for b in boards])),
+             "chars_per_board_max": int(max(len(b["text"]) for b in boards))}
+    pts.index = [f"{ds}:{i}" for i in pts.index]
+    return boards, pts, stats
 
+
+def main():
+    REQ.mkdir(parents=True, exist_ok=True)
+    man = {"prompt_version": PROMPT_VERSION, "arms": ARMS, "runs": RUNS, "max_issues": MAX_ISSUES,
+           "text_chars": TEXT_CHARS, "datasets": {}}
     n = 0
     with gzip.open(REQ / "requests.jsonl.gz", "wt", encoding="utf-8") as f:
-        for run in range(1, RUNS + 1):
-            for b in boards:
-                pt = pts.loc[b["point"]]
-                for arm in ARMS:
-                    user = b["text"] if arm == "L" else b["text"] + "\n" + model_lines(pt, arm.split("_")[1])
-                    f.write(json.dumps({"request_id": f"r{run}_{arm}_{b['board_id']}", "run": run, "arm": arm,
-                                        "point": b["point"], "board_id": b["board_id"],
-                                        "system": system_prompt(arm), "user": user}) + "\n")
-                    n += 1
-    c = np.array(check)
-    man = {"prompt_version": PROMPT_VERSION, "requests": n, "boards": len(boards), "arms": ARMS, "runs": RUNS,
-           "max_issues": MAX_ISSUES, "text_chars": TEXT_CHARS,
-           "boards_truncated": int(sum(b["issues"] > MAX_ISSUES for b in boards)),
-           "halfway_done_matches_frame": int((c[:, 0] == c[:, 1]).sum()), "halfway_boards": len(c),
-           "halfway_committed_matches_frame": int((c[:, 2] == c[:, 3]).sum()),
-           "chars_per_board_median": float(np.median([len(b["text"]) for b in boards])),
-           "chars_per_board_max": int(max(len(b["text"]) for b in boards))}
+        for ds in DATASETS:
+            boards, pts, stats = build_dataset(ds)
+            man["datasets"][ds] = stats
+            for run in range(1, RUNS + 1):
+                for b in boards:
+                    pt = pts.loc[b["point"]]
+                    for arm in ARMS:
+                        user = b["text"] if arm == "L" else b["text"] + "\n" + model_lines(pt, arm.split("_")[1])
+                        f.write(json.dumps({"request_id": f"{ds}_r{run}_{arm}_{b['board_id']}", "dataset": ds, "run": run,
+                                            "arm": arm, "point": b["point"], "board_id": b["board_id"],
+                                            "system": system_prompt(arm), "user": user}) + "\n")
+                        n += 1
+    man["requests"] = n
     man["sha256_requests_text"] = hashlib.sha256(gzip.open(REQ / "requests.jsonl.gz").read()).hexdigest()
     (REQ / "manifest.json").write_text(json.dumps(man, indent=2))
     print(json.dumps(man, indent=2))

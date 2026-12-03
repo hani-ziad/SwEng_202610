@@ -1,6 +1,6 @@
 # The multi-LLM agent study in plain words
 
-Updated 4 December 2026.
+Updated 4 December 2026 (version 2).
 
 ## The idea
 
@@ -14,13 +14,15 @@ At the sprint's planned end, more than two thirds of the issues the team committ
 
 ## The boards
 
-We took 300 real sprints from 26 open-source projects (the TAWOS dataset), all from the later part of each project's history, so the models never trained on them. We show each sprint twice: on day 0, and at halfway. The board shows what a Scrum Master would see then: the team's last few sprints, the committed issues with their story points, how old they are, and their titles and descriptions. At halfway it also shows which issues are already resolved. We hide project names, issue keys, people and dates.
+We took 300 real sprints from 26 open-source projects (the TAWOS dataset), all from the later part of each project's history, so the models never trained on them. We added 150 sprints from Red Hat's public Jira that started between July and October 2026. These are newer than anything the LLMs were trained on, so the LLMs cannot have seen them before. We show each sprint twice: on day 0, and at halfway. The board shows what a Scrum Master would see then: the team's last few sprints, the committed issues with their story points, how old they are, and their titles and descriptions. At halfway it also shows which issues are already resolved. We hide project names, issue keys, people and dates.
 
 ## The three models
 
 - A good model: right about 70% of the time at day 0 and nearly 90% at halfway (as measured by AUC, the chance that a bad sprint gets a higher score than a good one).
-- A weak model: barely better than a coin toss.
-- A faulty model: the good model, but on a third of the sprints we secretly turn its answer around. Nothing on the board says which ones.
+- A weak model: a simple one based on how loaded the sprint is. On the board it looks fair (its earlier check said about 0.65), but on our sprints it is barely better than a coin toss, as happens to real models.
+- A faulty model: the good model, but on a third of the sprints its number is secretly wrong in one of three ways: turned around, taken from another sprint (a broken link between systems), or pushed too high or too low. Nothing on the board says which ones.
+
+The AUC printed on the board is always the one a team could have known in advance: we test each model on its own most recent training sprints, never on the sprints in the study.
 
 ## The four versions of each question
 
@@ -34,8 +36,12 @@ The assistant sees each board four ways: with no model, with the good model, wit
 - Does the assistant add anything on top of the model, or make it worse?
 - How much do the extra warnings cost the team, and how much does each LLM cost to run?
 
+## Have the LLMs seen these issues before?
+
+TAWOS has been public since 2022, so an LLM may remember it. We test this: each LLM sees the start of 100 issues from each dataset and must guess the project and finish the text. The Red Hat issues are too new to be remembered, so they show what "never seen" looks like. If an LLM does much better on TAWOS, it remembers it, and we check that the results hold without those sprints.
+
 ## What is done and what is next
 
-Done: the sprints, the three models, the boards, the questions (7,200 per LLM), the program that sends them, and the program that will score the answers, tested on made-up answers. Nothing has been sent to any LLM yet.
+Done: the sprints from both datasets, the three models, the boards, the questions (10,800 per LLM plus 200 memory questions), the program that sends them, and the program that will score the answers, tested on made-up answers. Nothing has been sent to any LLM yet.
 
-Next: Hani approves the plan, gets the API keys, and runs a small pilot (160 questions, under a dollar). Then the full runs on four LLMs, then two colleagues rate a sample of the warnings.
+Next: Hani approves the plan, gets the API keys, and runs a small pilot (160 questions, about $1.50). Then the full runs on four LLMs, then two colleagues rate a sample of the warnings.

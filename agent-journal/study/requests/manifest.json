@@ -1,7 +1,5 @@
 {
-  "prompt_version": "v1 (4 Dec 2026, draft until the plan is frozen)",
-  "requests": 7200,
-  "boards": 600,
+  "prompt_version": "v2 (4 Dec 2026, two datasets, three fault types; draft until the plan is frozen)",
   "arms": [
     "L",
     "G_good",
@@ -11,11 +9,28 @@
   "runs": 3,
   "max_issues": 30,
   "text_chars": 300,
-  "boards_truncated": 30,
-  "halfway_done_matches_frame": 300,
-  "halfway_boards": 300,
-  "halfway_committed_matches_frame": 300,
-  "chars_per_board_median": 1926.0,
-  "chars_per_board_max": 10425,
-  "sha256_requests_text": "de7eff69d566a027665ed420ddf9694d6bda282346909467f439450b026c072c"
+  "datasets": {
+    "tawos": {
+      "boards": 600,
+      "boards_truncated": 30,
+      "halfway_done_matches_frame": 300,
+      "halfway_boards": 300,
+      "halfway_committed_matches_frame": 300,
+      "issue_lines_without_text": 0,
+      "chars_per_board_median": 1926.0,
+      "chars_per_board_max": 10600
+    },
+    "redhat": {
+      "boards": 300,
+      "boards_truncated": 52,
+      "halfway_done_matches_frame": 150,
+      "halfway_boards": 150,
+      "halfway_committed_matches_frame": 150,
+      "issue_lines_without_text": 4,
+      "chars_per_board_median": 4054.0,
+      "chars_per_board_max": 11084
+    }
+  },
+  "requests": 10800,
+  "sha256_requests_text": "94b7c64045e9012a73e015326469048d200d33745d026e359ab4d621c478d976"
 }

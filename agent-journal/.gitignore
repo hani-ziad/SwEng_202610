@@ -1,0 +1,8 @@
+# Red Hat issue text is not redistributed (same rule as the journal's Red Hat pull).
+# These files are rebuilt with study/redhat_pull.js, study.redhat_text, study.build and study.probe, and kept on the laptop.
+study/data/redhat/redhat_text_pull.json.gz
+study/data/redhat/issue_text_frame.csv
+study/data/redhat/boards.jsonl
+study/requests/requests.jsonl.gz
+study/requests/probe.jsonl.gz
+__pycache__/

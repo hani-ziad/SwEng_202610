@@ -1,0 +1,90 @@
+{
+  "dataset": "redhat",
+  "seed": 2027,
+  "since": "2026-07-01",
+  "pool_test_sprints": 468,
+  "pool_after_cap": 216,
+  "sampled": 150,
+  "outcome": "carry_ratio > 2/3",
+  "levels": {
+    "good_start": {
+      "model": "gradient_boosting",
+      "threshold": 0.4936744727791577,
+      "shown_auc": 0.6938478473581214,
+      "sample_auc": 0.7151911269558329,
+      "fit_sprints": 3557,
+      "features": 17
+    },
+    "weak_start": {
+      "model": "logreg",
+      "threshold": 0.5099628780197153,
+      "shown_auc": 0.5742836175566117,
+      "sample_auc": 0.4387007328183799,
+      "fit_sprints": 3557,
+      "features": 3
+    },
+    "headline_start": {
+      "features": [
+        "committed_issue_count",
+        "hist_avg_completion_ratio_3",
+        "hist_last_carryover",
+        "carried_in_share",
+        "unestimated_share",
+        "scope_to_capacity"
+      ],
+      "validation_r2": 0.36132871463403327
+    },
+    "faulty_start": {
+      "faults": 50,
+      "by_type": {
+        "mirror": 17,
+        "swap": 17,
+        "shift": 16
+      },
+      "sample_auc": 0.622895622895623
+    },
+    "good_half": {
+      "model": "gradient_boosting",
+      "threshold": 0.5389773852728676,
+      "shown_auc": 0.8567666838192238,
+      "sample_auc": 0.8647256882551,
+      "fit_sprints": 3526,
+      "features": 30
+    },
+    "weak_half": {
+      "model": "logreg",
+      "threshold": 0.5125608432088807,
+      "shown_auc": 0.577262806749827,
+      "sample_auc": 0.44127550009902955,
+      "fit_sprints": 3526,
+      "features": 3
+    },
+    "headline_half": {
+      "features": [
+        "committed_issue_count",
+        "hist_avg_completion_ratio_3",
+        "carried_in_share",
+        "unestimated_share",
+        "done_share",
+        "remaining_n",
+        "burn_gap"
+      ],
+      "validation_r2": 0.7208494671584701
+    },
+    "faulty_half": {
+      "faults": 50,
+      "by_type": {
+        "mirror": 17,
+        "swap": 17,
+        "shift": 16
+      },
+      "sample_auc": 0.7217270746682513
+    }
+  },
+  "points": 300,
+  "positive_rate": 0.34,
+  "late_rate": 0.28,
+  "projects": 14,
+  "first_start": "2026-07-01 15:04:51",
+  "last_start": "2026-10-27 18:04:39"
+}
