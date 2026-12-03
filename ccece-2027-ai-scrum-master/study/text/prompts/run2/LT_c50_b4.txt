@@ -1,0 +1,352 @@
+You are acting as an AI assistant to a Scrum Master. For each sprint board below, decide
+whether to warn the team NOW that the sprint is likely to close late, meaning it will be closed in Jira more
+than one day after its planned end date. A warning interrupts the team, so do not warn without reason; a
+missed late sprint is costly too. Also estimate how much of the committed work will still be unresolved
+at the planned end date.
+
+You see the sprint exactly as it stood at the replay point. Judge every board on its own; boards come from
+different teams and are in random order. Do not use any tools, files or web access: answer from the text only.
+
+Answer with one JSON object per board, one per line, and nothing else:
+{"id": "<board id>", "warn": true or false, "p_late": <your probability from 0 to 1 that it closes late>, "unfinished": <your estimate from 0 to 1 of the share of the committed issues that will still be unresolved at the planned end date>, "message": "<if warn is true, the one or two sentences you would send the team; otherwise empty>"}
+
+Each issue line ends with the issue's title as it stood at the replay point. Product names, issue
+keys and version numbers in titles are replaced by placeholders.
+
+=== Board B006 ===
+Team: Project H (name hidden). Planned sprint length: 4.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.37; issues carried over from the last one 3; share that closed more than a day late 0.00; average days late 0.1; average issues completed 1.7.
+Committed at the start: 5 issues; story points recorded on 3 of them (total 24).
+Now: day 2.0 of 4.0 (halfway). Committed issues resolved so far: 1 of 5. Committed issues moved out of the sprint: 4. Issues added since the start: 3, of which resolved: 0.
+Issues:
+- committed: Improvement, 4 SP, moved out of the sprint | "Create and publish release note for CLI [version]"
+- committed: Improvement, 4 SP, resolved on day 0.0 | "Ti.UI.iOS docs broken"
+- committed: Improvement, no estimate, moved out of the sprint | "iOS custom storyboard docs are outdated"
+- committed: Improvement, 12 SP, moved out of the sprint | "Update installation details for Android SDK"
+- committed: Improvement, 8 SP, moved out of the sprint | "Update the Android SDK install process"
+- added later: Improvement, 16 SP, not resolved yet | "Update Analytics documentation"
+- added later: Bug, 24 SP, not resolved yet | "Docs: Incorrect brackets appended to deprecation/removal message"
+- added later: New Feature, no estimate, not resolved yet | "Record the min ti sdk for a given apiversion"
+
+=== Board B043 ===
+Team: Project H (name hidden). Planned sprint length: 4.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.23; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.4; average issues completed 1.0.
+Committed at the start: 5 issues; story points recorded on 3 of them (total 20).
+Now: day 2.0 of 4.0 (halfway). Committed issues resolved so far: 2 of 5. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: New Feature, 4 SP, resolved on day 0.1 | "Create and publish release note for CLI [version]"
+- committed: New Feature, 8 SP, resolved on day 1.2 | "Create and publish release note for SDK [version]"
+- committed: Bug, no estimate, not resolved yet | "Docs: Incorrect brackets appended to deprecation/removal message"
+- committed: Improvement, no estimate, not resolved yet | "Update [product] screenshot in Deploying to Android Devices guide"
+- committed: Improvement, 8 SP, not resolved yet | "Update the Android SDK install process"
+
+=== Board B118 ===
+Team: Project C (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.07; issues carried over from the last one 3; share that closed more than a day late 0.67; average days late 1.8; average issues completed 0.3.
+Committed at the start: 6 issues; story points recorded on 5 of them (total 24).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 2 of 6. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 1.
+Issues:
+- committed: Suggestion, 3 SP, resolved on day 0.9 | "Fix add on validation for macro parameter types."
+- committed: Suggestion, 8 SP, not resolved yet | "REST API for Labels"
+- committed: Bug, 5 SP, not resolved yet | "Cannot embed Team Calendars with Team Calendars macro"
+- committed: Bug, no estimate, resolved on day 3.1 | "No way to tell if macro request comes from editor or normal page view"
+- committed: Bug, 5 SP, not resolved yet | "'HTTP 504 Gateway Time-out' when storage-to-view converting pages with many static connect macros"
+- committed: Bug, 3 SP, not resolved yet | "Users receive email notifications for calendars they don't watch"
+- added later: Suggestion, 5 SP, resolved on day 3.2 | "Provide a way for static content macros to know if they are in edit mode or view mode"
+
+=== Board B070 ===
+Team: Project F (name hidden). Planned sprint length: 13.7 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.22; issues carried over from the last one 8; share that closed more than a day late 0.00; average days late 0.3; average issues completed 2.0.
+Committed at the start: 2 issues; story points recorded on 1 of them (total 8).
+Now: day 6.8 of 13.7 (halfway). Committed issues resolved so far: 0 of 2. Committed issues moved out of the sprint: 2. Issues added since the start: 3, of which resolved: 0.
+Issues:
+- committed: Enhancement Request, 8 SP, moved out of the sprint | "Variables set by <set-variable> should be exposed outside route"
+- committed: Enhancement Request, no estimate, moved out of the sprint | "Add annotations support repeatable routes"
+- added later: Task, 5 SP, not resolved yet | "Fix DB flaky tests"
+- added later: Enhancement Request, 2 SP, not resolved yet | "SDK should log when trying to reconnect a connection for an operation"
+- added later: Enhancement Request, 5 SP, not resolved yet | "Add the capability of mark components as deprecated"
+
+=== Board B088 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.33; issues carried over from the last one 2; share that closed more than a day late 0.33; average days late 1.7; average issues completed 4.0.
+Committed at the start: 15 issues; story points recorded on 15 of them (total 46).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 15. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Task, 5 SP, not resolved yet | "Cgroups isolator: recover nested cgroups"
+- committed: Task, 3 SP, not resolved yet | "Cgroups isolator: allow updating and isolating resources for nested cgroups"
+- committed: Task, 3 SP, not resolved yet | "Cgroups isolator: create nested cgroups"
+- committed: Task, 1 SP, not resolved yet | "Update the `update()` method of cgroups subsystem interface to handle container resource limits"
+- committed: Task, 2 SP, not resolved yet | "Update the `update()` method of isolator interface to handle container resource limits"
+- committed: Task, 3 SP, not resolved yet | "Accommodate the Infinity value in JSON"
+- committed: Task, 2 SP, not resolved yet | "Update default executor to call `LAUNCH_CONTAINER` to launch nested containers"
+- committed: Task, 3 SP, not resolved yet | "Update Docker executor to set Docker container’s resource limits and `oom_score_adj`"
+- committed: Task, 2 SP, not resolved yet | "Update the `LaunchContainer` agent API to support container resource limits"
+- committed: Task, 5 SP, not resolved yet | "Update the `update()` method of containerizer to handle container resource limits"
+- committed: Task, 5 SP, not resolved yet | "Update the memory subsystem in the cgroup isolator to set container’s memory resource limits and `oom_score_adj`"
+- committed: Task, 3 SP, not resolved yet | "Launch executor container with resource limits"
+- committed: Task, 3 SP, not resolved yet | "Validate task’s resources limits and the `shared_cgroups` field"
+- committed: Task, 1 SP, not resolved yet | "Add a new capability `TASK_RESOURCE_LIMITS` into [product] agent"
+- committed: Bug, 5 SP, resolved on day 5.0 | "Docker executor doesn't wait for status updates to be ack'd before shutting down."
+
+=== Board B114 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.25; issues carried over from the last one 5; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.7.
+Committed at the start: 2 issues; story points recorded on 2 of them (total 13).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 2. Committed issues moved out of the sprint: 0. Issues added since the start: 7, of which resolved: 0.
+Issues:
+- committed: Bug, 5 SP, resolved on day 0.2 | "[product]: Failed to debug on android device from [product]."
+- committed: Bug, 8 SP, not resolved yet | "Windows: [product] Debugging is not working on windows 10"
+- added later: Bug, 5 SP, not resolved yet | "[product]: Default android mobile module has errors with Java 9"
+- added later: Improvement, 3 SP, not resolved yet | "Update http://go.[product].com/installer_git_windows.exe link to Git-[version] 32 bit version"
+- added later: Bug, 5 SP, not resolved yet | "Appc [product] [version] gives Terminal is not functional on clicking terminal tab"
+- added later: Bug, 3 SP, not resolved yet | "iOS: Create modules in dist directory"
+- added later: Improvement, 5 SP, not resolved yet | "Install Java [version] with the [product] [version] installers"
+- added later: New Feature, 21 SP, not resolved yet | "Support JS ES6 grammar"
+- added later: Bug, 13 SP, not resolved yet | "[product] [product] doesn't start"
+
+=== Board B093 ===
+Team: Project D (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.33; issues carried over from the last one 0; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.3.
+Committed at the start: 2 issues; story points recorded on 1 of them (total 5).
+Now: day 3.5 of 7.0 (halfway). Committed issues resolved so far: 0 of 2. Committed issues moved out of the sprint: 0. Issues added since the start: 4, of which resolved: 0.
+Issues:
+- committed: Bug, 3 SP, not resolved yet | "When a draft of a page is saved/published with Collaborative Editing turned off, the page is added to the root of the sp..."
+- committed: Bug, 5 SP, not resolved yet | "Not able to link text to an anchor on a template page."
+- added later: Bug, 2 SP, not resolved yet | "Users get US English if their language preference is en-AU,en-GB,en-US"
+- added later: Bug, 1 SP, not resolved yet | "Context path does not work for Team calendar subscription (CALDAV)"
+- added later: Bug, 1 SP, not resolved yet | "Epic Link column in [product]'s Insert [product] Issue/Filter is not displayed properly"
+- added later: Bug, 2 SP, not resolved yet | "[product] Attachment search does not work if the attachment name has hyphen -"
+
+=== Board B103 ===
+Team: Project D (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.06; issues carried over from the last one 5; share that closed more than a day late 0.67; average days late 5.1; average issues completed 0.3.
+Committed at the start: 3 issues; story points recorded on 3 of them (total 8).
+Now: day 3.5 of 7.0 (halfway). Committed issues resolved so far: 1 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, 3 SP, not resolved yet | "Activity Stream gadget throws The resource rest/webResources/[version]/resources, cannot be found. error"
+- committed: Bug, 2 SP, resolved on day 3.1 | "Misspelling/typo in the Gallery Macro description text"
+- committed: Bug, 3 SP, not resolved yet | "Icons aligned incorrectly on Spaces list macro"
+
+=== Board B089 ===
+Team: Project D (name hidden). Planned sprint length: 4.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.0.
+Committed at the start: 3 issues; story points recorded on 2 of them (total 4).
+Now: day 2.0 of 4.0 (halfway). Committed issues resolved so far: 0 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Bug, 3 SP, not resolved yet | "[product] Charts are not available for your version of [product]. Upgrade to [product] [version] or later to use this ma..."
+- committed: Bug, 1 SP, not resolved yet | "Epic Link column in [product]'s Insert [product] Issue/Filter is not displayed properly"
+- committed: Bug, 3 SP, not resolved yet | "user receives email notification even though restriction have been applied to the page"
+- added later: Bug, 3 SP, not resolved yet | "Team Calendars performs several unnecessary database queries due to lazy loading"
+
+=== Board B038 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.11; issues carried over from the last one 4; share that closed more than a day late 0.67; average days late 3.6; average issues completed 0.7.
+Committed at the start: 7 issues; story points recorded on 7 of them (total 47).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 3 of 7. Committed issues moved out of the sprint: 0. Issues added since the start: 5, of which resolved: 2.
+Issues:
+- committed: Bug, 5 SP, resolved on day 0.3 | "After installing [product] [version] RC, it freezes when running"
+- committed: Improvement, 3 SP, not resolved yet | "iOS: Use JSCore by default with SDK [version]"
+- committed: Bug, 5 SP, resolved on day 2.2 | "Windows OS: Error prompt when importing a sample project from dashboard"
+- committed: Bug, 8 SP, not resolved yet | "Error during update of [product] SDK from [product] on Windows OS"
+- committed: Bug, 8 SP, not resolved yet | "Debugger: Android - Breakpoints skipped during debugging"
+- committed: Bug, 5 SP, resolved on day 3.2 | "[ Expected ')' , ,1] in Dev Toolbox Console on launch"
+- committed: Bug, 13 SP, not resolved yet | "[product] [product] doesn't start"
+- added later: Improvement, no estimate, not resolved yet | "Remove MobileWeb option from the [product] dashboard"
+- added later: Bug, 3 SP, resolved on day 2.2 | "Error occured when I cancel the platform configuration dialog"
+- added later: Bug, 3 SP, resolved on day 1.2 | "Error reporting prompt shown when the login dialog is cancelled"
+- added later: Improvement, 13 SP, not resolved yet | "Drop MobileWeb support from the [product]"
+- added later: New Feature, 13 SP, not resolved yet | "Use appc daemon to request system info"
+
+=== Board B004 ===
+Team: Project G (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 2.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.06; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.3.
+Committed at the start: 7 issues; story points recorded on 3 of them (total 15).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 7. Committed issues moved out of the sprint: 0. Issues added since the start: 39, of which resolved: 5.
+Issues:
+- committed: Bug, 5 SP, not resolved yet | "Windows: Click event of Button does not provide X, Y coordinates"
+- committed: Bug, 5 SP, not resolved yet | "Windows: ListItem is not occupying the full width of ListView"
+- committed: Bug, 5 SP, not resolved yet | "Windows: TableViewRow does not fill size of TableView"
+- committed: Sub-task, no estimate, not resolved yet | "Make [version] unsupported in the CLI"
+- committed: Sub-task, no estimate, not resolved yet | "Remove platform specific code"
+- committed: Sub-task, no estimate, not resolved yet | "Remove [version] from CI/CD build <USER>"
+- committed: Epic, no estimate, not resolved yet | "Windows: Drop support for Windows Phone [version] and Windows [version]"
+- added later: Bug, 3 SP, not resolved yet | "Android: Height Ti.UI.FILL inside ScrollView should match iOS"
+- added later: Bug, 3 SP, not resolved yet | "Android: ScrollView not scrolling when keyboard is showing"
+- added later: Sub-task, no estimate, not resolved yet | "Add deprecation warning when building using [version]"
+- added later: Bug, 0 SP, resolved on day 4.9 | "Android: Ti.UI.SIZE height not working for ListView (SDK [version])"
+- added later: Improvement, 8 SP, not resolved yet | "Android: Move Play Services into a module"
+- added later: New Feature, 5 SP, not resolved yet | "Windows: Prevent app from suspension"
+- added later: Bug, 3 SP, resolved on day 5.3 | "Windows: App crashes when attempting to access ApplicationView"
+- added later: Bug, 5 SP, not resolved yet | "Windows: currentPage property of scrollableview.scrollend event is always 0"
+- added later: Bug, 2 SP, not resolved yet | "Android: AssetManager will release when suspended to background"
+- added later: Bug, 5 SP, not resolved yet | "Android: Application can crash after exiting"
+- added later: Bug, 3 SP, not resolved yet | "Windows: Calling send with data will upgrade from a GET to a POST"
+- added later: Bug, 5 SP, not resolved yet | "Windows: saveToPhotoGallery throws exception"
+- added later: Story, 3 SP, not resolved yet | "get the exact PDF url from [product] WebView API"
+- added later: Bug, 3 SP, not resolved yet | "Android: Loading url in WebView crashes on Android [version]"
+- added later: Bug, 5 SP, not resolved yet | "Windows: Crash when adding tableview back to window"
+- added later: Bug, 2 SP, not resolved yet | "Android: Ti.Network.createHTTPClient log 404 : Not Found error in application log"
+- added later: Bug, 8 SP, not resolved yet | "Android: View with a border can cause a significant performance deficit"
+- added later: Bug, 3 SP, not resolved yet | "Android: FileNotFoundExceptions should not be inside the [product] log"
+- added later: Bug, 3 SP, not resolved yet | "Android: Native modules fail to load"
+- added later: Bug, 5 SP, not resolved yet | "Windows: Ti.UI.SIZE for height of ListView does not work as expected"
+- added later: Bug, no estimate, not resolved yet | "Hyperloop: iOS - Compile error: ld: symbol(s) not found for architecture arm64"
+- added later: New Feature, 5 SP, not resolved yet | "Android N: Application shortcuts"
+- added later: Bug, 3 SP, not resolved yet | "(Windows) When SearchBar.showCancel Is used and the X is pressed text is removed but not X"
+- added later: Bug, 3 SP, not resolved yet | "Windows: Asserting the value returned from getPersonByIdentifier crashes an application"
+- added later: Improvement, 3 SP, not resolved yet | "Windows: SearchBar should show No Results text if there are no results in a search"
+- added later: Bug, 3 SP, not resolved yet | "Android: Setting a TextField's padding resets its alignment to left/center"
+- added later: New Feature, 5 SP, not resolved yet | "iOS 11 / Android O: Add support for Password AutoFill"
+- added later: New Feature, no estimate, not resolved yet | "Android / iOS 11: Add support for drag-and-drop"
+- added later: New Feature, 8 SP, not resolved yet | "Android O: Autofill Framework"
+- added later: Improvement, 13 SP, resolved on day 1.4 | "Windows: List view performance affected"
+- added later: Bug, 5 SP, not resolved yet | "Android: Unable to add ti.map to a ListView"
+- added later: Story, 1 SP, resolved on day 1.1 | "Hyperloop: Android - How to instantiate native Android Drawable?"
+- added later: New Feature, 8 SP, not resolved yet | "Android: Support TextInputLayout"
+- ... and 6 more issues of the same kinds
+
+=== Board B100 ===
+Team: Project C (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 1; share that closed more than a day late 0.67; average days late 2.2; average issues completed 0.0.
+Committed at the start: 3 issues; story points recorded on 0 of them (total 0).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "Backup is failing for large instances"
+- committed: Bug, no estimate, not resolved yet | "Audit logs displaying Anonymous for users who execute a site backup"
+- committed: Bug, no estimate, not resolved yet | "HTML Exports fails in Spaces with more than 3 GB in Attachments"
+
+=== Board B044 ===
+Team: Project B (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.26; issues carried over from the last one 5; share that closed more than a day late 0.33; average days late 3.1; average issues completed 1.0.
+Committed at the start: 1 issues; story points recorded on 0 of them (total 0).
+Now: day 6.5 of 13.0 (halfway). Committed issues resolved so far: 0 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 7, of which resolved: 0.
+Issues:
+- committed: Improvement, 8 SP, not resolved yet | "[product] compliance with the GDPR"
+- added later: Bug, 8 SP, not resolved yet | "iOS Debug: Not able to debug on iOS Simulator version [version]"
+- added later: Bug, 5 SP, not resolved yet | "Terminal Editor shows last two characters repeated as they are typed"
+- added later: Improvement, 3 SP, not resolved yet | "Update http://go.[product].com/installer_git_windows.exe link to Git-[version] 32 bit version"
+- added later: Improvement, 5 SP, not resolved yet | "Install Java [version] with the [product] [version] installers"
+- added later: Bug, 8 SP, not resolved yet | "Windows: [product] Debugging is not working on windows 10"
+- added later: Bug, 3 SP, not resolved yet | "Cannot fully scroll tiapp.xml until view is resized"
+- added later: New Feature, 21 SP, not resolved yet | "Support JS ES6 grammar"
+
+=== Board B115 ===
+Team: Project D (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.25; issues carried over from the last one 3; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.7.
+Committed at the start: 1 issues; story points recorded on 1 of them (total 3).
+Now: day 3.5 of 7.0 (halfway). Committed issues resolved so far: 0 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Bug, 3 SP, not resolved yet | "Calling ImportExportManager.doImport with a space export without setting the space key rebuilds the entire ancestor tabl..."
+- added later: Bug, 3 SP, not resolved yet | "[product] issues Macro instead of Epic Name showing Epic Link column"
+
+=== Board B049 ===
+Team: Project H (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.07; issues carried over from the last one 4; share that closed more than a day late 0.33; average days late 1.2; average issues completed 0.3.
+Committed at the start: 4 issues; story points recorded on 4 of them (total 41).
+Now: day 3.5 of 7.0 (halfway). Committed issues resolved so far: 1 of 4. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: New Feature, 4 SP, not resolved yet | "Create and publish release note for CLI [version]"
+- committed: New Feature, 8 SP, not resolved yet | "Create and publish release note for SDK [version]"
+- committed: Improvement, 24 SP, resolved on day 0.0 | "Review and revise the APS documentation"
+- committed: Bug, 5 SP, not resolved yet | "Updating Android Push Notification documentation"
+- added later: Bug, no estimate, not resolved yet | "ti.identity documentation is not complete"
+
+=== Board B074 ===
+Team: Project D (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.17; issues carried over from the last one 1; share that closed more than a day late 0.33; average days late 0.9; average issues completed 1.7.
+Committed at the start: 5 issues; story points recorded on 3 of them (total 9).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 5. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "Rendering of create button in [product] header bar is very slow due to permissions checks"
+- committed: Bug, 3 SP, not resolved yet | "Unable to delete space after import from [product] Cloud hosted export/import"
+- committed: Suggestion, no estimate, not resolved yet | "Introduce a Scheduled job to empty Synchrony tables in [product]."
+- committed: Bug, 3 SP, not resolved yet | "XML Exports containing special characters (like an Ellipsis) in Highlighted Inline Comments Increases String Length, cau..."
+- committed: Bug, 3 SP, not resolved yet | "Space PDF Export - links to page anchors does not work properly"
+
+=== Board B012 ===
+Team: Project H (name hidden). Planned sprint length: 4.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 5; share that closed more than a day late 0.00; average days late 0.1; average issues completed 0.0.
+Committed at the start: 2 issues; story points recorded on 1 of them (total 8).
+Now: day 2.0 of 4.0 (halfway). Committed issues resolved so far: 0 of 2. Committed issues moved out of the sprint: 1. Issues added since the start: 2, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "Fix potentially broken API docs"
+- committed: New Feature, 8 SP, moved out of the sprint | "Create and publish release note for [product] [version]"
+- added later: New Feature, 8 SP, not resolved yet | "Create and publish release note for [product] [version]"
+- added later: Improvement, 8 SP, not resolved yet | "Create and publish release note for SDK [version]"
+
+=== Board B107 ===
+Team: Project F (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 5.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.33; issues carried over from the last one 6; share that closed more than a day late 0.00; average days late 0.5; average issues completed 5.7.
+Committed at the start: 3 issues; story points recorded on 2 of them (total 12).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "MessagePropertyMapContext isn't deserializable with Kryo"
+- committed: Task, 4 SP, not resolved yet | "Fix SynchronizedFlowRefOnMuleContextStartTestCase"
+- committed: Bug, 8 SP, not resolved yet | "Type Changes are inconsistent on MEL"
+- added later: Task, 1 SP, not resolved yet | "Update spring schemas to [version]"
+
+=== Board B063 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.56; issues carried over from the last one 4; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.7.
+Committed at the start: 4 issues; story points recorded on 4 of them (total 18).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 2 of 4. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 1.
+Issues:
+- committed: Bug, 3 SP, not resolved yet | "OperationReconciliationTest.AgentPendingOperationAfterMasterFailover is flaky again (3x) due to orphan operations"
+- committed: Task, 5 SP, resolved on day 1.8 | "Example framework for feedback on agent default resources"
+- committed: Task, 5 SP, resolved on day 1.4 | "Add metrics for offer operation feedback"
+- committed: Bug, 5 SP, not resolved yet | "Master crashes when framework changes principal on re-registration"
+- added later: Task, 3 SP, resolved on day 1.8 | "Add the glog patch to pass microseconds via the LogSink interface."
+
+=== Board B024 ===
+Team: Project F (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.21; issues carried over from the last one 18; share that closed more than a day late 0.00; average days late 0.5; average issues completed 4.3.
+Committed at the start: 22 issues; story points recorded on 22 of them (total 93).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 3 of 22. Committed issues moved out of the sprint: 1. Issues added since the start: 5, of which resolved: 1.
+Issues:
+- committed: Task, 2 SP, moved out of the sprint | "Update reactor to [version]-M1 with error handling support"
+- committed: Bug, 2 SP, not resolved yet | "Overriding _muleComponentInitialStateManager doesn't work"
+- committed: Bug, 2 SP, not resolved yet | "Double exception received to error handler when there is an Internal Server Error"
+- committed: Task, 3 SP, not resolved yet | "Add groupCorrelation to DW binding context and SDK Correlation Info"
+- committed: Bug, 4 SP, not resolved yet | "NPE thrown when intercepting failing MP inside SubFlow called from MUnit test"
+- committed: Task, 4 SP, resolved on day 6.7 | "Update [product] back-pressure support to integrate with new SDK back-pressure support."
+- committed: Bug, 2 SP, not resolved yet | "API broken by [issue]"
+- committed: Bug, 2 SP, not resolved yet | "API broken by [issue]"
+- committed: Task, 2 SP, not resolved yet | "Move modules/policy-api to a separated repository"
+- committed: Task, 2 SP, not resolved yet | "Move modules/http-policy-api to a separated repository"
+- committed: Task, 2 SP, not resolved yet | "Move modules/dsl-api to a separated repository"
+- committed: Enhancement Request, 8 SP, not resolved yet | "Add the ability to specify the data folder location for an application"
+- committed: Task, 16 SP, not resolved yet | "Implement aggregators extension"
+- committed: Task, 8 SP, not resolved yet | "Support notifications in the SDK"
+- committed: Enhancement Request, 2 SP, not resolved yet | "Add a splash information about the thread configurations calculated by [product] 4"
+- committed: Task, 4 SP, not resolved yet | "AbstractExecutableComponent doesn't complete/terminate created Eventcontexts"
+- committed: Task, 4 SP, resolved on day 0.1 | "Add onRedeploy deployment notification"
+- committed: Task, 4 SP, not resolved yet | "Optimise HTTP listener response streaming buffer size"
+- committed: Bug, 4 SP, resolved on day 0.8 | "SAXParseException when deploying apps using parallel deployment"
+- committed: Enhancement Request, 8 SP, not resolved yet | "Add a way to patch partially [product] 4 services"
+- committed: Task, 0 SP, not resolved yet | "Document new expressions for common uses cases"
+- committed: Bug, 8 SP, not resolved yet | "SessionHandler picks wrong serializer when connector is on domain"
+- added later: Bug, 2 SP, not resolved yet | "MessageProcessor post-invoke notification missing when an error occurs"
+- added later: Task, 1 SP, resolved on day 5.1 | "Update required java and maven versions in .md files"
+- added later: Bug, 0 SP, not resolved yet | "Source errors do not contain app location info when logged"
+- added later: Bug, 2 SP, not resolved yet | "NullPointerException running API compatibility check maven plugin"
+- added later: Enhancement Request, 0 SP, not resolved yet | "Create POLICY artifact type"

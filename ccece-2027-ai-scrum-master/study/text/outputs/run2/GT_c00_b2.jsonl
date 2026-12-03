@@ -1,0 +1,20 @@
+{"id": "B017", "warn": true, "p_late": 0.65, "unfinished": 0.62, "message": "Heads-up: we've committed 44 issues while our recent sprints finished about half of what we planned and two of the last three closed late. Let's agree now on what's truly must-do and park the rest."}
+{"id": "B076", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B111", "warn": false, "p_late": 0.22, "unfinished": 0.6, "message": ""}
+{"id": "B056", "warn": true, "p_late": 0.58, "unfinished": 0.8, "message": "We've taken on 12 issues, four of them unestimated, and lately we've been closing about one issue per sprint. Let's trim the domain-socket work to what we can really land in nine days."}
+{"id": "B073", "warn": false, "p_late": 0.25, "unfinished": 0.6, "message": ""}
+{"id": "B032", "warn": true, "p_late": 0.65, "unfinished": 0.77, "message": "34 issues is far above what we've been completing, and two of our last three sprints ran late. Please flag the top priorities today so we can close on time."}
+{"id": "B091", "warn": false, "p_late": 0.2, "unfinished": 0.85, "message": ""}
+{"id": "B027", "warn": false, "p_late": 0.35, "unfinished": 0.65, "message": ""}
+{"id": "B004", "warn": false, "p_late": 0.18, "unfinished": 0.75, "message": ""}
+{"id": "B061", "warn": false, "p_late": 0.2, "unfinished": 0.6, "message": ""}
+{"id": "B039", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B084", "warn": false, "p_late": 0.23, "unfinished": 0.7, "message": ""}
+{"id": "B006", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B071", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}
+{"id": "B030", "warn": false, "p_late": 0.35, "unfinished": 0.75, "message": ""}
+{"id": "B096", "warn": false, "p_late": 0.15, "unfinished": 0.65, "message": ""}
+{"id": "B102", "warn": false, "p_late": 0.22, "unfinished": 0.65, "message": ""}
+{"id": "B036", "warn": true, "p_late": 0.8, "unfinished": 0.7, "message": "All three of our last sprints closed late, and the model rates this one high-risk too. Let's agree on the close date now and drop anything that isn't on track by mid-sprint."}
+{"id": "B066", "warn": true, "p_late": 0.45, "unfinished": 0.6, "message": "Two of our last three sprints closed over a week late, and this one carries 61 points, including a 21-point feature. Let's decide early what we'll move out if the big items slip."}
+{"id": "B106", "warn": true, "p_late": 0.6, "unfinished": 0.75, "message": "We didn't close any committed issues in our recent sprints, and two of these four bugs have no estimate yet. Let's size them today and agree on what's realistic before the end date."}

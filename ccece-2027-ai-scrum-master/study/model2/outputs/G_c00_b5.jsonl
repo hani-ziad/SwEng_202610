@@ -1,0 +1,20 @@
+{"id": "B029", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B114", "warn": false, "p_late": 0.25, "unfinished": 0.68, "message": ""}
+{"id": "B104", "warn": false, "p_late": 0.3, "unfinished": 0.72, "message": ""}
+{"id": "B001", "warn": true, "p_late": 0.75, "unfinished": 0.7, "message": "This sprint looks likely to close late: 21 issues are committed, many without estimates, and the last three sprints all closed late by about 16 days on average. Consider trimming scope or closing the sprint on time."}
+{"id": "B048", "warn": false, "p_late": 0.3, "unfinished": 0.67, "message": ""}
+{"id": "B066", "warn": true, "p_late": 0.45, "unfinished": 0.58, "message": "Two of your last three sprints closed late, by about 10 days on average, and this one carries 61 points in only 7 issues. Check that the big items can finish and that the sprint gets closed on time."}
+{"id": "B085", "warn": true, "p_late": 0.75, "unfinished": 0.75, "message": "This sprint has 21 issues and 118 points, while the team has been finishing only about 2 issues per sprint. Expect a lot to remain open at the end, so consider cutting scope now."}
+{"id": "B020", "warn": true, "p_late": 0.45, "unfinished": 0.7, "message": "Two of this team's last three sprints closed late and many sprints run in parallel on this project. Keep an eye on closing this one on time even though it holds a single small story."}
+{"id": "B007", "warn": true, "p_late": 0.8, "unfinished": 0.7, "message": "This team has closed late in two of its last three sprints and 47 issues were carried over last time. With 16 issues committed again, the sprint is likely to overrun, so consider reducing scope."}
+{"id": "B034", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B045", "warn": false, "p_late": 0.15, "unfinished": 0.55, "message": ""}
+{"id": "B041", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B110", "warn": true, "p_late": 0.82, "unfinished": 0.8, "message": "Every one of this team's last three sprints closed late, by 13 days on average, and they completed under one issue per sprint. Twelve issues are committed, so reduce scope or plan for an overrun."}
+{"id": "B074", "warn": false, "p_late": 0.25, "unfinished": 0.7, "message": ""}
+{"id": "B113", "warn": true, "p_late": 0.55, "unfinished": 0.65, "message": "Two of the last three sprints closed late by about 4 days, and 9 issues were carried over last time. Watch that this sprint is wrapped up and closed in Jira on time."}
+{"id": "B099", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B027", "warn": false, "p_late": 0.12, "unfinished": 0.55, "message": ""}
+{"id": "B064", "warn": true, "p_late": 0.75, "unfinished": 0.65, "message": "All of this team's recent sprints closed late, by about 21 days on average, and they finished almost nothing in them. Make sure this sprint is actually closed on time, and cut scope if needed."}
+{"id": "B033", "warn": true, "p_late": 0.55, "unfinished": 0.65, "message": "23 issues were carried over from the last sprint and one of the last three closed late. With 17 issues committed, scope looks heavy, so consider trimming it."}
+{"id": "B095", "warn": true, "p_late": 0.55, "unfinished": 0.75, "message": "This team completes only about 3 issues per sprint and carried over 16 last time, yet 15 are committed now. Expect unfinished work and consider cutting scope."}

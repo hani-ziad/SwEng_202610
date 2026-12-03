@@ -1,0 +1,20 @@
+{"id": "B088", "warn": true, "p_late": 0.42, "unfinished": 0.85, "message": "Halfway through and only 1 of 15 committed tasks is done, with the nested-cgroup and resource-limit chain still open. Let's agree today what we can realistically finish and what to move out so we close on time."}
+{"id": "B117", "warn": false, "p_late": 0.33, "unfinished": 0.85, "message": ""}
+{"id": "B111", "warn": false, "p_late": 0.25, "unfinished": 0.85, "message": ""}
+{"id": "B090", "warn": false, "p_late": 0.12, "unfinished": 0.4, "message": ""}
+{"id": "B099", "warn": false, "p_late": 0.15, "unfinished": 0.5, "message": ""}
+{"id": "B107", "warn": false, "p_late": 0.22, "unfinished": 0.8, "message": ""}
+{"id": "B006", "warn": false, "p_late": 0.12, "unfinished": 0.78, "message": ""}
+{"id": "B018", "warn": true, "p_late": 0.45, "unfinished": 0.75, "message": "We're at day 6 of 12 with only 1 of 6 bugs fixed, and most of the rest have no estimate. Please flag which ones can really be closed by the end date so we can re-plan the others now."}
+{"id": "B045", "warn": false, "p_late": 0.2, "unfinished": 0.55, "message": ""}
+{"id": "B052", "warn": false, "p_late": 0.35, "unfinished": 0.75, "message": ""}
+{"id": "B060", "warn": true, "p_late": 0.5, "unfinished": 0.45, "message": "Four of the seven committed REST API items are still open at the halfway point, and new bugs keep coming in. Recent sprints closed several days late, so let's trim scope now rather than extend the sprint."}
+{"id": "B057", "warn": false, "p_late": 0.25, "unfinished": 0.65, "message": ""}
+{"id": "B037", "warn": false, "p_late": 0.25, "unfinished": 0.9, "message": ""}
+{"id": "B075", "warn": false, "p_late": 0.3, "unfinished": 0.65, "message": ""}
+{"id": "B015", "warn": false, "p_late": 0.2, "unfinished": 0.0, "message": ""}
+{"id": "B021", "warn": false, "p_late": 0.25, "unfinished": 0.5, "message": ""}
+{"id": "B030", "warn": true, "p_late": 0.42, "unfinished": 0.85, "message": "We're halfway and none of the 15 committed issues is resolved yet. Let's pick the cgroups and resource-limit tasks we can actually land by the end date and move the rest out now."}
+{"id": "B028", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}
+{"id": "B040", "warn": true, "p_late": 0.65, "unfinished": 0.9, "message": "The only committed bug is still open at the halfway point, and our last sprints all closed late. Please confirm whether the hyperlink fix will land by the end date, or we should plan to close on time and carry it over."}
+{"id": "B118", "warn": true, "p_late": 0.42, "unfinished": 0.55, "message": "Four of six committed items are still open at the halfway point, and two of our last three sprints closed late. Let's decide now what we can finish by the end date and what to carry over."}

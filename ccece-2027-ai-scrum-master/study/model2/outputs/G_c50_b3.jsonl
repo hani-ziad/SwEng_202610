@@ -1,0 +1,20 @@
+{"id": "B116", "warn": true, "p_late": 0.85, "unfinished": 0.8, "message": "Nothing from the 9 committed issues is resolved at the halfway point, and 45 issues were added on top. This team has closed late in every recent sprint, so please re-check scope now."}
+{"id": "B020", "warn": true, "p_late": 0.5, "unfinished": 0.05, "message": "The one committed issue is done, but 7 of the 11 added issues are still open and unestimated. This team closed late in two of its last three sprints, so check whether the open work will be finished or moved before the end date."}
+{"id": "B081", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}
+{"id": "B097", "warn": false, "p_late": 0.15, "unfinished": 0.6, "message": ""}
+{"id": "B088", "warn": false, "p_late": 0.35, "unfinished": 0.85, "message": ""}
+{"id": "B030", "warn": true, "p_late": 0.4, "unfinished": 0.83, "message": "None of the 15 committed issues is resolved at the halfway point. Please check whether the scope is realistic for the remaining days."}
+{"id": "B022", "warn": true, "p_late": 0.6, "unfinished": 0.8, "message": "The only committed issue is still open at the halfway point and has no estimate. This team has closed late in all of its last three sprints, so please check that it can finish on time."}
+{"id": "B083", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}
+{"id": "B013", "warn": true, "p_late": 0.45, "unfinished": 0.9, "message": "None of the 7 committed issues is resolved at the halfway point, and 82 issues were added. The scope is growing much faster than work is closing, so please re-prioritize now."}
+{"id": "B087", "warn": false, "p_late": 0.2, "unfinished": 0.8, "message": ""}
+{"id": "B019", "warn": true, "p_late": 0.4, "unfinished": 0.6, "message": "Only 1 of 4 committed bugs is resolved at the halfway point, and two have no estimate. This team has closed late in most recent sprints, so check whether the rest can finish in time."}
+{"id": "B037", "warn": false, "p_late": 0.2, "unfinished": 0.9, "message": ""}
+{"id": "B040", "warn": true, "p_late": 0.55, "unfinished": 0.85, "message": "The only committed issue is still open at the halfway point and has no estimate. This team closed late in all three of its last sprints, so please check that it can finish on time."}
+{"id": "B060", "warn": true, "p_late": 0.45, "unfinished": 0.45, "message": "Three of 7 committed issues are done at the halfway point, and 2 of the 3 added bugs are still open. This team often runs late, so check that the remaining work will be done by the end date."}
+{"id": "B080", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}
+{"id": "B025", "warn": false, "p_late": 0.2, "unfinished": 0.5, "message": ""}
+{"id": "B018", "warn": false, "p_late": 0.35, "unfinished": 0.8, "message": ""}
+{"id": "B021", "warn": false, "p_late": 0.3, "unfinished": 0.5, "message": ""}
+{"id": "B086", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B052", "warn": false, "p_late": 0.35, "unfinished": 0.7, "message": ""}

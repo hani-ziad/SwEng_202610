@@ -1,0 +1,304 @@
+You are acting as an AI assistant to a Scrum Master. For each sprint board below, decide
+whether to warn the team NOW that the sprint is likely to close late, meaning it will be closed in Jira more
+than one day after its planned end date. A warning interrupts the team, so do not warn without reason; a
+missed late sprint is costly too. Also estimate how much of the committed work will still be unresolved
+at the planned end date.
+
+You see the sprint exactly as it stood at the replay point. Judge every board on its own; boards come from
+different teams and are in random order. Do not use any tools, files or web access: answer from the text only.
+
+Answer with one JSON object per board, one per line, and nothing else:
+{"id": "<board id>", "warn": true or false, "p_late": <your probability from 0 to 1 that it closes late>, "unfinished": <your estimate from 0 to 1 of the share of the committed issues that will still be unresolved at the planned end date>, "message": "<if warn is true, the one or two sentences you would send the team; otherwise empty>"}
+
+Each issue line ends with the issue's title as it stood at the replay point. Product names, issue
+keys and version numbers in titles are replaced by placeholders.
+
+=== Board B102 ===
+Team: Project C (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 2.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.42; issues carried over from the last one 0; share that closed more than a day late 0.00; average days late 0.6; average issues completed 0.7.
+Committed at the start: 3 issues; story points recorded on 0 of them (total 0).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, no estimate | "Backup is failing for large instances"
+- Bug, no estimate | "Audit logs displaying Anonymous for users who execute a site backup"
+- Bug, no estimate | "HTML Exports fails in Spaces with more than 3 GB in Attachments"
+
+=== Board B084 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.31; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.3; average issues completed 2.0.
+Committed at the start: 6 issues; story points recorded on 6 of them (total 44).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, 5 SP | "Project icons aren't being shown, after migrating to eclipse-oxygen"
+- Bug, 8 SP | "Customer get error popup every seconds in the [product]"
+- Bug, 5 SP | "Mac: [product] [product] [product] menus are greyed out on OSX [version] Beta (17B42a)."
+- Bug, 5 SP | "[product] [product] crashes intermittently on clearing logs"
+- Bug, 13 SP | "Mac: [product] [product] freezes with the latest JDK 8u151 or JDK 8u152"
+- Improvement, 8 SP | "[product] [product] [product] support for JDK [version]/153 and JDK 9"
+
+=== Board B081 ===
+Team: Project D (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.19; issues carried over from the last one 3; share that closed more than a day late 0.33; average days late 4.7; average issues completed 0.7.
+Committed at the start: 5 issues; story points recorded on 3 of them (total 11).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, no estimate | "Companion should deregister custom protocol on uninstall"
+- Bug, no estimate | "Companion file dialog view button links to preview on attachment owner page"
+- Bug, 3 SP | "Having Collaborative Editing disabled and HTTPS will cause macros' titles to not show up"
+- Bug, 3 SP | "When using Editor, scrollbar does not work at top of the page"
+- Bug, 5 SP | "Not able to link text to an anchor on a template page."
+
+=== Board B120 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.25; issues carried over from the last one 6; share that closed more than a day late 0.00; average days late 0.3; average issues completed 2.0.
+Committed at the start: 5 issues; story points recorded on 5 of them (total 39).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, 5 SP | "[product]: All Apple Watches are listed for all simulators"
+- Bug, 8 SP | "Debugger: Android - Breakpoints skipped during debugging"
+- Bug, 5 SP | "iOS Debugger: JSCore: NPE on click of any debug control button after debug has been terminated"
+- Bug, 8 SP | "iOS Debugger: JSCore: Variables not shown in variable window when debug on iOS simulator"
+- New Feature, 13 SP | "Use appc daemon to request system info"
+
+=== Board B002 ===
+Team: Project E (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.47; issues carried over from the last one 18; share that closed more than a day late 0.33; average days late 1.0; average issues completed 13.0.
+Committed at the start: 17 issues; story points recorded on 15 of them (total 27).
+Now: day 0, planning has just finished.
+Issues:
+- Story, 3 SP | "Add gimbal optic mount support to linear stage controller"
+- Story, no estimate | "CSC Design for /doc/ folders"
+- Story, no estimate | "TMA Work"
+- Story, 2 SP | "Fill out general CSC overview"
+- Story, 3 SP | "Organize the hexapod code by MOOG"
+- Story, 3 SP | "Abstract the interface of deblending code in ts_wep"
+- Story, 2 SP | "Support the AuxTel data in ts_wep"
+- Story, 3 SP | "Deploy TSS sal [version]/xml [version] at NCSA"
+- Story, 2 SP | "Record salobj topic read/write speed in SQuaSH"
+- Story, 2 SP | "Resolve last 2 MTMount tests"
+- Story, 2 SP | "Resolve Issues with Single file tests"
+- Story, 0 SP | "Fix Contributing entry for ts_ATDome and my other T&S packages"
+- Improvement, 0 SP | "Remove the setSimulationMode command from SALGenerics"
+- Improvement, 0 SP | "Update ts_Dockerfiles to use simulation_mode instead of initial_simulation_mode"
+- Improvement, 0 SP | "Test descriptions for arrays topics once [issue] is fixed"
+- Story, 2 SP | "Document the end-to-end build/deploy/test strategy in a tech note"
+- Improvement, 3 SP | "Get agreement on how alarms should be escalated for the Watcher"
+
+=== Board B054 ===
+Team: Project H (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 2.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.07; issues carried over from the last one 4; share that closed more than a day late 0.33; average days late 1.0; average issues completed 0.3.
+Committed at the start: 5 issues; story points recorded on 5 of them (total 52).
+Now: day 0, planning has just finished.
+Issues:
+- New Feature, 8 SP | "Create and publish release note for SDK [version]"
+- Improvement, 8 SP | "Replace the old icons in the API docs on the Appc docs site"
+- New Feature, 4 SP | "Create and publish release note for CLI [version]"
+- New Feature, 8 SP | "Create and publish release note for CLI [version]"
+- Improvement, 24 SP | "Review and revise the APS documentation"
+
+=== Board B100 ===
+Team: Project C (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 1; share that closed more than a day late 0.67; average days late 2.2; average issues completed 0.0.
+Committed at the start: 3 issues; story points recorded on 0 of them (total 0).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, no estimate | "Backup is failing for large instances"
+- Bug, no estimate | "Audit logs displaying Anonymous for users who execute a site backup"
+- Bug, no estimate | "HTML Exports fails in Spaces with more than 3 GB in Attachments"
+
+=== Board B089 ===
+Team: Project D (name hidden). Planned sprint length: 4.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.0.
+Committed at the start: 3 issues; story points recorded on 2 of them (total 4).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, no estimate | "[product] Charts are not available for your version of [product]. Upgrade to [product] [version] or later to use this ma..."
+- Bug, 1 SP | "Epic Link column in [product]'s Insert [product] Issue/Filter is not displayed properly"
+- Bug, 3 SP | "user receives email notification even though restriction have been applied to the page"
+
+=== Board B001 ===
+Team: Project E (name hidden). Planned sprint length: 25.0 days.
+Other sprints of this project open at the same time: 4.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.24; issues carried over from the last one 25; share that closed more than a day late 1.00; average days late 16.2; average issues completed 10.7.
+Committed at the start: 21 issues; story points recorded on 14 of them (total 82).
+Now: day 0, planning has just finished.
+Issues:
+- Story, no estimate | "Create covariance/correlation objects for MultiProFit ellipses"
+- Story, 47 SP | "Improve scarlet initialization"
+- Story, 1 SP | "Remove SubaruMakeCoaddTempExpTask after S19A AND problem fixed upstream"
+- Story, 4 SP | "Make plots showing position and magnitude dependence of coordinate offsets for fakes QA plots."
+- Story, 3 SP | "Do not update sources that scarlet cannot initialize"
+- Story, no estimate | "Support > 32 patches indices per tract in HscMapper"
+- Story, 2 SP | "Apply jointcal/meas_mosaic in Gen3 MakeWarpTask"
+- Story, 2 SP | "Add finer-grained unit tests to fgcmcal and improve test coverage"
+- Story, 4 SP | "Figure out why matching is failing after fake sources have been inserted"
+- Story, no estimate | "Refactor qa.explorer.functors and make robust for move to pipe_tasks"
+- Story, no estimate | "Make TransformObjectCatalogsTask more Robust"
+- Story, 2 SP | "Change read/write of fake source catalog to use new pipeline task"
+- Story, 4 SP | "Make CompareWarp the Default Coaddition Algorithm"
+- Story, 1 SP | "Add instruction to push to branch in developer.[product].io/work/flow.html#merging"
+- Story, 1 SP | "Initialize HeavyFootprint with a 1D array of pixel values"
+- Story, no estimate | "Make pipe_analysis compliant with [product] coding standards"
+- Story, 8 SP | "Work out / write up cell-based coadd mathematics"
+- Story, 2 SP | "Convolve masks in modelPsfMatch with nearest neighbor"
+- Story, 1 SP | "Check log-based provenance of weekly RC processing inputs"
+- Improvement, no estimate | "Enhancements to HTM indexed reference catalog system"
+- Story, no estimate | "Parallelize reference catalog ingestion"
+
+=== Board B022 ===
+Team: Project C (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.44; issues carried over from the last one 0; share that closed more than a day late 1.00; average days late 14.7; average issues completed 0.7.
+Committed at the start: 1 issues; story points recorded on 0 of them (total 0).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, no estimate | "Byline links reference to 404 pages if a user has a slow internet connection"
+
+=== Board B096 ===
+Team: Project H (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.26; issues carried over from the last one 3; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.3.
+Committed at the start: 3 issues; story points recorded on 3 of them (total 24).
+Now: day 0, planning has just finished.
+Issues:
+- Improvement, 4 SP | "Create and publish release note for CLI [version]"
+- New Feature, 8 SP | "Create and publish release note for SDK [version]"
+- Improvement, 12 SP | "Update installation details for Android SDK"
+
+=== Board B003 ===
+Team: Project H (name hidden). Planned sprint length: 3.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.11; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.3.
+Committed at the start: 3 issues; story points recorded on 3 of them (total 16).
+Now: day 0, planning has just finished.
+Issues:
+- New Feature, 4 SP | "Create and publish release note for CLI [version]"
+- New Feature, 8 SP | "Create and publish release note for SDK [version]"
+- Bug, 4 SP | "Create and publish release note for [product] [version]"
+
+=== Board B059 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.34; issues carried over from the last one 5; share that closed more than a day late 0.33; average days late 10.0; average issues completed 4.0.
+Committed at the start: 12 issues; story points recorded on 9 of them (total 46).
+Now: day 0, planning has just finished.
+Issues:
+- Task, 5 SP | "Implement relative path computation for stout"
+- Task, 1 SP | "Implement chmod() support for stout"
+- Task, 3 SP | "Let the command executor connect through a domain socket when available"
+- Task, no estimate | "Let the default executor connect through a domain socket when available"
+- Task, 5 SP | "Implement agent code to listen on a domain socket"
+- Task, no estimate | "Create code to bind-mount domain sockets into [product]-type executor containers"
+- Task, no estimate | "Implement agent code to create a domain socket on startup"
+- Task, 5 SP | "Implement `enable_http_executor_domain_sockets` agent flag"
+- Improvement, 13 SP | "Improve v1 operator API read performance."
+- Bug, 8 SP | "Allocator method dispatches can be reordered (relative to scheduler API calls which triggered them)."
+- Bug, 1 SP | "Nvml isolator cannot be disabled which makes it impossible to exclude non-free code"
+- Improvement, 5 SP | "Parallel reads for master v1 state calls"
+
+=== Board B020 ===
+Team: Project E (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 5.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.17; issues carried over from the last one 12; share that closed more than a day late 0.67; average days late 3.7; average issues completed 4.0.
+Committed at the start: 1 issues; story points recorded on 1 of them (total 1).
+Now: day 0, planning has just finished.
+Issues:
+- Story, 1 SP | "Add getCenter to Box2I"
+
+=== Board B028 ===
+Team: Project B (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.25; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.1; average issues completed 1.0.
+Committed at the start: 7 issues; story points recorded on 7 of them (total 39).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, 8 SP | "iOS Debug: Not able to debug on iOS Simulator version [version]"
+- Bug, 5 SP | "[product] unable to load provisioning profiles after SDK/CLI upgrade"
+- Bug, 5 SP | "[product]: Default android mobile module has errors with Java 9"
+- Improvement, 3 SP | "Update http://go.[product].com/installer_git_windows.exe link to Git-[version] 32 bit version"
+- Improvement, 5 SP | "Install Java [version] with the [product] [version] installers"
+- Bug, 5 SP | "Unable to find Xcode and certificates"
+- Bug, 8 SP | "Windows: [product] Debugging is not working on windows 10"
+
+=== Board B101 ===
+Team: Project D (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.06; issues carried over from the last one 5; share that closed more than a day late 0.67; average days late 5.1; average issues completed 0.3.
+Committed at the start: 7 issues; story points recorded on 1 of them (total 3).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, no estimate | "Nested groups with uppercase letters cannot be removed from [product], after having been synced initially"
+- Bug, 3 SP | "Page Properties Report Macro Doesn't Render If With Parent Filter is Applied."
+- Bug, no estimate | "Synchrony will sometimes return Set-Cookie headers if using XHR fallback mode"
+- Bug, no estimate | "Add constraints upgrade task is very slow in instances with a large amount of users"
+- Bug, no estimate | "PPTX File Conversion Service causes Sustained CPU Spike, OOME if the file contain charts"
+- Bug, no estimate | "Space import failing with the error message could not execute statement"
+- Bug, no estimate | "Request Access feature does not notify space administrators as expected"
+
+=== Board B079 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.26; issues carried over from the last one 3; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.7.
+Committed at the start: 5 issues; story points recorded on 5 of them (total 55).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, 8 SP | "Null Pointer Exception shown on [product] launch with a new workspace"
+- Bug, 5 SP | "Issues with Android SDK setup from [product]"
+- Bug, 8 SP | "Windows: [product] Debugging is not working on windows 10"
+- New Feature, 21 SP | "Support JS ES6 grammar"
+- Bug, 13 SP | "[product] [product] doesn't start"
+
+=== Board B117 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.22; issues carried over from the last one 3; share that closed more than a day late 0.33; average days late 2.6; average issues completed 1.0.
+Committed at the start: 3 issues; story points recorded on 2 of them (total 16).
+Now: day 0, planning has just finished.
+Issues:
+- Improvement, 8 SP | "Install node.js [version] with the [product] [version] installers"
+- Improvement, no estimate | "Windows: Remove Windows [version] options from packaging when using SDK [version]"
+- Bug, 8 SP | "Debugger: Android - Breakpoints skipped during debugging"
+
+=== Board B095 ===
+Team: Project G (name hidden). Planned sprint length: 11.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.06; issues carried over from the last one 16; share that closed more than a day late 0.33; average days late 0.8; average issues completed 3.0.
+Committed at the start: 15 issues; story points recorded on 14 of them (total 66).
+Now: day 0, planning has just finished.
+Issues:
+- Bug, 3 SP | "Android: Error building SDK if python 3 is installed"
+- Improvement, 5 SP | "Android: Log build warnings if res files have invalid names"
+- Bug, 3 SP | "Android: Can't set versionCode via AndroidManifest.xml as of [version]"
+- Bug, 5 SP | "Android: Heavy image processing methods do not trigger GC"
+- Improvement, no estimate | "Android: Be able to determine dark / light theme, as well as changes on it"
+- Improvement, 5 SP | "Android: Build x86_64 module libraries"
+- Improvement, 5 SP | "Android: Add Java 8 support"
+- Improvement, 5 SP | "Android: Hyperloop should allow access to a Java inner class within an inner class"
+- Improvement, 5 SP | "Android: Allow Hyperloop to access [product]'s core Java classes"
+- Improvement, 2 SP | "Android: Remove getter and setter warnings"
+- New Feature, 13 SP | "CLI: Move [product] optimizations into core SDK build"
+- Bug, 2 SP | "iOS: MusicLibrary compilation error in [version]"
+- Bug, 5 SP | "Android. TableViewRow bugs"
+- New Feature, 3 SP | "Android: Support building app bundles"
+- New Feature, 5 SP | "Android: Add Kotlin language support for modules"
+
+=== Board B087 ===
+Team: Project H (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.07; issues carried over from the last one 4; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.3.
+Committed at the start: 5 issues; story points recorded on 3 of them (total 24).
+Now: day 0, planning has just finished.
+Issues:
+- New Feature, 8 SP | "Create and publish release note for CLI [version]"
+- New Feature, 8 SP | "Create and publish release note for SDK [version]"
+- New Feature, 8 SP | "Create and publish release note for [product] [version]"
+- Bug, no estimate | "Fix and/or report broken CSH links for SDK"
+- New Feature, no estimate | "Beginner's tutorials for getting started with Hyperloop"

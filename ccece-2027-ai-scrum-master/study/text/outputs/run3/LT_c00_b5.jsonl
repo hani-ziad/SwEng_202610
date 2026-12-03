@@ -1,0 +1,20 @@
+{"id": "B042", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B118", "warn": true, "p_late": 0.55, "unfinished": 0.85, "message": "Heads up: two of our last three sprints closed late and we finished very little of what we committed. Let's agree now which of these six items truly fits in two weeks and plan to close the sprint on its end date."}
+{"id": "B056", "warn": false, "p_late": 0.35, "unfinished": 0.8, "message": ""}
+{"id": "B110", "warn": true, "p_late": 0.8, "unfinished": 0.85, "message": "Our last three sprints all closed late, on average 13 days past the end date. Let's trim this sprint to what we can realistically finish and close it on time, carrying the rest forward explicitly."}
+{"id": "B057", "warn": false, "p_late": 0.12, "unfinished": 0.6, "message": ""}
+{"id": "B061", "warn": false, "p_late": 0.25, "unfinished": 0.6, "message": ""}
+{"id": "B002", "warn": false, "p_late": 0.35, "unfinished": 0.55, "message": ""}
+{"id": "B003", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B082", "warn": false, "p_late": 0.3, "unfinished": 0.6, "message": ""}
+{"id": "B037", "warn": false, "p_late": 0.15, "unfinished": 0.75, "message": ""}
+{"id": "B046", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B040", "warn": true, "p_late": 0.6, "unfinished": 0.7, "message": "Each of our last three sprints closed more than a day late. Please plan to close this one on its end date, even if the hyperlink bug has to carry over."}
+{"id": "B044", "warn": false, "p_late": 0.35, "unfinished": 0.75, "message": ""}
+{"id": "B102", "warn": false, "p_late": 0.2, "unfinished": 0.6, "message": ""}
+{"id": "B067", "warn": false, "p_late": 0.4, "unfinished": 0.9, "message": ""}
+{"id": "B015", "warn": false, "p_late": 0.35, "unfinished": 0.85, "message": ""}
+{"id": "B022", "warn": true, "p_late": 0.75, "unfinished": 0.6, "message": "Our recent sprints have all closed late, about two weeks past the end date on average. Let's make sure this one closes on time, whether or not the byline bug is done."}
+{"id": "B064", "warn": true, "p_late": 0.8, "unfinished": 0.85, "message": "Our last three sprints all closed late, by about three weeks on average, and very little of the committed work got done. Let's pick the one or two bugs we can really finish and close the sprint on its planned date."}
+{"id": "B112", "warn": false, "p_late": 0.15, "unfinished": 0.85, "message": ""}
+{"id": "B080", "warn": false, "p_late": 0.2, "unfinished": 0.9, "message": ""}

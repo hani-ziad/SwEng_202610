@@ -1,0 +1,20 @@
+{"id": "B108", "warn": true, "p_late": 0.55, "unfinished": 0.6, "message": "Heads-up: this sprint looks at risk of closing late. Recent sprints finished about half their commitment and carried 10 issues over, so let's agree now on what can drop if we fall behind."}
+{"id": "B089", "warn": false, "p_late": 0.2, "unfinished": 0.8, "message": ""}
+{"id": "B040", "warn": true, "p_late": 0.6, "unfinished": 0.7, "message": "All of the last three sprints closed late. Please plan to close this one on its end date, even if the single bug has to move to the next sprint."}
+{"id": "B042", "warn": false, "p_late": 0.35, "unfinished": 0.65, "message": ""}
+{"id": "B046", "warn": false, "p_late": 0.3, "unfinished": 0.55, "message": ""}
+{"id": "B048", "warn": false, "p_late": 0.3, "unfinished": 0.7, "message": ""}
+{"id": "B098", "warn": false, "p_late": 0.25, "unfinished": 0.8, "message": ""}
+{"id": "B103", "warn": true, "p_late": 0.45, "unfinished": 0.75, "message": "Two of the last three sprints closed about five days late. Let's aim to close this one on its planned end date and move any open bugs to the next sprint."}
+{"id": "B093", "warn": false, "p_late": 0.15, "unfinished": 0.65, "message": ""}
+{"id": "B072", "warn": false, "p_late": 0.2, "unfinished": 0.65, "message": ""}
+{"id": "B067", "warn": true, "p_late": 0.45, "unfinished": 0.8, "message": "This sprint has 45 issues (373 SP), but recent sprints finished only about one issue each. Please pick the must-do items now and plan to close on time, moving the rest to the next sprint."}
+{"id": "B010", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B069", "warn": false, "p_late": 0.15, "unfinished": 0.8, "message": ""}
+{"id": "B025", "warn": false, "p_late": 0.15, "unfinished": 0.35, "message": ""}
+{"id": "B099", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B085", "warn": true, "p_late": 0.6, "unfinished": 0.75, "message": "This sprint is at high risk of closing late: 118 SP are committed, including two 21-SP RecyclerView rewrites, and 13 issues carried over last time. Let's trim the scope now."}
+{"id": "B064", "warn": true, "p_late": 0.8, "unfinished": 0.65, "message": "The last three sprints all closed late, by about 21 days on average. Please plan to close this one on its end date and carry over anything unfinished, instead of holding it open."}
+{"id": "B113", "warn": true, "p_late": 0.6, "unfinished": 0.6, "message": "Two of the last three sprints closed late and 9 issues carried over last time. Let's agree on priorities early so we can close on the planned date."}
+{"id": "B007", "warn": true, "p_late": 0.75, "unfinished": 0.7, "message": "High risk of a late close: 47 issues carried over last time, and two of the last three sprints ended late. Let's pick the must-finish stories now and close on the planned date."}
+{"id": "B075", "warn": false, "p_late": 0.25, "unfinished": 0.5, "message": ""}

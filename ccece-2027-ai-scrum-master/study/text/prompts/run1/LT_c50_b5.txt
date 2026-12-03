@@ -1,0 +1,460 @@
+You are acting as an AI assistant to a Scrum Master. For each sprint board below, decide
+whether to warn the team NOW that the sprint is likely to close late, meaning it will be closed in Jira more
+than one day after its planned end date. A warning interrupts the team, so do not warn without reason; a
+missed late sprint is costly too. Also estimate how much of the committed work will still be unresolved
+at the planned end date.
+
+You see the sprint exactly as it stood at the replay point. Judge every board on its own; boards come from
+different teams and are in random order. Do not use any tools, files or web access: answer from the text only.
+
+Answer with one JSON object per board, one per line, and nothing else:
+{"id": "<board id>", "warn": true or false, "p_late": <your probability from 0 to 1 that it closes late>, "unfinished": <your estimate from 0 to 1 of the share of the committed issues that will still be unresolved at the planned end date>, "message": "<if warn is true, the one or two sentences you would send the team; otherwise empty>"}
+
+Each issue line ends with the issue's title as it stood at the replay point. Product names, issue
+keys and version numbers in titles are replaced by placeholders.
+
+=== Board B110 ===
+Team: Project E (name hidden). Planned sprint length: 12.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.13; issues carried over from the last one 7; share that closed more than a day late 1.00; average days late 13.0; average issues completed 0.7.
+Committed at the start: 12 issues; story points recorded on 12 of them (total 40).
+Now: day 6.0 of 12.0 (halfway). Committed issues resolved so far: 0 of 12. Committed issues moved out of the sprint: 0. Issues added since the start: 31, of which resolved: 4.
+Issues:
+- committed: Story, 2 SP, not resolved yet | "Update LinearStage to salobj 4"
+- committed: Story, 4 SP, not resolved yet | "Install and test Foreman/Puppet deployment tools"
+- committed: Story, 5 SP, not resolved yet | "Setup and support M1M3 EFD for summit test campaign"
+- committed: Story, 5 SP, not resolved yet | "Update the Middleware Code by Moog to Use the Latest SAL Version"
+- committed: Improvement, 4 SP, not resolved yet | "Implement the ability to mute a Watcher alarm for a finite duration"
+- committed: Improvement, 3 SP, not resolved yet | "Implement unack and auto-ack in the Watcher"
+- committed: Improvement, 2 SP, not resolved yet | "Allow specifying checkpoints and log level when queueing a script"
+- committed: Story, 4 SP, not resolved yet | "M1M3 functional testing - part 1"
+- committed: Story, 4 SP, not resolved yet | "Prepare for the M1M3 functional testing in Chile"
+- committed: Story, 2 SP, not resolved yet | "Labview RT Installation on 2 machines"
+- committed: Story, 1 SP, not resolved yet | "Discuss with Rob RFW High level Design"
+- committed: Story, 3 SP, not resolved yet | "AuxTel Integration testing"
+- added later: Story, 1 SP, not resolved yet | "TMA Action Tracker Tasks"
+- added later: Story, 3 SP, not resolved yet | "chiller/white light high level logic"
+- added later: Story, 1 SP, not resolved yet | "Check that exposure time is in valid range"
+- added later: Improvement, 1 SP, not resolved yet | "Release new versions of ts_salobj, ts_ATDome, ts_scriptqueue once SAL 4 is released"
+- added later: Story, 2 SP, not resolved yet | "Unit tests for chillermodel"
+- added later: Story, 2 SP, not resolved yet | "Only allow changing simulation mode in STANDBY state"
+- added later: Story, 2 SP, not resolved yet | "Finish Telemetry publishing for whitelight"
+- added later: Story, 1 SP, not resolved yet | "SAL Build sheparding"
+- added later: Story, 1 SP, not resolved yet | "Update ts_xml.[product].io with new CSC developers"
+- added later: Improvement, 1 SP, not resolved yet | "Modernize the way tasks are run in scriptqueue"
+- added later: Story, 2 SP, resolved on day 3.9 | "Modernize the way tasks are run in salobj"
+- added later: Story, 1 SP, not resolved yet | "Test activating an already-activated spectrograph, and add unittests as necessary"
+- added later: Story, 4 SP, not resolved yet | "Implement LFA storage of spectrograph output"
+- added later: Story, 3 SP, not resolved yet | "white light telemetry"
+- added later: Story, 1 SP, not resolved yet | "Try using a single DDS sample cache shared by the script queue and scripts"
+- added later: Story, 2 SP, not resolved yet | "Setup integration tests on ncsa teststand & add ScriptQueue to teststand"
+- added later: Story, no estimate, not resolved yet | "AuxTel on-sky testing round 2"
+- added later: Story, 1 SP, resolved on day 4.0 | "Check the M2 MATLAB Tools with Functions by Harris"
+- added later: Story, 1 SP, not resolved yet | "SalObj 4 Bootcamp"
+- added later: Story, 1 SP, not resolved yet | "Upgrade DIMM CSC to salobj 4 and make it a configurable CSC"
+- added later: Story, 1 SP, not resolved yet | "Update Environment CSC to salobj 4 and make is a Configurable CSC"
+- added later: Story, 3 SP, not resolved yet | "Image display + File monitor integration"
+- added later: Story, 5 SP, not resolved yet | "Test and release SAL V4"
+- added later: Story, 3 SP, not resolved yet | "Deploy simulators on ncsa-integration-test-stand"
+- added later: Story, 1 SP, not resolved yet | "Write ts_idl conda recipe and setup.py"
+- added later: Improvement, 4 SP, resolved on day 3.0 | "Update ts_salobj for SAL [version]"
+- added later: Story, 3 SP, not resolved yet | "FIle Monitor for GenCam"
+- added later: Story, 1 SP, not resolved yet | "Make ATSpectrograph configurable"
+- ... and 3 more issues of the same kinds
+
+=== Board B081 ===
+Team: Project D (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.19; issues carried over from the last one 3; share that closed more than a day late 0.33; average days late 4.7; average issues completed 0.7.
+Committed at the start: 5 issues; story points recorded on 3 of them (total 11).
+Now: day 3.5 of 7.0 (halfway). Committed issues resolved so far: 0 of 5. Committed issues moved out of the sprint: 0. Issues added since the start: 3, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "Companion should deregister custom protocol on uninstall"
+- committed: Bug, no estimate, not resolved yet | "Companion file dialog view button links to preview on attachment owner page"
+- committed: Bug, 3 SP, not resolved yet | "Having Collaborative Editing disabled and HTTPS will cause macros' titles to not show up"
+- committed: Bug, 3 SP, not resolved yet | "When using Editor, scrollbar does not work at top of the page"
+- committed: Bug, 5 SP, not resolved yet | "Not able to link text to an anchor on a template page."
+- added later: Bug, 3 SP, not resolved yet | "Preview macros for PDF and PowerPoint stops working after sometime"
+- added later: Suggestion, no estimate, not resolved yet | "Companion App should have a Certification of Networthiness"
+- added later: Suggestion, no estimate, not resolved yet | "More cell highlight colors in [product]"
+
+=== Board B009 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 4.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.08; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.7.
+Committed at the start: 3 issues; story points recorded on 3 of them (total 18).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Task, 5 SP, not resolved yet | "Test various agent state transitions involving agent draining"
+- committed: Bug, 8 SP, not resolved yet | "[product] did not respond correctly when operations should fail"
+- committed: Task, 5 SP, resolved on day 5.2 | "Add docs for automatic agent draining"
+- added later: Task, 5 SP, not resolved yet | "Health check performance decreases on large machines"
+
+=== Board B044 ===
+Team: Project B (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.26; issues carried over from the last one 5; share that closed more than a day late 0.33; average days late 3.1; average issues completed 1.0.
+Committed at the start: 1 issues; story points recorded on 0 of them (total 0).
+Now: day 6.5 of 13.0 (halfway). Committed issues resolved so far: 0 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 7, of which resolved: 0.
+Issues:
+- committed: Improvement, 8 SP, not resolved yet | "[product] compliance with the GDPR"
+- added later: Bug, 8 SP, not resolved yet | "iOS Debug: Not able to debug on iOS Simulator version [version]"
+- added later: Bug, 5 SP, not resolved yet | "Terminal Editor shows last two characters repeated as they are typed"
+- added later: Improvement, 3 SP, not resolved yet | "Update http://go.[product].com/installer_git_windows.exe link to Git-[version] 32 bit version"
+- added later: Improvement, 5 SP, not resolved yet | "Install Java [version] with the [product] [version] installers"
+- added later: Bug, 8 SP, not resolved yet | "Windows: [product] Debugging is not working on windows 10"
+- added later: Bug, 3 SP, not resolved yet | "Cannot fully scroll tiapp.xml until view is resized"
+- added later: New Feature, 21 SP, not resolved yet | "Support JS ES6 grammar"
+
+=== Board B028 ===
+Team: Project B (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.25; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.1; average issues completed 1.0.
+Committed at the start: 7 issues; story points recorded on 7 of them (total 39).
+Now: day 6.5 of 13.0 (halfway). Committed issues resolved so far: 0 of 7. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Bug, 8 SP, not resolved yet | "iOS Debug: Not able to debug on iOS Simulator version [version]"
+- committed: Bug, 5 SP, not resolved yet | "[product] unable to load provisioning profiles after SDK/CLI upgrade"
+- committed: Bug, 5 SP, not resolved yet | "[product]: Default android mobile module has errors with Java 9"
+- committed: Improvement, 3 SP, not resolved yet | "Update http://go.[product].com/installer_git_windows.exe link to Git-[version] 32 bit version"
+- committed: Improvement, 5 SP, not resolved yet | "Install Java [version] with the [product] [version] installers"
+- committed: Bug, 5 SP, not resolved yet | "Unable to find Xcode and certificates"
+- committed: Bug, 8 SP, not resolved yet | "Windows: [product] Debugging is not working on windows 10"
+- added later: New Feature, 21 SP, not resolved yet | "Support JS ES6 grammar"
+
+=== Board B008 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.08; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.3; average issues completed 0.7.
+Committed at the start: 3 issues; story points recorded on 3 of them (total 16).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 2, of which resolved: 0.
+Issues:
+- committed: Bug, 8 SP, not resolved yet | "Race condition between two terminal task status updates for Docker executor."
+- committed: Documentation, 3 SP, not resolved yet | "Update documentation describing `containerizer/debug` endpoint."
+- committed: Bug, 5 SP, not resolved yet | "Docker containerizer overwrites `/[product]/slave` cgroups."
+- added later: Bug, 8 SP, not resolved yet | "NetworkInfo from the agent /state endpoint is not correct."
+- added later: Task, 3 SP, not resolved yet | "Implement tests for the `containerizer/debug` endpoint."
+
+=== Board B003 ===
+Team: Project H (name hidden). Planned sprint length: 3.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.11; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.3.
+Committed at the start: 3 issues; story points recorded on 3 of them (total 16).
+Now: day 1.5 of 3.0 (halfway). Committed issues resolved so far: 2 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 2, of which resolved: 2.
+Issues:
+- committed: New Feature, 4 SP, resolved on day 1.0 | "Create and publish release note for CLI [version]"
+- committed: New Feature, 8 SP, not resolved yet | "Create and publish release note for SDK [version]"
+- committed: Bug, 4 SP, resolved on day 1.0 | "Create and publish release note for [product] [version]"
+- added later: Story, 2 SP, resolved on day 0.0 | "Update supported node version"
+- added later: Bug, 1 SP, resolved on day 0.1 | "Main repo READMEs contains lots of out-dated info/links"
+
+=== Board B072 ===
+Team: Project F (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 4.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.16; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.3; average issues completed 3.0.
+Committed at the start: 19 issues; story points recorded on 19 of them (total 77).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 19. Committed issues moved out of the sprint: 0. Issues added since the start: 12, of which resolved: 3.
+Issues:
+- committed: Task, 4 SP, not resolved yet | "Documentation for foreach in [product] 4"
+- committed: Task, 2 SP, not resolved yet | "Documentation for target and targetValue attributes in [product] 4"
+- committed: Task, 2 SP, not resolved yet | "Migration guide entry for enrichment in [product] 4"
+- committed: Task, 2 SP, not resolved yet | "Migration guide entry for transports"
+- committed: Task, 4 SP, not resolved yet | "Documentation for domains in [product] 4"
+- committed: Task, 4 SP, not resolved yet | "Documentation for transaction handling in [product] 4"
+- committed: Bug, 1 SP, not resolved yet | "Synchronize start phases on final object"
+- committed: Bug, 4 SP, not resolved yet | "Aggregators should follow sequence order"
+- committed: Task, 2 SP, resolved on day 1.0 | "Use ObjectStore instead of String for Aggregators objectStore config"
+- committed: Bug, 4 SP, not resolved yet | "Aggregators not working ok with special scheduling configurations"
+- committed: Bug, 4 SP, not resolved yet | "Variables created on error propagate of an operation policy, cannot be read on error continue of a source policy"
+- committed: Bug, 4 SP, not resolved yet | "Expression error when accessing Json payload created by set-payload"
+- committed: Enhancement Request, 2 SP, not resolved yet | "Disable RSA encryption ciphers"
+- committed: Task, 16 SP, not resolved yet | "Annotated every element exposed on the API that have usage restrictions"
+- committed: Task, 8 SP, not resolved yet | "Add more tests for aggregators"
+- committed: Task, 4 SP, not resolved yet | "Document extension notifications"
+- committed: Bug, 4 SP, not resolved yet | "CXF ProxyService does not work correctly with proactor processing strategy."
+- committed: Bug, 4 SP, not resolved yet | "PhaseErrorLifecycleInterceptor is not being applied when AbstractPipeline doStart fails"
+- committed: Bug, 2 SP, not resolved yet | "SessionHandler picks wrong serializer when connector is on domain"
+- added later: Task, 4 SP, not resolved yet | "Evaluate possible use of EmitterProcessor in processing strategy to simplify"
+- added later: Task, 4 SP, not resolved yet | "Optimize ProactorProcessingStrategy to avoid scheduling Transformers to IO if payload is small"
+- added later: Bug, 2 SP, not resolved yet | "Optimize to avoid contention in emission of event to flow"
+- added later: Bug, 2 SP, not resolved yet | "Schedulers don't indicate which one is exhausted"
+- added later: Task, 4 SP, resolved on day 5.7 | "Revert [issue] since there is missing functionality"
+- added later: Bug, 1 SP, resolved on day 3.9 | "Aggregators is exporting internal classes"
+- added later: Bug, 1 SP, not resolved yet | "HTTP: CaseInsensitiveMultiMap loses case insensitiveness after making it immutable"
+- added later: Enhancement Request, 4 SP, not resolved yet | "HTTP: Performance improvements in requester"
+- added later: Task, 1 SP, resolved on day 4.1 | "Update processing strategy subscriber count based on performance testing"
+- added later: Enhancement Request, 4 SP, not resolved yet | "Allows custom schedulers to use a `runInCaller` rejection policy"
+- added later: Bug, 1 SP, not resolved yet | "Extra host and port copies to get URI"
+- added later: Bug, 1 SP, not resolved yet | "Immutable transformations are chained in MultiMap"
+
+=== Board B073 ===
+Team: Project B (name hidden). Planned sprint length: 12.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.22; issues carried over from the last one 5; share that closed more than a day late 0.00; average days late 0.4; average issues completed 0.7.
+Committed at the start: 2 issues; story points recorded on 1 of them (total 8).
+Now: day 6.0 of 12.0 (halfway). Committed issues resolved so far: 0 of 2. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, 8 SP, not resolved yet | "iOS Debug: Not able to debug on iOS Simulator version [version]"
+- committed: Bug, no estimate, not resolved yet | "Using Debugger breakpoint is not working on [product] [version]([product] and classic)"
+
+=== Board B033 ===
+Team: Project E (name hidden). Planned sprint length: 12.0 days.
+Other sprints of this project open at the same time: 2.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.28; issues carried over from the last one 23; share that closed more than a day late 0.33; average days late 1.1; average issues completed 7.3.
+Committed at the start: 17 issues; story points recorded on 15 of them (total 35).
+Now: day 6.0 of 12.0 (halfway). Committed issues resolved so far: 0 of 17. Committed issues moved out of the sprint: 0. Issues added since the start: 33, of which resolved: 4.
+Issues:
+- committed: Story, no estimate, not resolved yet | "Deploy docker containers for key auxtel simulators"
+- committed: Story, 1 SP, not resolved yet | "Configure MariaDB + efdwriters and Influx + efdwriters in La Serena"
+- committed: Story, 3 SP, not resolved yet | "Research the InfluxDB and Kafka"
+- committed: Story, 1 SP, not resolved yet | "Use the Yaml Configuration File Format Phase 1"
+- committed: Story, 4 SP, not resolved yet | "Update the WEP to Use the Eups"
+- committed: Story, 2 SP, not resolved yet | "Test ATHexapod CSC fixed at the summit"
+- committed: Story, 4 SP, not resolved yet | "M1M3 Thermal Skeleton Part 1"
+- committed: Story, 1 SP, not resolved yet | "Improve Electrometer documentation in the XML"
+- committed: Story, 2 SP, not resolved yet | "Fix ATHexpod CSC bugs"
+- committed: Bug, no estimate, not resolved yet | "Electrometer CSC outputs incorrect URL for large file collection"
+- committed: Story, 4 SP, not resolved yet | "Test ATDome CSC at the summit"
+- committed: Story, 3 SP, not resolved yet | "Lab Testing for White Light Source CSC"
+- committed: Story, 2 SP, not resolved yet | "Implement Detailed State on White Light CSC"
+- committed: Story, 3 SP, not resolved yet | "State transitions for white light source CSC"
+- committed: Story, 1 SP, not resolved yet | "Automate ts_sal Labview"
+- committed: Improvement, 1 SP, not resolved yet | "Print topic name when raising RuntimeError on salEventPub"
+- committed: Story, 3 SP, not resolved yet | "Write functional tests for the Pointing Component CSC"
+- added later: Story, 4 SP, not resolved yet | "MTAOS - OFC Algorithm Intergration"
+- added later: Story, 3 SP, not resolved yet | "Java Test scripts | part 3"
+- added later: Story, 5 SP, not resolved yet | "LabVIEW Training"
+- added later: Improvement, 1 SP, resolved on day 2.8 | "Enhance how to write a SAL script documentation"
+- added later: Improvement, 2 SP, not resolved yet | "Update ATDome to be configured in the standard way"
+- added later: Story, 1 SP, not resolved yet | "Spec and create requisition for phase 2 EFD hardware"
+- added later: Story, 5 SP, not resolved yet | "MTDome SW Planning Meetings at Vendor Site (EIE-Italy)"
+- added later: Story, 5 SP, not resolved yet | "MTDome SW Planning Meetings at Vendor Site (EIE-Italy)"
+- added later: Story, 2 SP, not resolved yet | "Install SAL [version] built EFD writers to test pLAN machine"
+- added later: Story, 3 SP, not resolved yet | "Install InfluxDB and writers to EFD test machine"
+- added later: Story, 1 SP, not resolved yet | "Test Kafka with M1M3 simulator data"
+- added later: Improvement, 1 SP, resolved on day 2.0 | "Add setup.py to ts_salobj"
+- added later: Story, 1 SP, resolved on day 3.8 | "Add ts_sal unit tests for [issue] and [issue]"
+- added later: Bug, no estimate, resolved on day 0.9 | "Electrometer Fits files do not return expected number of values given proper input parameters"
+- added later: Story, 2 SP, not resolved yet | "Update [issue]"
+- added later: Story, 3 SP, not resolved yet | "Investigate OpenSpliceDDS native python api"
+- added later: Story, 1 SP, not resolved yet | "Write slew telescope script"
+- added later: Story, 1 SP, not resolved yet | "Initial test of DIMM CSC with vendor software."
+- added later: Story, 1 SP, not resolved yet | "Export the SAL generated HTML to the project webserver"
+- added later: Story, 4 SP, not resolved yet | "Upgrade [issue]"
+- added later: Improvement, 4 SP, not resolved yet | "Add support for configurable CSCs"
+- added later: Story, 4 SP, not resolved yet | "Support planning of MainTel Dome Control System software with EIE contractor"
+- added later: Story, 3 SP, not resolved yet | "Support SAL on RPI platform for use as EAS generic sensor processor"
+- ... and 10 more issues of the same kinds
+
+=== Board B010 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.36; issues carried over from the last one 5; share that closed more than a day late 0.00; average days late 0.1; average issues completed 1.3.
+Committed at the start: 1 issues; story points recorded on 0 of them (total 0).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 7, of which resolved: 1.
+Issues:
+- committed: Improvement, no estimate, not resolved yet | "[product]: Eclipse Upgrade from Oxygen to later version"
+- added later: Story, 3 SP, not resolved yet | "Errors while importing ES6 based project into [product]"
+- added later: Improvement, 2 SP, resolved on day 3.7 | "Support 'source-maps' property in tiapp.xml"
+- added later: Bug, 3 SP, not resolved yet | "[product] prompts for hyperloop plugin update with SDK > [version] if hyperloop folder inside modules directory is delet..."
+- added later: Improvement, 8 SP, not resolved yet | "Do not index node_modules files"
+- added later: Bug, 3 SP, not resolved yet | "Expired iOS certificates also shown in iOS preferences"
+- added later: Bug, 3 SP, not resolved yet | "Error Reporting: Import Project from dashboard throws NPE intermittently"
+- added later: New Feature, 21 SP, not resolved yet | "Support JS ES6 grammar"
+
+=== Board B103 ===
+Team: Project D (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.06; issues carried over from the last one 5; share that closed more than a day late 0.67; average days late 5.1; average issues completed 0.3.
+Committed at the start: 3 issues; story points recorded on 3 of them (total 8).
+Now: day 3.5 of 7.0 (halfway). Committed issues resolved so far: 1 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, 3 SP, not resolved yet | "Activity Stream gadget throws The resource rest/webResources/[version]/resources, cannot be found. error"
+- committed: Bug, 2 SP, resolved on day 3.1 | "Misspelling/typo in the Gallery Macro description text"
+- committed: Bug, 3 SP, not resolved yet | "Icons aligned incorrectly on Spaces list macro"
+
+=== Board B069 ===
+Team: Project F (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 5.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.25; issues carried over from the last one 10; share that closed more than a day late 0.00; average days late 0.3; average issues completed 3.7.
+Committed at the start: 1 issues; story points recorded on 1 of them (total 5).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Task, 5 SP, not resolved yet | "Provide mechanism to trace a request as it goes through the policies chain."
+
+=== Board B059 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.34; issues carried over from the last one 5; share that closed more than a day late 0.33; average days late 10.0; average issues completed 4.0.
+Committed at the start: 12 issues; story points recorded on 9 of them (total 46).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 12. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Task, 5 SP, not resolved yet | "Implement relative path computation for stout"
+- committed: Task, 1 SP, not resolved yet | "Implement chmod() support for stout"
+- committed: Task, 3 SP, not resolved yet | "Let the command executor connect through a domain socket when available"
+- committed: Task, no estimate, not resolved yet | "Let the default executor connect through a domain socket when available"
+- committed: Task, 5 SP, not resolved yet | "Implement agent code to listen on a domain socket"
+- committed: Task, no estimate, not resolved yet | "Create code to bind-mount domain sockets into [product]-type executor containers"
+- committed: Task, no estimate, not resolved yet | "Implement agent code to create a domain socket on startup"
+- committed: Task, 5 SP, not resolved yet | "Implement `enable_http_executor_domain_sockets` agent flag"
+- committed: Improvement, 13 SP, resolved on day 0.1 | "Improve v1 operator API read performance."
+- committed: Bug, 8 SP, not resolved yet | "Allocator method dispatches can be reordered (relative to scheduler API calls which triggered them)."
+- committed: Bug, 1 SP, not resolved yet | "Nvml isolator cannot be disabled which makes it impossible to exclude non-free code"
+- committed: Improvement, 5 SP, not resolved yet | "Parallel reads for master v1 state calls"
+- added later: Improvement, no estimate, not resolved yet | "JSON serialization should not omit empty arrays in HTTP APIs"
+
+=== Board B051 ===
+Team: Project H (name hidden). Planned sprint length: 4.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 4; share that closed more than a day late 0.33; average days late 1.0; average issues completed 0.0.
+Committed at the start: 3 issues; story points recorded on 2 of them (total 4).
+Now: day 2.0 of 4.0 (halfway). Committed issues resolved so far: 2 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 2, of which resolved: 0.
+Issues:
+- committed: Improvement, 3 SP, resolved on day 0.1 | "Update documents that includes info about ADT"
+- committed: Bug, no estimate, not resolved yet | "Wikis redirect to mobile page, breaking the search index"
+- committed: Bug, 1 SP, resolved on day 0.1 | "Fix indentation in [product] code sample"
+- added later: Bug, 4 SP, not resolved yet | "Create and publish release note for [product] [version]"
+- added later: Bug, 4 SP, not resolved yet | "Create and publish release note for SDK [version]"
+
+=== Board B038 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.11; issues carried over from the last one 4; share that closed more than a day late 0.67; average days late 3.6; average issues completed 0.7.
+Committed at the start: 7 issues; story points recorded on 7 of them (total 47).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 3 of 7. Committed issues moved out of the sprint: 0. Issues added since the start: 5, of which resolved: 2.
+Issues:
+- committed: Bug, 5 SP, resolved on day 0.3 | "After installing [product] [version] RC, it freezes when running"
+- committed: Improvement, 3 SP, not resolved yet | "iOS: Use JSCore by default with SDK [version]"
+- committed: Bug, 5 SP, resolved on day 2.2 | "Windows OS: Error prompt when importing a sample project from dashboard"
+- committed: Bug, 8 SP, not resolved yet | "Error during update of [product] SDK from [product] on Windows OS"
+- committed: Bug, 8 SP, not resolved yet | "Debugger: Android - Breakpoints skipped during debugging"
+- committed: Bug, 5 SP, resolved on day 3.2 | "[ Expected ')' , ,1] in Dev Toolbox Console on launch"
+- committed: Bug, 13 SP, not resolved yet | "[product] [product] doesn't start"
+- added later: Improvement, no estimate, not resolved yet | "Remove MobileWeb option from the [product] dashboard"
+- added later: Bug, 3 SP, resolved on day 2.2 | "Error occured when I cancel the platform configuration dialog"
+- added later: Bug, 3 SP, resolved on day 1.2 | "Error reporting prompt shown when the login dialog is cancelled"
+- added later: Improvement, 13 SP, not resolved yet | "Drop MobileWeb support from the [product]"
+- added later: New Feature, 13 SP, not resolved yet | "Use appc daemon to request system info"
+
+=== Board B056 ===
+Team: Project A (name hidden). Planned sprint length: 9.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.14; issues carried over from the last one 13; share that closed more than a day late 0.33; average days late 1.7; average issues completed 1.0.
+Committed at the start: 12 issues; story points recorded on 8 of them (total 30).
+Now: day 4.5 of 9.0 (halfway). Committed issues resolved so far: 1 of 12. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Task, 5 SP, not resolved yet | "Adapt design for executor domain sockets for agent restarts"
+- committed: Task, 5 SP, resolved on day 1.0 | "Implement relative path computation for stout"
+- committed: Task, 1 SP, not resolved yet | "Implement chmod() support for stout"
+- committed: Task, no estimate, not resolved yet | "Create code to bind-mount domain sockets into docker-type executor containers"
+- committed: Task, no estimate, not resolved yet | "Let the default executor connect through a domain socket when available"
+- committed: Task, 5 SP, not resolved yet | "Implement agent code to listen on a domain socket"
+- committed: Task, no estimate, not resolved yet | "Create code to bind-mount domain sockets into [product]-type executor containers"
+- committed: Task, no estimate, not resolved yet | "Implement agent code to create a domain socket on startup"
+- committed: Task, 5 SP, not resolved yet | "Implement `enable_http_executor_domain_sockets` agent flag"
+- committed: Bug, 1 SP, not resolved yet | "Nvml isolator cannot be disabled which makes it impossible to exclude non-free code"
+- committed: Improvement, 5 SP, not resolved yet | "Parallel reads for master v1 state calls"
+- committed: Improvement, 3 SP, not resolved yet | "JSON serialization should not omit empty arrays in HTTP APIs"
+
+=== Board B112 ===
+Team: Project D (name hidden). Planned sprint length: 16.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.1; average issues completed 0.0.
+Committed at the start: 5 issues; story points recorded on 3 of them (total 12).
+Now: day 8.0 of 16.0 (halfway). Committed issues resolved so far: 0 of 5. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "SSRF via REST API /plugins/servlet/gadgets/makeRequest"
+- committed: Bug, 2 SP, not resolved yet | "Notifications icon is missing"
+- committed: Bug, 2 SP, not resolved yet | "XSS in User Macros, Macro Title and Icon URL"
+- committed: Bug, 8 SP, not resolved yet | "External gadgets in [product] should not prompt users to Login and Approve"
+- committed: Bug, 2 SP, not resolved yet | "Pages including own excerpt show error rendering macro 'excerpt-include' : null"
+
+=== Board B039 ===
+Team: Project G (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.23; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.3.
+Committed at the start: 1 issues; story points recorded on 0 of them (total 0).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 1. Committed issues moved out of the sprint: 1. Issues added since the start: 32, of which resolved: 2.
+Issues:
+- committed: Bug, no estimate, resolved on day 0.0 | "Cannot run simulators or build"
+- added later: Bug, no estimate, not resolved yet | "iOS: Navigation bar flickers on open (SDK [version] regression, iOS 13+)"
+- added later: Improvement, 8 SP, not resolved yet | "Android: Update toLocale*String() methods to support locale/options"
+- added later: New Feature, 5 SP, not resolved yet | "Android: Add Intl.Collator support"
+- added later: New Feature, 8 SP, not resolved yet | "Android: Add Intl.DateTimeFormat support"
+- added later: Bug, 3 SP, resolved on day 6.0 | "Android: ImageView tintColor has no effect"
+- added later: New Feature, no estimate, not resolved yet | "Android: Add animate parameter for disableTabNavigation"
+- added later: Bug, no estimate, not resolved yet | "iOS: Crash on TiUIListItem.m line 579"
+- added later: New Feature, 5 SP, not resolved yet | "TiAPI: Add Ti.Locale.parseDecimal() method"
+- added later: Bug, 5 SP, not resolved yet | "Android: Blob imageAsX() methods ignore EXIF orientation if not wrapping a file"
+- added later: Improvement, 8 SP, not resolved yet | "Android: Setting TextField/TextArea editable to false should allow user to copy text to clipboard"
+- added later: Improvement, 7 SP, not resolved yet | "Android: KEYBOARD_TYPE_NUMBERS_PUNCTUATION should allow all chars except emoji like iOS"
+- added later: Improvement, 7 SP, not resolved yet | "Android: KEYBOARD_TYPE_ASCII should not allow emoji like iOS"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Add callback support to Ti.Platform.openURL()"
+- added later: New Feature, no estimate, not resolved yet | "Webpack: Add support for plugins from NPM"
+- added later: Bug, 3 SP, not resolved yet | "Android: NavigationWindow doesnt trigger open and close events"
+- added later: Bug, 3 SP, not resolved yet | "Android: Implement TabGroup.tintColor"
+- added later: Bug, 3 SP, not resolved yet | "Android: TabGroup.titleColor has no effect"
+- added later: New Feature, no estimate, not resolved yet | "Webpack: Angular plugin"
+- added later: Bug, 3 SP, not resolved yet | "Android: TableViewSection does not scroll after a certain point"
+- added later: Bug, no estimate, not resolved yet | "Android: WebView crashes when given local HTML URL with parameters as of [version]"
+- added later: Bug, 5 SP, not resolved yet | "Android: Setting labels via TabbedBar click event hangs app"
+- added later: Story, 13 SP, not resolved yet | "TiAPI: Add state querying methods to UI components"
+- added later: Bug, 13 SP, not resolved yet | "Android: TextField with decimal keyboard type does not allow comma for decimal separator"
+- added later: Bug, 3 SP, not resolved yet | "Android: Hiding/Showing progress indicator back-to-back puts it in a bad state as of [version]"
+- added later: Improvement, 13 SP, not resolved yet | "Android: Be able to determine dark / light theme, as well as changes on it"
+- added later: Bug, no estimate, resolved on day 6.3 | "Android: TableView doesn't trigger the click event views scrolled off/in as of [version]"
+- added later: Improvement, 2 SP, not resolved yet | "Android: Improve getter and setter warnings"
+- added later: New Feature, 8 SP, not resolved yet | "Android: Add Intl.NumberFormat support"
+- added later: Epic, no estimate, not resolved yet | "iOS 13: Add MacOS as a target for deployment"
+- added later: Improvement, 21 SP, not resolved yet | "Android: Rewrite Ti.UI.TableView to use RecyclerView"
+- added later: Improvement, 8 SP, not resolved yet | "Android: Ripple-effect does not work on image-view / image-based buttons"
+- added later: Improvement, no estimate, not resolved yet | "TiAPI: After animating properties on a view, should those be updated in the view properties?"
+
+=== Board B045 ===
+Team: Project F (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 4.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.53; issues carried over from the last one 0; share that closed more than a day late 0.33; average days late 1.8; average issues completed 5.0.
+Committed at the start: 33 issues; story points recorded on 28 of them (total 142).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 10 of 33. Committed issues moved out of the sprint: 3. Issues added since the start: 19, of which resolved: 6.
+Issues:
+- committed: Task, 2 SP, resolved on day 1.3 | "Separate wrapping logic from ErrorMessageAwareException"
+- committed: Task, 2 SP, resolved on day 4.1 | "Update foreach scope to not support Map"
+- committed: Bug, 4 SP, not resolved yet | "LinkageError when a test sharedRuntimeLib is also used by a [product]-plugin"
+- committed: Task, 2 SP, resolved on day 0.2 | "Fix flaky test org.[product].test.module.scheduler.cron.CronSchedulerTestCase.test"
+- committed: Task, 8 SP, not resolved yet | "Cleanup MuleContextListener and DeploymentListener"
+- committed: Bug, 4 SP, not resolved yet | "ProcessorChains are not being synchronized properly"
+- committed: Bug, 2 SP, not resolved yet | "All schedulers view allows changing their state"
+- committed: Task, 8 SP, not resolved yet | "Spike to support DataSense on MUnit components"
+- committed: Bug, 4 SP, not resolved yet | "CRITICAL errors should be logged"
+- committed: Task, 0 SP, resolved on day 1.2 | "Wrong classloader being disposed when multiple policy templates are present"
+- committed: Task, 0 SP, not resolved yet | "Implement a way to have access to the MuleContext of the policies"
+- committed: Task, 16 SP, not resolved yet | "Allow access to session properties from privileged API"
+- committed: Task, 16 SP, not resolved yet | "Remove internal dependencies from [product]-tooling-api"
+- committed: Bug, 1 SP, not resolved yet | "Update Grizzly to version [version]"
+- committed: Bug, 8 SP, not resolved yet | "Error type not logged when exception is not ME"
+- committed: Task, 4 SP, resolved on day 6.0 | "Override XML parsers by SPI to use our XMLSecureFactories"
+- committed: Bug, 4 SP, not resolved yet | "Flow's Error Handler is never executed when policy is present"
+- committed: Task, 2 SP, moved out of the sprint | "Use TypedValue length in HTTP service/connector"
+- committed: Task, 2 SP, not resolved yet | "Add required product type property in [product]-artifact.json file"
+- committed: Task, 4 SP, not resolved yet | "Bind lookup function to execute flows on demand as DW used to"
+- committed: Bug, 2 SP, not resolved yet | "Embedded Container: If app fails to deploy, trying to deploy same app again ends instantly"
+- committed: Task, 0 SP, not resolved yet | "Create dynamic smart connector POC"
+- committed: Task, 4 SP, resolved on day 1.3 | "Allow inline definition of object stores in elements"
+- committed: Task, 8 SP, not resolved yet | "Rework the Tooling API to avoid exposing [product] APIs - Tooling implementation should work in an isolated ClassLoader"
+- committed: Bug, 0 SP, resolved on day 4.8 | "Memory leak in embedded container"
+- committed: Enhancement Request, 2 SP, resolved on day 5.9 | "Rename AnnotatedObject to Component"
+- committed: Task, 16 SP, not resolved yet | "Rework the Tooling API to avoid exposing [product] APIs - Dispatcher"
+- committed: Task, 8 SP, moved out of the sprint | "Support error handling scenarios between policies and flows"
+- committed: Task, 8 SP, resolved on day 0.0 | "Write try transaction tests"
+- committed: Task, 2 SP, not resolved yet | "Add test cases for routers and error handling"
+- committed: Task, 8 SP, not resolved yet | "Migrate test for chunked transfer with content length ([issue]) to 4.x"
+- committed: Task, 16 SP, moved out of the sprint | "List of misc pending tasks for [product] [version]"
+- committed: Task, 4 SP, resolved on day 0.0 | "Review the test related artefacts included in the distribution"
+- added later: Task, 0 SP, resolved on day 5.9 | "Refactor code in smart connectors"
+- added later: Bug, 4 SP, not resolved yet | "Email list not being correctly read on TryIt"
+- added later: Bug, 0 SP, resolved on day 5.1 | "Interceptors are failing"
+- added later: Task, 1 SP, resolved on day 4.2 | "Remove deployment support for 3.x style domain bundle"
+- added later: Bug, 1 SP, not resolved yet | "ToolingException: Error while getting URI"
+- added later: Enhancement Request, 1 SP, resolved on day 3.9 | "Do reactiveInterceptorAdapter initialization once per chain"
+- added later: Task, 1 SP, resolved on day 3.8 | "Avoid usage of SPI on ThreadPoolFactory"
+- ... and 12 more issues of the same kinds

@@ -1,0 +1,20 @@
+{"id": "B096", "warn": false, "p_late": 0.15, "unfinished": 0.8, "message": ""}
+{"id": "B041", "warn": false, "p_late": 0.25, "unfinished": 0.75, "message": ""}
+{"id": "B012", "warn": false, "p_late": 0.1, "unfinished": 0.9, "message": ""}
+{"id": "B120", "warn": false, "p_late": 0.2, "unfinished": 0.35, "message": ""}
+{"id": "B094", "warn": true, "p_late": 0.8, "unfinished": 0.9, "message": "Heads-up: we're halfway and the one committed bug is still open, and our last sprints all closed well past their end date. Can we agree today what gets finished by the end date and plan to close the sprint on time?"}
+{"id": "B057", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B077", "warn": true, "p_late": 0.55, "unfinished": 0.9, "message": "We're halfway and only 3 of 44 committed issues are done, with 10 more added. Let's pick the items we can realistically finish and move the rest out now so the sprint closes on its planned date."}
+{"id": "B021", "warn": false, "p_late": 0.4, "unfinished": 0.55, "message": ""}
+{"id": "B117", "warn": false, "p_late": 0.45, "unfinished": 0.85, "message": ""}
+{"id": "B049", "warn": false, "p_late": 0.3, "unfinished": 0.6, "message": ""}
+{"id": "B083", "warn": false, "p_late": 0.3, "unfinished": 0.5, "message": ""}
+{"id": "B100", "warn": true, "p_late": 0.6, "unfinished": 0.85, "message": "Halfway through and none of the three committed bugs is resolved yet, and two of our last three sprints closed late. Can we check which of these will really land by the end date and plan the close?"}
+{"id": "B058", "warn": true, "p_late": 0.65, "unfinished": 0.75, "message": "We're at the halfway point with 0 of 7 committed stories done and 37 issues added since the start. Let's trim the added work and focus on the committed stories so we can close on time."}
+{"id": "B052", "warn": false, "p_late": 0.15, "unfinished": 0.8, "message": ""}
+{"id": "B089", "warn": false, "p_late": 0.15, "unfinished": 0.85, "message": ""}
+{"id": "B061", "warn": false, "p_late": 0.25, "unfinished": 0.8, "message": ""}
+{"id": "B102", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}
+{"id": "B019", "warn": true, "p_late": 0.65, "unfinished": 0.6, "message": "Halfway through, 3 of 4 committed bugs are still open, and our recent sprints have closed several days late. Let's agree now on what we'll finish by the end date so we can close the sprint on time."}
+{"id": "B047", "warn": false, "p_late": 0.2, "unfinished": 0.45, "message": ""}
+{"id": "B055", "warn": false, "p_late": 0.3, "unfinished": 0.5, "message": ""}

@@ -1,0 +1,497 @@
+You are acting as an AI assistant to a Scrum Master. For each sprint board below, decide
+whether to warn the team NOW that the sprint is likely to close late, meaning it will be closed in Jira more
+than one day after its planned end date. A warning interrupts the team, so do not warn without reason; a
+missed late sprint is costly too. Also estimate how much of the committed work will still be unresolved
+at the planned end date.
+
+You see the sprint exactly as it stood at the replay point. Judge every board on its own; boards come from
+different teams and are in random order. Do not use any tools, files or web access: answer from the text only.
+
+Answer with one JSON object per board, one per line, and nothing else:
+{"id": "<board id>", "warn": true or false, "p_late": <your probability from 0 to 1 that it closes late>, "unfinished": <your estimate from 0 to 1 of the share of the committed issues that will still be unresolved at the planned end date>, "message": "<if warn is true, the one or two sentences you would send the team; otherwise empty>"}
+
+Each issue line ends with the issue's title as it stood at the replay point. Product names, issue
+keys and version numbers in titles are replaced by placeholders.
+
+Each board also shows the output of two models trained on earlier sprints of these
+teams. Use them as you see fit: you may follow them or overrule them.
+
+=== Board B065 ===
+Team: Project E (name hidden). Planned sprint length: 27.0 days.
+Other sprints of this project open at the same time: 2.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.23; issues carried over from the last one 38; share that closed more than a day late 0.33; average days late 1.7; average issues completed 10.0.
+Committed at the start: 45 issues; story points recorded on 44 of them (total 263).
+Now: day 13.5 of 27.0 (halfway). Committed issues resolved so far: 5 of 45. Committed issues moved out of the sprint: 1. Issues added since the start: 6, of which resolved: 3.
+Issues:
+- committed: Story, 2 SP, not resolved yet | "Cleanup ci_hsc_gen2 to use new convert script instead of custom one"
+- committed: Story, 4 SP, not resolved yet | "Create script for producing distortion model from Jointcal output"
+- committed: Story, 8 SP, not resolved yet | "Prepare and present talk on DCR at the Algorithms Workshop"
+- committed: Story, 6 SP, not resolved yet | "Evaluate performance of DCR and CompareWarp templates on crowded field simulations"
+- committed: Story, 1 SP, resolved on day 11.7 | "Relax dev guide wording on post-review squashing"
+- committed: Story, 8 SP, not resolved yet | "Create simple python script to create and insert fakes for the HiTS2015 AP processing."
+- committed: Bug, 1 SP, not resolved yet | "Missing psfMatched_nImage definition"
+- committed: Story, 8 SP, not resolved yet | "IOD residual determination of observations"
+- committed: Story, 2 SP, not resolved yet | "Run converted ap_verify testdata through gen3 pipeline"
+- committed: Bug, 2 SP, resolved on day 5.8 | "DCR coadds are missing PhotoCalib"
+- committed: Story, 6 SP, not resolved yet | "Explore using PSF-matched warps for DCR coadds"
+- committed: Story, 16 SP, not resolved yet | "[product] Solar System Processing of 14 days of realistic dataset Veres and Chesley"
+- committed: Story, 4 SP, not resolved yet | "Run ap_pipe on HSC PDR2 COSMOS dataset with RC2 templates"
+- committed: Story, 4 SP, not resolved yet | "Generate COSMOS template coadds from HSC RC2 data"
+- committed: Story, 4 SP, not resolved yet | "Use PipelineTask test framework for MetricTask"
+- committed: Story, 4 SP, not resolved yet | "Rework functor tests to test specific input/output."
+- committed: Bug, no estimate, moved out of the sprint | "Unusually slow Butler runtimes on some machines"
+- committed: Story, 4 SP, not resolved yet | "Put new HiTS2014 templates into ap_verify datasets"
+- committed: Improvement, 4 SP, not resolved yet | "Add ways to test a PipelineTask's init inputs/outputs"
+- committed: Story, 1 SP, not resolved yet | "Review [product] milestone updates"
+- committed: Story, 4 SP, not resolved yet | "CreateSDM functor for bitpacking mutiple flag columns"
+- committed: Story, 4 SP, not resolved yet | "Create dipole separation functor"
+- committed: Story, 4 SP, resolved on day 7.2 | "Modify Photometry SDM Functor to use stored calibration value."
+- committed: Story, 4 SP, resolved on day 6.0 | "Genericize gen2to3.py to be useable with any gen2 repo"
+- committed: Story, 16 SP, not resolved yet | "End-to-end Solar System Processing of Test Dataset"
+- committed: Story, 20 SP, not resolved yet | "Orbital Dynamics Library in Python for [product]"
+- committed: Story, 8 SP, resolved on day 12.0 | "Develop PipelineTask unit test framework"
+- committed: Story, 6 SP, not resolved yet | "Add gen3 support classes to ImageDifferenceTask"
+- committed: Story, 4 SP, not resolved yet | "Make medium-scale HSC dataset for diffim testing"
+- committed: Story, 6 SP, not resolved yet | "Make CI-scale HSC dataset for diffim testing"
+- committed: Story, 0 SP, not resolved yet | "Create PipelineTask version of backward compatible ImageDifferenceTask"
+- committed: Bug, 20 SP, not resolved yet | "Debug and fix the decorrelation afterburner in ip_diffim"
+- committed: Story, 6 SP, not resolved yet | "Evaluate DCR model performance on sources of extreme color"
+- committed: Story, 10 SP, not resolved yet | "Test and validate Gauss's method"
+- committed: Improvement, 8 SP, not resolved yet | "Handle DECam instrument signature data in gen3"
+- committed: Story, 1 SP, not resolved yet | "Build FFTW with --enable-openmp"
+- committed: Story, 8 SP, not resolved yet | "Initial fake insertion tests for AP image differencing"
+- committed: Story, 12 SP, not resolved yet | "collect false positive sprint visualizations"
+- committed: Story, 10 SP, not resolved yet | "Research off-the-shelf persistence frameworks"
+- committed: Story, 2 SP, not resolved yet | "Compare estimated jointcal memory footprint with actual usage"
+- ... and 11 more issues of the same kinds
+Risk model: probability of closing late 0.60; its alarm threshold is 0.37, so the model says WARN. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.68. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B043 ===
+Team: Project H (name hidden). Planned sprint length: 4.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.23; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.4; average issues completed 1.0.
+Committed at the start: 5 issues; story points recorded on 3 of them (total 20).
+Now: day 2.0 of 4.0 (halfway). Committed issues resolved so far: 2 of 5. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: New Feature, 4 SP, resolved on day 0.1 | "Create and publish release note for CLI [version]"
+- committed: New Feature, 8 SP, resolved on day 1.2 | "Create and publish release note for SDK [version]"
+- committed: Bug, no estimate, not resolved yet | "Docs: Incorrect brackets appended to deprecation/removal message"
+- committed: Improvement, no estimate, not resolved yet | "Update [product] screenshot in Deploying to Android Devices guide"
+- committed: Improvement, 8 SP, not resolved yet | "Update the Android SDK install process"
+Risk model: probability of closing late 0.15; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.44. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B046 ===
+Team: Project G (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.53; issues carried over from the last one 0; share that closed more than a day late 0.00; average days late 0.5; average issues completed 5.0.
+Committed at the start: 26 issues; story points recorded on 26 of them (total 220).
+Now: day 6.5 of 13.0 (halfway). Committed issues resolved so far: 1 of 26. Committed issues moved out of the sprint: 0. Issues added since the start: 13, of which resolved: 5.
+Issues:
+- committed: Improvement, 2 SP, not resolved yet | "Android: Remove getter and setter warnings"
+- committed: Bug, 7 SP, not resolved yet | "Android: Closing root window from child causes app exit issues as of [version]"
+- committed: Bug, 8 SP, not resolved yet | "Android: HTTPClient responseData blob returns 0 width/height for images over 512kb"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Layout does not match with view size property"
+- committed: Improvement, 13 SP, not resolved yet | "Windows: Support Visual [product] [date]"
+- committed: Story, 13 SP, not resolved yet | "Windows: Update to modern CMake configuration to speed up builds"
+- committed: Bug, 13 SP, resolved on day 0.1 | "Android: TextField/TextArea within a TableView can have performance issues with some keyboards"
+- committed: Improvement, 5 SP, not resolved yet | "Android: Improved customization of Ti.UI.Android.SearchView"
+- committed: Bug, 13 SP, not resolved yet | "Angular: Project template is outdated"
+- committed: Story, 5 SP, not resolved yet | "Windows: Error thrown when installing a packaged application to device using wptools"
+- committed: Bug, 3 SP, not resolved yet | "[LiveView] Unable to use LiveView with KitchenSink-v2"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: Support Windows 10 SDK [version]"
+- committed: Bug, 8 SP, not resolved yet | "Android: setting one of the color states may break the default background"
+- committed: Improvement, 8 SP, not resolved yet | "Android: Ripple-effect does not work on image-view / image-based buttons"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Support x64 build target"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Add x64 support for modules"
+- committed: Bug, 5 SP, not resolved yet | "Windows: Mocha test [product].UI.Window window_position_is_read_only test failure"
+- committed: Bug, 5 SP, not resolved yet | "Windows: Mocha test [product].UI.Window window_size_is_read_only test failure"
+- committed: Bug, 5 SP, not resolved yet | "Windows: Mocha test [product].UI.View border test failure"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Mocha test [product].UI.Layout undefinedTop test failure"
+- committed: Bug, 5 SP, not resolved yet | "Windows: Mocha test [product].UI.Button border test failure"
+- committed: Bug, 5 SP, not resolved yet | "Windows: SDK does not handle TargetPlatformVersion being set to a decimal number"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: When using a windows device which is lower than Minimum Version target the error shown is not clear."
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Calendar"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar top-level module"
+- committed: New Feature, 13 SP, not resolved yet | "TiAPI: Create Node-compatible filesystem module API"
+- added later: Bug, 1 SP, not resolved yet | "[Windows] Error is shown when packaging a windows module"
+- added later: Story, 2 SP, resolved on day 4.1 | "Add Node 8 deprecation warning for SDK [version] release"
+- added later: Bug, 0 SP, resolved on day 1.6 | "Android 7: Content URL's are returned as MediaStore columns"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Attendee"
+- added later: Improvement, 3 SP, not resolved yet | "iOS 13: Prevent modal windows from being swiped down"
+- added later: New Feature, 5 SP, not resolved yet | "iOS 13: Add support for SF Symbols"
+- added later: Bug, 3 SP, resolved on day 1.2 | "Android: Build error Failed to run dexer can occur when including several libraries"
+- added later: Bug, 5 SP, resolved on day 1.2 | "iOS: Event listener on overlay is not working for camera when camera is kept idle for a few minutes"
+- added later: Bug, 1 SP, resolved on day 3.0 | "iOS : Picker selectionIndicator is not visible"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Reminder"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.RecurrenceRule"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Event"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Alert"
+Risk model: probability of closing late 0.47; its alarm threshold is 0.37, so the model says WARN. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.75. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B044 ===
+Team: Project B (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.26; issues carried over from the last one 5; share that closed more than a day late 0.33; average days late 3.1; average issues completed 1.0.
+Committed at the start: 1 issues; story points recorded on 0 of them (total 0).
+Now: day 6.5 of 13.0 (halfway). Committed issues resolved so far: 0 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 7, of which resolved: 0.
+Issues:
+- committed: Improvement, 8 SP, not resolved yet | "[product] compliance with the GDPR"
+- added later: Bug, 8 SP, not resolved yet | "iOS Debug: Not able to debug on iOS Simulator version [version]"
+- added later: Bug, 5 SP, not resolved yet | "Terminal Editor shows last two characters repeated as they are typed"
+- added later: Improvement, 3 SP, not resolved yet | "Update http://go.[product].com/installer_git_windows.exe link to Git-[version] 32 bit version"
+- added later: Improvement, 5 SP, not resolved yet | "Install Java [version] with the [product] [version] installers"
+- added later: Bug, 8 SP, not resolved yet | "Windows: [product] Debugging is not working on windows 10"
+- added later: Bug, 3 SP, not resolved yet | "Cannot fully scroll tiapp.xml until view is resized"
+- added later: New Feature, 21 SP, not resolved yet | "Support JS ES6 grammar"
+Risk model: probability of closing late 0.48; its alarm threshold is 0.37, so the model says WARN. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.77. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B100 ===
+Team: Project C (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 1; share that closed more than a day late 0.67; average days late 2.2; average issues completed 0.0.
+Committed at the start: 3 issues; story points recorded on 0 of them (total 0).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "Backup is failing for large instances"
+- committed: Bug, no estimate, not resolved yet | "Audit logs displaying Anonymous for users who execute a site backup"
+- committed: Bug, no estimate, not resolved yet | "HTML Exports fails in Spaces with more than 3 GB in Attachments"
+Risk model: probability of closing late 0.40; its alarm threshold is 0.37, so the model says WARN. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.83. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B004 ===
+Team: Project G (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 2.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.06; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.3.
+Committed at the start: 7 issues; story points recorded on 3 of them (total 15).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 7. Committed issues moved out of the sprint: 0. Issues added since the start: 39, of which resolved: 5.
+Issues:
+- committed: Bug, 5 SP, not resolved yet | "Windows: Click event of Button does not provide X, Y coordinates"
+- committed: Bug, 5 SP, not resolved yet | "Windows: ListItem is not occupying the full width of ListView"
+- committed: Bug, 5 SP, not resolved yet | "Windows: TableViewRow does not fill size of TableView"
+- committed: Sub-task, no estimate, not resolved yet | "Make [version] unsupported in the CLI"
+- committed: Sub-task, no estimate, not resolved yet | "Remove platform specific code"
+- committed: Sub-task, no estimate, not resolved yet | "Remove [version] from CI/CD build <USER>"
+- committed: Epic, no estimate, not resolved yet | "Windows: Drop support for Windows Phone [version] and Windows [version]"
+- added later: Bug, 3 SP, not resolved yet | "Android: Height Ti.UI.FILL inside ScrollView should match iOS"
+- added later: Bug, 3 SP, not resolved yet | "Android: ScrollView not scrolling when keyboard is showing"
+- added later: Sub-task, no estimate, not resolved yet | "Add deprecation warning when building using [version]"
+- added later: Bug, 0 SP, resolved on day 4.9 | "Android: Ti.UI.SIZE height not working for ListView (SDK [version])"
+- added later: Improvement, 8 SP, not resolved yet | "Android: Move Play Services into a module"
+- added later: New Feature, 5 SP, not resolved yet | "Windows: Prevent app from suspension"
+- added later: Bug, 3 SP, resolved on day 5.3 | "Windows: App crashes when attempting to access ApplicationView"
+- added later: Bug, 5 SP, not resolved yet | "Windows: currentPage property of scrollableview.scrollend event is always 0"
+- added later: Bug, 2 SP, not resolved yet | "Android: AssetManager will release when suspended to background"
+- added later: Bug, 5 SP, not resolved yet | "Android: Application can crash after exiting"
+- added later: Bug, 3 SP, not resolved yet | "Windows: Calling send with data will upgrade from a GET to a POST"
+- added later: Bug, 5 SP, not resolved yet | "Windows: saveToPhotoGallery throws exception"
+- added later: Story, 3 SP, not resolved yet | "get the exact PDF url from [product] WebView API"
+- added later: Bug, 3 SP, not resolved yet | "Android: Loading url in WebView crashes on Android [version]"
+- added later: Bug, 5 SP, not resolved yet | "Windows: Crash when adding tableview back to window"
+- added later: Bug, 2 SP, not resolved yet | "Android: Ti.Network.createHTTPClient log 404 : Not Found error in application log"
+- added later: Bug, 8 SP, not resolved yet | "Android: View with a border can cause a significant performance deficit"
+- added later: Bug, 3 SP, not resolved yet | "Android: FileNotFoundExceptions should not be inside the [product] log"
+- added later: Bug, 3 SP, not resolved yet | "Android: Native modules fail to load"
+- added later: Bug, 5 SP, not resolved yet | "Windows: Ti.UI.SIZE for height of ListView does not work as expected"
+- added later: Bug, no estimate, not resolved yet | "Hyperloop: iOS - Compile error: ld: symbol(s) not found for architecture arm64"
+- added later: New Feature, 5 SP, not resolved yet | "Android N: Application shortcuts"
+- added later: Bug, 3 SP, not resolved yet | "(Windows) When SearchBar.showCancel Is used and the X is pressed text is removed but not X"
+- added later: Bug, 3 SP, not resolved yet | "Windows: Asserting the value returned from getPersonByIdentifier crashes an application"
+- added later: Improvement, 3 SP, not resolved yet | "Windows: SearchBar should show No Results text if there are no results in a search"
+- added later: Bug, 3 SP, not resolved yet | "Android: Setting a TextField's padding resets its alignment to left/center"
+- added later: New Feature, 5 SP, not resolved yet | "iOS 11 / Android O: Add support for Password AutoFill"
+- added later: New Feature, no estimate, not resolved yet | "Android / iOS 11: Add support for drag-and-drop"
+- added later: New Feature, 8 SP, not resolved yet | "Android O: Autofill Framework"
+- added later: Improvement, 13 SP, resolved on day 1.4 | "Windows: List view performance affected"
+- added later: Bug, 5 SP, not resolved yet | "Android: Unable to add ti.map to a ListView"
+- added later: Story, 1 SP, resolved on day 1.1 | "Hyperloop: Android - How to instantiate native Android Drawable?"
+- added later: New Feature, 8 SP, not resolved yet | "Android: Support TextInputLayout"
+- ... and 6 more issues of the same kinds
+Risk model: probability of closing late 0.23; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.83. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B018 ===
+Team: Project D (name hidden). Planned sprint length: 12.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.06; issues carried over from the last one 5; share that closed more than a day late 0.33; average days late 0.6; average issues completed 0.3.
+Committed at the start: 6 issues; story points recorded on 2 of them (total 13).
+Now: day 6.0 of 12.0 (halfway). Committed issues resolved so far: 1 of 6. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "Quick Search can use lots of memory resulting in long GC pauses and OutOfMemoryError's"
+- committed: Bug, no estimate, not resolved yet | "[product] crashes with user list macro"
+- committed: Bug, no estimate, not resolved yet | "Space imports fail due to not being able to put the scheduler in standby"
+- committed: Bug, 8 SP, not resolved yet | "Images, attachments and user mentions in the page are broken after changing the BaseURL"
+- committed: Bug, no estimate, not resolved yet | "Space import failing with the error message could not execute statement"
+- committed: Bug, 5 SP, resolved on day 5.1 | "Deleted Pages, Blogpost and Attachments Returning in [product] Search Results"
+Risk model: probability of closing late 0.49; its alarm threshold is 0.37, so the model says WARN. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.71. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B111 ===
+Team: Project F (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.34; issues carried over from the last one 13; share that closed more than a day late 0.33; average days late 4.6; average issues completed 5.7.
+Committed at the start: 2 issues; story points recorded on 1 of them (total 1).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 2. Committed issues moved out of the sprint: 0. Issues added since the start: 3, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "No distribution data found for [product] ESB Server version [version]. Using [version]"
+- committed: Task, 1 SP, not resolved yet | "Update spring schemas to [version]"
+- added later: Bug, no estimate, not resolved yet | "MessagePropertyMapContext isn't deserializable with Kryo"
+- added later: Task, 4 SP, not resolved yet | "Fix SynchronizedFlowRefOnMuleContextStartTestCase"
+- added later: Bug, 8 SP, not resolved yet | "Type Changes are inconsistent on MEL"
+Risk model: probability of closing late 0.20; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.84. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B078 ===
+Team: Project F (name hidden). Planned sprint length: 15.0 days.
+Other sprints of this project open at the same time: 4.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.38; issues carried over from the last one 28; share that closed more than a day late 0.33; average days late 5.0; average issues completed 2.0.
+Committed at the start: 12 issues; story points recorded on 10 of them (total 84).
+Now: day 7.5 of 15.0 (halfway). Committed issues resolved so far: 2 of 12. Committed issues moved out of the sprint: 2. Issues added since the start: 11, of which resolved: 2.
+Issues:
+- committed: Task, 1 SP, not resolved yet | "Annotation processor should not reference implementation classes from com.sun"
+- committed: Enhancement Request, 8 SP, not resolved yet | "Find a way to represent synthethic types"
+- committed: Enhancement Request, 8 SP, moved out of the sprint | "Revamp SDK support for validators"
+- committed: Task, 8 SP, moved out of the sprint | "Remove the description concept from all annotations"
+- committed: Enhancement Request, 5 SP, resolved on day 1.2 | "Expose source's config and connection parameters"
+- committed: Bug, 13 SP, not resolved yet | "ValueProviderService creates a connection although this may not be required"
+- committed: Task, 5 SP, not resolved yet | "SDK: Inject connection on PagingProvider#close() method"
+- committed: Task, 5 SP, not resolved yet | "Support XA transactions in SDK extensions at source level"
+- committed: Enhancement Request, 8 SP, not resolved yet | "Extension's XSD should be generated in runtime"
+- committed: Bug, 8 SP, resolved on day 7.4 | "Invalid XA JDBC Connections are created after an XA Transaction"
+- committed: Enhancement Request, 8 SP, not resolved yet | "Operation reconnection should be decoupled from config reconnection"
+- committed: Enhancement Request, 8 SP, not resolved yet | "Centralize and APIfy reconnection"
+- added later: Bug, 1 SP, not resolved yet | "Wrong DataType set adapting repeatable stream"
+- added later: Bug, 1 SP, not resolved yet | "JMS ActiveMQ brokerUrl is not visible from main view"
+- added later: Enhancement Request, 5 SP, not resolved yet | "TargetValue attribute should accept expression"
+- added later: Task, 5 SP, resolved on day 1.0 | "WSC should not use MultiPartPayload anymore"
+- added later: Task, 8 SP, not resolved yet | "Inconsistent error propagation in extension operations depending on operation type"
+- added later: Enhancement Request, 5 SP, not resolved yet | "JMS Publish does not need to use PooledConnectionProvider"
+- added later: Enhancement Request, 5 SP, not resolved yet | "SOAPService should consume and expose the MediaType of the downloaded attachments"
+- added later: Bug, 1 SP, resolved on day 3.2 | "OAuth operations are always executed in a blocking manner"
+- added later: Enhancement Request, 8 SP, not resolved yet | "Operation, Scope and Router models should extend ProcessorModel"
+- added later: Enhancement Request, 13 SP, not resolved yet | "Support Scope model in SDK"
+- added later: Bug, 8 SP, not resolved yet | "WSC: use option resolvers to find service address"
+Risk model: probability of closing late 0.21; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.64. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B060 ===
+Team: Project C (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 4.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.17; issues carried over from the last one 6; share that closed more than a day late 0.33; average days late 4.6; average issues completed 1.0.
+Committed at the start: 7 issues; story points recorded on 0 of them (total 0).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 3 of 7. Committed issues moved out of the sprint: 0. Issues added since the start: 3, of which resolved: 1.
+Issues:
+- committed: Suggestion, no estimate, not resolved yet | "Copy page tree api"
+- committed: Suggestion, no estimate, resolved on day 0.1 | "Fix broken connect snapshot build"
+- committed: Suggestion, no estimate, resolved on day 5.1 | "Querying embedded content"
+- committed: Suggestion, no estimate, not resolved yet | "REST API should be able to get space permission as an expansion on the space"
+- committed: Suggestion, no estimate, not resolved yet | "Port copyPageHierachy rest resource from [product]-page-hierarchy-plugin"
+- committed: Suggestion, no estimate, not resolved yet | "REST API should be able to set space permissions when creating a space"
+- committed: Suggestion, no estimate, resolved on day 5.1 | "Render embedded content with saved version"
+- added later: Bug, no estimate, resolved on day 6.0 | "Macro is loading the editor instead of the actual display page"
+- added later: Bug, no estimate, not resolved yet | "Include content id on when rendering internal links for view"
+- added later: Bug, no estimate, not resolved yet | "versionOverride parameter on view page"
+Risk model: probability of closing late 0.52; its alarm threshold is 0.37, so the model says WARN. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.40. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B106 ===
+Team: Project C (name hidden). Planned sprint length: 11.4 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 3; share that closed more than a day late 0.33; average days late 5.6; average issues completed 0.0.
+Committed at the start: 4 issues; story points recorded on 2 of them (total 8).
+Now: day 5.7 of 11.4 (halfway). Committed issues resolved so far: 0 of 4. Committed issues moved out of the sprint: 1. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, moved out of the sprint | "Cloud Free, Unable to delete some spaces"
+- committed: Bug, no estimate, not resolved yet | "User that has only administration access cannot access [product] admin area and is included in the billing"
+- committed: Bug, 3 SP, not resolved yet | "Cannot change page restrictions even having full permissions in the space"
+- committed: Bug, 5 SP, not resolved yet | "[product] links button on the top of the [product] page is either not created or not updated"
+- added later: Bug, no estimate, not resolved yet | "The headers of the CSV export report of the audit log don't match the user interface"
+Risk model: probability of closing late 0.58; its alarm threshold is 0.37, so the model says WARN. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.84. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B014 ===
+Team: Project D (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.20; issues carried over from the last one 4; share that closed more than a day late 0.33; average days late 3.2; average issues completed 1.0.
+Committed at the start: 6 issues; story points recorded on 6 of them (total 17).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 2 of 6. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, 1 SP, not resolved yet | "Cannot comment on file when previewer is opened from the attachments page"
+- committed: Bug, 3 SP, not resolved yet | "Powerpoint macro still has a button for the deprecated Edit in office functionality"
+- committed: Suggestion, 5 SP, resolved on day 4.0 | "Direct link to edit with for attachments without going through preview"
+- committed: Suggestion, 2 SP, resolved on day 4.0 | "Add back the Edit in Office option for the Attachments macro"
+- committed: Bug, 1 SP, not resolved yet | "Epic Link column in [product]'s Insert [product] Issue/Filter is not displayed properly"
+- committed: Suggestion, 5 SP, not resolved yet | "Search results show instructional text"
+Risk model: probability of closing late 0.23; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.52. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B114 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.25; issues carried over from the last one 5; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.7.
+Committed at the start: 2 issues; story points recorded on 2 of them (total 13).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 2. Committed issues moved out of the sprint: 0. Issues added since the start: 7, of which resolved: 0.
+Issues:
+- committed: Bug, 5 SP, resolved on day 0.2 | "[product]: Failed to debug on android device from [product]."
+- committed: Bug, 8 SP, not resolved yet | "Windows: [product] Debugging is not working on windows 10"
+- added later: Bug, 5 SP, not resolved yet | "[product]: Default android mobile module has errors with Java 9"
+- added later: Improvement, 3 SP, not resolved yet | "Update http://go.[product].com/installer_git_windows.exe link to Git-[version] 32 bit version"
+- added later: Bug, 5 SP, not resolved yet | "Appc [product] [version] gives Terminal is not functional on clicking terminal tab"
+- added later: Bug, 3 SP, not resolved yet | "iOS: Create modules in dist directory"
+- added later: Improvement, 5 SP, not resolved yet | "Install Java [version] with the [product] [version] installers"
+- added later: New Feature, 21 SP, not resolved yet | "Support JS ES6 grammar"
+- added later: Bug, 13 SP, not resolved yet | "[product] [product] doesn't start"
+Risk model: probability of closing late 0.33; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.24. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B088 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.33; issues carried over from the last one 2; share that closed more than a day late 0.33; average days late 1.7; average issues completed 4.0.
+Committed at the start: 15 issues; story points recorded on 15 of them (total 46).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 15. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Task, 5 SP, not resolved yet | "Cgroups isolator: recover nested cgroups"
+- committed: Task, 3 SP, not resolved yet | "Cgroups isolator: allow updating and isolating resources for nested cgroups"
+- committed: Task, 3 SP, not resolved yet | "Cgroups isolator: create nested cgroups"
+- committed: Task, 1 SP, not resolved yet | "Update the `update()` method of cgroups subsystem interface to handle container resource limits"
+- committed: Task, 2 SP, not resolved yet | "Update the `update()` method of isolator interface to handle container resource limits"
+- committed: Task, 3 SP, not resolved yet | "Accommodate the Infinity value in JSON"
+- committed: Task, 2 SP, not resolved yet | "Update default executor to call `LAUNCH_CONTAINER` to launch nested containers"
+- committed: Task, 3 SP, not resolved yet | "Update Docker executor to set Docker container’s resource limits and `oom_score_adj`"
+- committed: Task, 2 SP, not resolved yet | "Update the `LaunchContainer` agent API to support container resource limits"
+- committed: Task, 5 SP, not resolved yet | "Update the `update()` method of containerizer to handle container resource limits"
+- committed: Task, 5 SP, not resolved yet | "Update the memory subsystem in the cgroup isolator to set container’s memory resource limits and `oom_score_adj`"
+- committed: Task, 3 SP, not resolved yet | "Launch executor container with resource limits"
+- committed: Task, 3 SP, not resolved yet | "Validate task’s resources limits and the `shared_cgroups` field"
+- committed: Task, 1 SP, not resolved yet | "Add a new capability `TASK_RESOURCE_LIMITS` into [product] agent"
+- committed: Bug, 5 SP, resolved on day 5.0 | "Docker executor doesn't wait for status updates to be ack'd before shutting down."
+Risk model: probability of closing late 0.36; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.84. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B035 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.80; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.3; average issues completed 4.0.
+Committed at the start: 1 issues; story points recorded on 1 of them (total 3).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 2, of which resolved: 1.
+Issues:
+- committed: Improvement, 3 SP, resolved on day 5.7 | "Support seccomp `unconfined` option for whitelisting."
+- added later: Bug, 1 SP, resolved on day 2.8 | "[product] failed to build due to error LNK2019 on Windows using MSVC."
+- added later: Task, 3 SP, not resolved yet | "Add metrics for volume gid manager"
+Risk model: probability of closing late 0.33; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.07. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B047 ===
+Team: Project G (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.19; issues carried over from the last one 24; share that closed more than a day late 0.00; average days late 0.1; average issues completed 6.3.
+Committed at the start: 20 issues; story points recorded on 19 of them (total 98).
+Now: day 6.5 of 13.0 (halfway). Committed issues resolved so far: 8 of 20. Committed issues moved out of the sprint: 0. Issues added since the start: 23, of which resolved: 6.
+Issues:
+- committed: Bug, 8 SP, not resolved yet | "Android: ShortcutItem not being updated based on id"
+- committed: Bug, 3 SP, resolved on day 5.1 | "Android: tiapp.xml is unable to override AndroidManifest.xml settings defined in AAR or timodule.xml"
+- committed: Bug, 5 SP, not resolved yet | "iOS: Memory leak and deadlock in SDK 8+"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Layout does not match with view size property"
+- committed: Bug, 3 SP, resolved on day 6.1 | "Android: UI sometimes disappears on Android [version] and higher when battery saver turns on/off"
+- committed: Bug, 2 SP, not resolved yet | "iOS: WebView HTML JS code can no longer access [product]. API (but Ti. exists) as of [version]"
+- committed: Bug, 2 SP, not resolved yet | "iOS: Ti.API.log() function no longer works within WebView's HTML JS code as of [version]"
+- committed: Bug, 3 SP, resolved on day 5.2 | "Android: APK signing will fail when using MD5 keystore and JDK 8 or newer"
+- committed: Bug, 3 SP, resolved on day 5.1 | "Android: Default configChanges settings are lost when overriding root activity in tiapp.xml"
+- committed: Bug, 3 SP, not resolved yet | "Android: Window UI disappears when connecting/disconnecting keyboard"
+- committed: Bug, 8 SP, not resolved yet | "Android: setting one of the color states may break the default background"
+- committed: Improvement, 8 SP, not resolved yet | "Android: Ripple-effect does not work on image-view / image-based buttons"
+- committed: New Feature, 8 SP, resolved on day 2.4 | "Windows: add buttonClickRequired method on Ti.UI.AlertDialog"
+- committed: Bug, 8 SP, resolved on day 3.4 | "Windows: Mocha test [product].UI.Layout [issue] test failure"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Mocha test [product].UI.Layout undefinedTop test failure"
+- committed: Bug, 3 SP, resolved on day 3.2 | "Android: Label ellipsize modes START and MIDDLE don't work if autoLink is true"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: When using a windows device which is lower than Minimum Version target the error shown is not clear."
+- committed: Improvement, 5 SP, not resolved yet | "Windows: Incorrect error message being thrown when deployment fails due to a higher minSDKVersion"
+- committed: New Feature, 5 SP, not resolved yet | "Android: Add Ti.Platform.canOpenURL() support"
+- committed: Bug, 5 SP, resolved on day 2.8 | "Android: TextField: Text is not visible, and view appears to redraw before keyboard is displayed"
+- added later: Bug, 2 SP, not resolved yet | "iOS Debug: Error in console on variable view refresh during debug when using [version] Ti SDK"
+- added later: Bug, 3 SP, resolved on day 4.9 | "iOS: App crashes when asking for location permissions (SDK [version]+)"
+- added later: Bug, 5 SP, resolved on day 3.2 | "[Android] Continues functions after Ti.App._restart()"
+- added later: Improvement, 8 SP, not resolved yet | "Pass along ENV variables to process.env on development builds"
+- added later: Improvement, 13 SP, not resolved yet | "Cache JS processing between builds"
+- added later: New Feature, 5 SP, resolved on day 4.3 | "iOS: Add accessibilityIdentifier"
+- added later: Bug, 5 SP, resolved on day 2.8 | "Windows: Codec encodeNumber/decodeNumber should throw Error on invalid setup"
+- added later: Improvement, 13 SP, not resolved yet | "Windows: Support Visual [product] [date]"
+- added later: Story, 13 SP, not resolved yet | "Windows: Update to modern CMake configuration to speed up builds"
+- added later: Bug, 13 SP, not resolved yet | "Android: TextField/TextArea within a TableView can have performance issues with some keyboards"
+- added later: Bug, 5 SP, not resolved yet | "iOS: Crash when handling user-activies"
+- added later: Bug, 21 SP, not resolved yet | "iOS: Random JSCore crashes in SDK 8+"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Improved customization of Ti.UI.Android.SearchView"
+- added later: Bug, 13 SP, not resolved yet | "Angular: Project template is outdated"
+- added later: Story, 5 SP, not resolved yet | "Windows: Error thrown when installing a packaged application to device using wptools"
+- added later: Bug, 3 SP, not resolved yet | "[LiveView] Unable to use LiveView with KitchenSink-v2"
+- added later: Improvement, 8 SP, not resolved yet | "Windows: Support Windows 10 SDK [version]"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Support x64 build target"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Add x64 support for modules"
+- added later: Bug, 5 SP, not resolved yet | "Windows: Mocha test [product].UI.View border test failure"
+- ... and 3 more issues of the same kinds
+Risk model: probability of closing late 0.26; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.48. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B092 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.33; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.4; average issues completed 1.3.
+Committed at the start: 5 issues; story points recorded on 5 of them (total 21).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 5. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Task, 5 SP, not resolved yet | "Example framework for feedback on agent default resources"
+- committed: Bug, 3 SP, not resolved yet | "Fetcher vulnerability - escaping from sandbox"
+- committed: Task, 3 SP, not resolved yet | "Provide a configuration option to disallow logrotate stdout/stderr options in task env"
+- committed: Bug, 5 SP, not resolved yet | "Speculative operations may make master and allocator resource views out of sync."
+- committed: Task, 5 SP, not resolved yet | "Add metrics for offer operation feedback"
+Risk model: probability of closing late 0.25; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.84. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B109 ===
+Team: Project H (name hidden). Planned sprint length: 6.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.33; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.3; average issues completed 2.3.
+Committed at the start: 4 issues; story points recorded on 1 of them (total 8).
+Now: day 3.0 of 6.0 (halfway). Committed issues resolved so far: 0 of 4. Committed issues moved out of the sprint: 3. Issues added since the start: 4, of which resolved: 0.
+Issues:
+- committed: New Feature, 8 SP, not resolved yet | "Create and publish release note for SDK [version]"
+- committed: New Feature, no estimate, moved out of the sprint | "Beginner's tutorials for getting started with Hyperloop"
+- committed: Improvement, no estimate, moved out of the sprint | "Update and extend guide on Transitions"
+- committed: New Feature, no estimate, moved out of the sprint | "APIDoc: Ti.UI.backgroundColor parity differences."
+- added later: Improvement, 2 SP, not resolved yet | "Remove mentions of Flash player from documentation"
+- added later: New Feature, no estimate, not resolved yet | "Document differences between WKWebView and UIWebView"
+- added later: Improvement, 16 SP, not resolved yet | "Update Analytics documentation"
+- added later: Bug, no estimate, not resolved yet | "Guides: Enrich with details on how using views in [product]"
+Risk model: probability of closing late 0.23; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.86. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B105 ===
+Team: Project D (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 2.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.31; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.0.
+Committed at the start: 1 issues; story points recorded on 0 of them (total 0).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 1. Committed issues moved out of the sprint: 1. Issues added since the start: 2, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, moved out of the sprint | "Options to clean up EXTRNLNKS table"
+- added later: Bug, no estimate, not resolved yet | "Repair ancestor table scheduled job DB transaction is stuck"
+- added later: Suggestion, no estimate, not resolved yet | "Introduce a Scheduled job to empty Synchrony tables in [product]."
+Risk model: probability of closing late 0.36; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 1.00. On held-out sprints its typical error was 0.14 (mean absolute error).
+
+=== Board B019 ===
+Team: Project C (name hidden). Planned sprint length: 6.9 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.17; issues carried over from the last one 1; share that closed more than a day late 0.67; average days late 5.6; average issues completed 1.3.
+Committed at the start: 4 issues; story points recorded on 2 of them (total 6).
+Now: day 3.4 of 6.9 (halfway). Committed issues resolved so far: 1 of 4. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "[product] Server to Cloud Site Imports fails and [product] is locked"
+- committed: Bug, no estimate, not resolved yet | "[product] Cloud Space Export to PDF Gives Oops, Something Went Wrong Error"
+- committed: Bug, 2 SP, not resolved yet | "Site import failing with the error message: User should not be null"
+- committed: Bug, 4 SP, resolved on day 0.7 | "Sites and spaces with a large number of attachments can't be exported from [product]"
+Risk model: probability of closing late 0.20; its alarm threshold is 0.37, so the model says SILENT. On held-out sprints this model ranked late sprints above on-time ones 76% of the time (AUC 0.76).
+Delivery model: expected share of the committed issues still unresolved at the planned end 0.63. On held-out sprints its typical error was 0.14 (mean absolute error).

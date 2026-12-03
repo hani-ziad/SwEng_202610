@@ -1,0 +1,20 @@
+{"id": "B076", "warn": false, "p_late": 0.2, "unfinished": 0.6, "message": ""}
+{"id": "B116", "warn": true, "p_late": 0.85, "unfinished": 0.65, "message": "Halfway through and none of the 9 committed stories are done, while 45 issues have been added. The last three sprints all closed late, so please agree today what to drop or move so we can close on time."}
+{"id": "B034", "warn": false, "p_late": 0.15, "unfinished": 0.2, "message": ""}
+{"id": "B115", "warn": false, "p_late": 0.2, "unfinished": 0.9, "message": ""}
+{"id": "B068", "warn": true, "p_late": 0.75, "unfinished": 0.85, "message": "We're at the midpoint with 0 of 6 remaining committed stories resolved and 30 issues added since the start. Let's trim the scope now so the sprint can still close on its planned date."}
+{"id": "B041", "warn": false, "p_late": 0.25, "unfinished": 0.7, "message": ""}
+{"id": "B037", "warn": false, "p_late": 0.2, "unfinished": 0.9, "message": ""}
+{"id": "B012", "warn": false, "p_late": 0.15, "unfinished": 0.9, "message": ""}
+{"id": "B083", "warn": false, "p_late": 0.3, "unfinished": 0.7, "message": ""}
+{"id": "B097", "warn": false, "p_late": 0.15, "unfinished": 0.55, "message": ""}
+{"id": "B021", "warn": false, "p_late": 0.25, "unfinished": 0.5, "message": ""}
+{"id": "B042", "warn": true, "p_late": 0.45, "unfinished": 0.8, "message": "Halfway through, only 1 of 31 committed issues is resolved (about 175 SP planned). Please pick what we can realistically finish and move the rest out before the end date."}
+{"id": "B084", "warn": false, "p_late": 0.15, "unfinished": 0.25, "message": ""}
+{"id": "B061", "warn": false, "p_late": 0.2, "unfinished": 0.8, "message": ""}
+{"id": "B040", "warn": true, "p_late": 0.65, "unfinished": 0.9, "message": "The single committed bug is still open at the midpoint, and our last three sprints all closed late. Can we either finish it this week or plan to close the sprint on its end date anyway?"}
+{"id": "B006", "warn": false, "p_late": 0.12, "unfinished": 0.8, "message": ""}
+{"id": "B036", "warn": true, "p_late": 0.88, "unfinished": 0.8, "message": "None of the committed stories are done at the midpoint, 3 have been moved out and 56 issues were added. Our recent sprints all closed late, so let's cut scope now and plan to close on the planned date."}
+{"id": "B038", "warn": true, "p_late": 0.45, "unfinished": 0.5, "message": "Four committed items (32 SP, including the 13 SP startup bug) are still open at the midpoint, and two of our last three sprints closed late. Let's confirm today what will really land and what moves out."}
+{"id": "B032", "warn": true, "p_late": 0.7, "unfinished": 0.8, "message": "Only 3 of 34 committed stories are resolved at the midpoint, and 14 more have been added. Two of the last three sprints closed late, so please prioritise and move out what won't make it."}
+{"id": "B074", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}

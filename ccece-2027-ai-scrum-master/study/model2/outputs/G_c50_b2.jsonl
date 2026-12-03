@@ -1,0 +1,20 @@
+{"id": "B031", "warn": false, "p_late": 0.3, "unfinished": 0.6, "message": ""}
+{"id": "B054", "warn": false, "p_late": 0.2, "unfinished": 0.9, "message": ""}
+{"id": "B002", "warn": true, "p_late": 0.55, "unfinished": 0.85, "message": "Only 1 of 17 committed issues is done at the halfway point, and 34 issues were added on top. This team has carried over many issues before, so the sprint is likely to close late; consider cutting scope or stopping new additions."}
+{"id": "B026", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B004", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B008", "warn": false, "p_late": 0.2, "unfinished": 0.85, "message": ""}
+{"id": "B093", "warn": false, "p_late": 0.15, "unfinished": 0.85, "message": ""}
+{"id": "B110", "warn": true, "p_late": 0.85, "unfinished": 0.92, "message": "Nothing from the 12 committed issues is resolved at the halfway point and 31 more were added. The last three sprints of this team all closed late, by about 13 days on average, so please review scope now and close the sprint on time."}
+{"id": "B024", "warn": false, "p_late": 0.2, "unfinished": 0.75, "message": ""}
+{"id": "B075", "warn": false, "p_late": 0.25, "unfinished": 0.75, "message": ""}
+{"id": "B012", "warn": false, "p_late": 0.2, "unfinished": 0.95, "message": ""}
+{"id": "B048", "warn": true, "p_late": 0.42, "unfinished": 0.9, "message": "None of the 25 committed issues is resolved at the halfway point, and 51 more issues were added. The sprint is at real risk of closing late, so please check scope and priorities today."}
+{"id": "B115", "warn": false, "p_late": 0.2, "unfinished": 0.93, "message": ""}
+{"id": "B053", "warn": false, "p_late": 0.18, "unfinished": 0.8, "message": ""}
+{"id": "B079", "warn": false, "p_late": 0.25, "unfinished": 0.8, "message": ""}
+{"id": "B068", "warn": true, "p_late": 0.7, "unfinished": 0.9, "message": "No committed issue is resolved at the halfway point and 30 issues were added, including a 40 SP epic. This team has closed sprints late before, so please trim scope now to finish on time."}
+{"id": "B057", "warn": false, "p_late": 0.25, "unfinished": 0.65, "message": ""}
+{"id": "B074", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}
+{"id": "B070", "warn": false, "p_late": 0.35, "unfinished": 0.95, "message": ""}
+{"id": "B023", "warn": false, "p_late": 0.2, "unfinished": 0.85, "message": ""}

@@ -1,0 +1,20 @@
+{"id": "B078", "warn": false, "p_late": 0.38, "unfinished": 0.75, "message": ""}
+{"id": "B069", "warn": false, "p_late": 0.1, "unfinished": 0.7, "message": ""}
+{"id": "B026", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B080", "warn": false, "p_late": 0.1, "unfinished": 0.9, "message": ""}
+{"id": "B096", "warn": false, "p_late": 0.1, "unfinished": 0.6, "message": ""}
+{"id": "B033", "warn": false, "p_late": 0.3, "unfinished": 0.65, "message": ""}
+{"id": "B040", "warn": true, "p_late": 0.55, "unfinished": 0.8, "message": "Heads up: every one of our last three sprints closed late, and this one is likely to follow. Let's agree now on a firm close date and whether this bug really fits."}
+{"id": "B082", "warn": false, "p_late": 0.3, "unfinished": 0.5, "message": ""}
+{"id": "B089", "warn": false, "p_late": 0.1, "unfinished": 0.9, "message": ""}
+{"id": "B005", "warn": true, "p_late": 0.65, "unfinished": 0.9, "message": "Two of our last three sprints closed late, by about 12 days on average, and we finished very little of what we committed. Let's confirm both bugs are realistic this week and plan to close the sprint on its end date."}
+{"id": "B024", "warn": false, "p_late": 0.1, "unfinished": 0.75, "message": ""}
+{"id": "B021", "warn": false, "p_late": 0.35, "unfinished": 0.65, "message": ""}
+{"id": "B010", "warn": false, "p_late": 0.1, "unfinished": 0.6, "message": ""}
+{"id": "B073", "warn": false, "p_late": 0.1, "unfinished": 0.75, "message": ""}
+{"id": "B090", "warn": false, "p_late": 0.1, "unfinished": 0.7, "message": ""}
+{"id": "B099", "warn": false, "p_late": 0.1, "unfinished": 0.8, "message": ""}
+{"id": "B093", "warn": false, "p_late": 0.1, "unfinished": 0.7, "message": ""}
+{"id": "B071", "warn": false, "p_late": 0.3, "unfinished": 0.75, "message": ""}
+{"id": "B014", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}
+{"id": "B042", "warn": false, "p_late": 0.08, "unfinished": 0.6, "message": ""}

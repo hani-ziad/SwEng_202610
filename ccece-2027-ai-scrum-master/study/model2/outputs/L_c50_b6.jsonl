@@ -1,0 +1,20 @@
+{"id": "B073", "warn": false, "p_late": 0.2, "unfinished": 0.85, "message": ""}
+{"id": "B007", "warn": true, "p_late": 0.7, "unfinished": 0.9, "message": "Nothing from the original commitment is done at halfway, and 45 issues have been added since the start. This team has closed late in two of its last three sprints, so please cut scope or re-plan now."}
+{"id": "B026", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B043", "warn": false, "p_late": 0.1, "unfinished": 0.5, "message": ""}
+{"id": "B105", "warn": false, "p_late": 0.1, "unfinished": 0.5, "message": ""}
+{"id": "B058", "warn": true, "p_late": 0.65, "unfinished": 0.9, "message": "None of the 7 committed issues is resolved at halfway and 37 issues have been added since the start. This team often closes late, so please cut scope or re-plan now."}
+{"id": "B010", "warn": false, "p_late": 0.15, "unfinished": 0.85, "message": ""}
+{"id": "B003", "warn": false, "p_late": 0.1, "unfinished": 0.3, "message": ""}
+{"id": "B082", "warn": false, "p_late": 0.2, "unfinished": 0.0, "message": ""}
+{"id": "B109", "warn": false, "p_late": 0.15, "unfinished": 0.6, "message": ""}
+{"id": "B097", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B056", "warn": false, "p_late": 0.4, "unfinished": 0.85, "message": ""}
+{"id": "B104", "warn": true, "p_late": 0.5, "unfinished": 0.9, "message": "Nothing is resolved at halfway on 13 committed issues, and this team has a history of closing sprints very late (about 10 days on average). Please check scope and close-out plans now."}
+{"id": "B035", "warn": false, "p_late": 0.1, "unfinished": 0.0, "message": ""}
+{"id": "B084", "warn": false, "p_late": 0.1, "unfinished": 0.3, "message": ""}
+{"id": "B049", "warn": false, "p_late": 0.35, "unfinished": 0.7, "message": ""}
+{"id": "B022", "warn": true, "p_late": 0.7, "unfinished": 0.9, "message": "The only committed issue is still open at halfway, and this team has closed every one of its last three sprints late, by about 14 days on average. Please plan the close-out now so the sprint ends on time."}
+{"id": "B086", "warn": false, "p_late": 0.25, "unfinished": 0.85, "message": ""}
+{"id": "B065", "warn": false, "p_late": 0.4, "unfinished": 0.8, "message": ""}
+{"id": "B085", "warn": true, "p_late": 0.5, "unfinished": 0.9, "message": "Only 1 of 21 committed issues is resolved at halfway and 13 more have been added. Please cut scope or re-plan now, or the sprint is likely to run past its end date."}

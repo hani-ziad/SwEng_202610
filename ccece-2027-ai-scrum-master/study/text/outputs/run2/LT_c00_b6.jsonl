@@ -1,0 +1,20 @@
+{"id": "B102", "warn": false, "p_late": 0.2, "unfinished": 0.6, "message": ""}
+{"id": "B084", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B081", "warn": false, "p_late": 0.4, "unfinished": 0.8, "message": ""}
+{"id": "B120", "warn": false, "p_late": 0.12, "unfinished": 0.75, "message": ""}
+{"id": "B002", "warn": false, "p_late": 0.35, "unfinished": 0.55, "message": ""}
+{"id": "B054", "warn": false, "p_late": 0.35, "unfinished": 0.9, "message": ""}
+{"id": "B100", "warn": true, "p_late": 0.6, "unfinished": 0.9, "message": "Heads up: two of our last three sprints closed late and none of the committed work got done. Let's agree today which of these three bugs we can really finish, and plan to close the sprint on its end date."}
+{"id": "B089", "warn": false, "p_late": 0.15, "unfinished": 0.9, "message": ""}
+{"id": "B001", "warn": true, "p_late": 0.85, "unfinished": 0.75, "message": "Our last three sprints all closed late, by about 16 days on average, and we've committed 21 issues, including a 47-point story. Let's cut scope or split the big items now so we can close this one on time."}
+{"id": "B022", "warn": true, "p_late": 0.75, "unfinished": 0.6, "message": "Our last three sprints all closed about two weeks late. Let's make sure this single bug has an owner today and close the sprint on its planned end date, whatever state it's in."}
+{"id": "B096", "warn": false, "p_late": 0.12, "unfinished": 0.75, "message": ""}
+{"id": "B003", "warn": false, "p_late": 0.15, "unfinished": 0.85, "message": ""}
+{"id": "B059", "warn": false, "p_late": 0.4, "unfinished": 0.65, "message": ""}
+{"id": "B020", "warn": true, "p_late": 0.6, "unfinished": 0.6, "message": "Two of our last three sprints closed late, and five other sprints are open in parallel. Let's finish the one story early and close this sprint on its end date."}
+{"id": "B028", "warn": false, "p_late": 0.1, "unfinished": 0.75, "message": ""}
+{"id": "B101", "warn": true, "p_late": 0.6, "unfinished": 0.9, "message": "Two of our last three sprints closed late, and we've finished very little of what we committed. Seven bugs, mostly unestimated, is a lot for us. Let's pick the ones we can really finish and plan to close on the end date."}
+{"id": "B079", "warn": false, "p_late": 0.1, "unfinished": 0.75, "message": ""}
+{"id": "B117", "warn": false, "p_late": 0.3, "unfinished": 0.75, "message": ""}
+{"id": "B095", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B087", "warn": false, "p_late": 0.12, "unfinished": 0.9, "message": ""}

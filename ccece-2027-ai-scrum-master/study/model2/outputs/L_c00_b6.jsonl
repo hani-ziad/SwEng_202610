@@ -1,0 +1,20 @@
+{"id": "B039", "warn": false, "p_late": 0.1, "unfinished": 0.8, "message": ""}
+{"id": "B098", "warn": false, "p_late": 0.12, "unfinished": 0.95, "message": ""}
+{"id": "B114", "warn": false, "p_late": 0.1, "unfinished": 0.75, "message": ""}
+{"id": "B110", "warn": true, "p_late": 0.8, "unfinished": 0.85, "message": "This team closed all of its last three sprints late, by about 13 days on average, and completed little of the committed work. Please check whether the sprint can really be closed on time, and close it on the planned end date."}
+{"id": "B041", "warn": false, "p_late": 0.15, "unfinished": 0.85, "message": ""}
+{"id": "B047", "warn": false, "p_late": 0.12, "unfinished": 0.8, "message": ""}
+{"id": "B076", "warn": false, "p_late": 0.15, "unfinished": 0.65, "message": ""}
+{"id": "B046", "warn": false, "p_late": 0.12, "unfinished": 0.6, "message": ""}
+{"id": "B019", "warn": true, "p_late": 0.6, "unfinished": 0.8, "message": "Two of the last three sprints of this team closed late, by about 5 days on average, and two of the four issues here have no estimate. Please check the scope and plan to close the sprint on time."}
+{"id": "B037", "warn": false, "p_late": 0.15, "unfinished": 0.75, "message": ""}
+{"id": "B097", "warn": false, "p_late": 0.15, "unfinished": 0.6, "message": ""}
+{"id": "B080", "warn": false, "p_late": 0.15, "unfinished": 0.9, "message": ""}
+{"id": "B066", "warn": true, "p_late": 0.65, "unfinished": 0.65, "message": "Two of the last three sprints of this team closed late, by about 10 days on average, and this sprint carries 61 points over 7 issues. Please check whether the scope is realistic and close the sprint on the planned end date."}
+{"id": "B116", "warn": true, "p_late": 0.65, "unfinished": 0.6, "message": "Every one of the last three sprints of this team closed late, by about 3 days on average, and six other sprints of the project are open at the same time. Please plan to close this one on its planned end date."}
+{"id": "B058", "warn": false, "p_late": 0.45, "unfinished": 0.85, "message": ""}
+{"id": "B021", "warn": true, "p_late": 0.5, "unfinished": 0.65, "message": "One of the last three sprints of this team closed about 10 days late, and the team finished only about a third of its committed issues. Please check the scope and close this sprint on time."}
+{"id": "B118", "warn": true, "p_late": 0.5, "unfinished": 0.85, "message": "Two of the last three sprints of this team closed late and very little of the committed work was finished. Please check the scope and close this sprint on its planned end date."}
+{"id": "B059", "warn": false, "p_late": 0.4, "unfinished": 0.65, "message": ""}
+{"id": "B060", "warn": false, "p_late": 0.35, "unfinished": 0.85, "message": ""}
+{"id": "B090", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}

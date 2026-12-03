@@ -1,0 +1,20 @@
+{"id": "B068", "warn": true, "p_late": 0.7, "unfinished": 0.95, "message": "Halfway through, none of the 7 committed issues are resolved and 30 issues have been added since the start, including a 40 SP epic. This sprint is very likely to close late, so please cut scope or split the epic now."}
+{"id": "B113", "warn": true, "p_late": 0.75, "unfinished": 0.8, "message": "Only 2 of 15 committed issues are done at the halfway point, and 50 issues have been added since the start. The team has closed late in two of its last three sprints, so please trim scope now."}
+{"id": "B094", "warn": true, "p_late": 0.8, "unfinished": 0.95, "message": "The single committed bug is still open at the halfway point, and a second bug has been added. The team closed late in each of its last three sprints, so please check whether this can be finished on time."}
+{"id": "B081", "warn": true, "p_late": 0.55, "unfinished": 0.9, "message": "None of the 5 committed issues are resolved at the halfway point, and 3 more have been added. The team's recent sprints have a poor completion rate, so please re-check scope."}
+{"id": "B075", "warn": false, "p_late": 0.4, "unfinished": 0.55, "message": ""}
+{"id": "B077", "warn": true, "p_late": 0.7, "unfinished": 0.85, "message": "Only 3 of 44 committed issues are resolved at the halfway point, and 10 more have been added. The team has carried over most of its work in recent sprints, so please cut scope now."}
+{"id": "B015", "warn": false, "p_late": 0.1, "unfinished": 0.05, "message": ""}
+{"id": "B120", "warn": false, "p_late": 0.15, "unfinished": 0.3, "message": ""}
+{"id": "B021", "warn": true, "p_late": 0.5, "unfinished": 0.6, "message": "Only 2 of 6 committed issues are done at the halfway point, and the remaining items are large (13 SP each). Past sprints for this team have closed late by around 10 days at times, so please check whether the scope is realistic."}
+{"id": "B004", "warn": false, "p_late": 0.35, "unfinished": 0.9, "message": ""}
+{"id": "B100", "warn": true, "p_late": 0.6, "unfinished": 0.85, "message": "None of the 3 committed bugs are resolved at the halfway point. Two of the last three sprints closed late, so please check progress now."}
+{"id": "B037", "warn": false, "p_late": 0.25, "unfinished": 0.8, "message": ""}
+{"id": "B025", "warn": false, "p_late": 0.1, "unfinished": 0.2, "message": ""}
+{"id": "B070", "warn": false, "p_late": 0.15, "unfinished": 0.3, "message": ""}
+{"id": "B111", "warn": false, "p_late": 0.4, "unfinished": 0.8, "message": ""}
+{"id": "B066", "warn": true, "p_late": 0.7, "unfinished": 0.9, "message": "None of the 7 committed issues (61 SP) are resolved at the halfway point. Two of the last three sprints closed late, by about 10 days on average, so please cut scope now."}
+{"id": "B093", "warn": false, "p_late": 0.25, "unfinished": 0.8, "message": ""}
+{"id": "B057", "warn": false, "p_late": 0.2, "unfinished": 0.8, "message": ""}
+{"id": "B034", "warn": false, "p_late": 0.1, "unfinished": 0.2, "message": ""}
+{"id": "B074", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}

@@ -1,0 +1,20 @@
+{"id": "B041", "warn": false, "p_late": 0.3, "unfinished": 0.75, "message": ""}
+{"id": "B113", "warn": true, "p_late": 0.75, "unfinished": 0.8, "message": "Only 2 of 15 committed issues are done at the halfway point, 50 issues were added mid-sprint, and your last sprints closed several days late. Please cut or defer scope now to protect the end date."}
+{"id": "B111", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}
+{"id": "B061", "warn": false, "p_late": 0.2, "unfinished": 0.8, "message": ""}
+{"id": "B120", "warn": false, "p_late": 0.2, "unfinished": 0.3, "message": ""}
+{"id": "B003", "warn": false, "p_late": 0.08, "unfinished": 0.2, "message": ""}
+{"id": "B056", "warn": true, "p_late": 0.55, "unfinished": 0.85, "message": "Only 1 of 12 committed issues is resolved at the halfway point, and many are unestimated. Please check whether the scope is realistic before the end date slips."}
+{"id": "B091", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B100", "warn": true, "p_late": 0.5, "unfinished": 0.85, "message": "Nothing is resolved at the halfway point, none of the issues are estimated, and two of your last three sprints closed late. Please check the sprint is on track."}
+{"id": "B098", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}
+{"id": "B051", "warn": false, "p_late": 0.15, "unfinished": 0.3, "message": ""}
+{"id": "B042", "warn": true, "p_late": 0.55, "unfinished": 0.9, "message": "Only 1 of 31 committed issues is resolved at the halfway point. At this pace most of the commitment will be unfinished, so please re-plan scope now."}
+{"id": "B035", "warn": false, "p_late": 0.25, "unfinished": 0.03, "message": ""}
+{"id": "B117", "warn": false, "p_late": 0.35, "unfinished": 0.85, "message": ""}
+{"id": "B001", "warn": true, "p_late": 0.9, "unfinished": 0.8, "message": "Only 1 of 21 committed issues is done at the halfway point, 51 issues were added, and your last three sprints all closed late (about 16 days on average). Please cut scope or re-plan now."}
+{"id": "B092", "warn": false, "p_late": 0.25, "unfinished": 0.85, "message": ""}
+{"id": "B104", "warn": true, "p_late": 0.4, "unfinished": 0.85, "message": "Nothing is resolved at the halfway point, and a previous sprint closed about 10 days late. Please check whether the committed scope still fits."}
+{"id": "B105", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}
+{"id": "B094", "warn": true, "p_late": 0.8, "unfinished": 0.9, "message": "Nothing is resolved at the halfway point, and your last three sprints each closed about 15 days late. Please check the sprint is on track."}
+{"id": "B072", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}

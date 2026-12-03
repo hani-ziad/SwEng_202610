@@ -1,0 +1,20 @@
+{"id": "B001", "warn": true, "p_late": 0.85, "unfinished": 0.75, "message": "Heads up: the last three sprints all closed late (about 16 days on average) and we're starting with 21 issues, including a 47-point story. Let's trim scope now or agree on a firm close date."}
+{"id": "B059", "warn": false, "p_late": 0.35, "unfinished": 0.7, "message": ""}
+{"id": "B052", "warn": false, "p_late": 0.2, "unfinished": 0.6, "message": ""}
+{"id": "B112", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B101", "warn": true, "p_late": 0.55, "unfinished": 0.85, "message": "Two of our last three sprints closed late and we finished very little of what we committed. Six of these seven bugs have no estimate, so let's size them and drop what won't fit."}
+{"id": "B107", "warn": false, "p_late": 0.12, "unfinished": 0.65, "message": ""}
+{"id": "B057", "warn": false, "p_late": 0.15, "unfinished": 0.6, "message": ""}
+{"id": "B044", "warn": true, "p_late": 0.42, "unfinished": 0.85, "message": "The only item in this sprint is GDPR compliance, which is unestimated and probably bigger than one sprint. Can we split it into pieces we can actually finish by the end date?"}
+{"id": "B041", "warn": false, "p_late": 0.2, "unfinished": 0.85, "message": ""}
+{"id": "B003", "warn": false, "p_late": 0.1, "unfinished": 0.8, "message": ""}
+{"id": "B024", "warn": false, "p_late": 0.15, "unfinished": 0.6, "message": ""}
+{"id": "B087", "warn": false, "p_late": 0.1, "unfinished": 0.8, "message": ""}
+{"id": "B060", "warn": false, "p_late": 0.35, "unfinished": 0.85, "message": ""}
+{"id": "B100", "warn": true, "p_late": 0.5, "unfinished": 0.85, "message": "Two of our last three sprints closed late and none of the committed work got done. These three bugs have no estimates, so let's size them today and agree on what we can realistically close."}
+{"id": "B068", "warn": true, "p_late": 0.55, "unfinished": 0.6, "message": "This sprint has a good chance of running late: we carried 12 issues over last time and have four other sprints open. Let's check that these seven stories fit before we start."}
+{"id": "B086", "warn": false, "p_late": 0.25, "unfinished": 0.45, "message": ""}
+{"id": "B020", "warn": true, "p_late": 0.55, "unfinished": 0.6, "message": "Two of our last three sprints closed late and we have five other sprints open. Let's finish the Box2I story and close this sprint on time."}
+{"id": "B014", "warn": false, "p_late": 0.3, "unfinished": 0.7, "message": ""}
+{"id": "B026", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B104", "warn": false, "p_late": 0.3, "unfinished": 0.65, "message": ""}

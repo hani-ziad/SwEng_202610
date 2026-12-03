@@ -1,0 +1,20 @@
+{"id": "B065", "warn": false, "p_late": 0.42, "unfinished": 0.75, "message": ""}
+{"id": "B020", "warn": true, "p_late": 0.55, "unfinished": 0.5, "message": "Heads-up: two of our last three sprints closed late, so let's plan to close this one on its end date even if the Box2I story slips, and move it forward rather than hold the sprint open."}
+{"id": "B036", "warn": true, "p_late": 0.72, "unfinished": 0.6, "message": "All three of our last sprints closed late. Let's agree now to close this one on its planned end date and carry over whatever isn't done, especially the AuxTel integration testing."}
+{"id": "B084", "warn": false, "p_late": 0.1, "unfinished": 0.7, "message": ""}
+{"id": "B059", "warn": false, "p_late": 0.35, "unfinished": 0.65, "message": ""}
+{"id": "B031", "warn": false, "p_late": 0.35, "unfinished": 0.65, "message": ""}
+{"id": "B051", "warn": false, "p_late": 0.35, "unfinished": 0.9, "message": ""}
+{"id": "B114", "warn": false, "p_late": 0.08, "unfinished": 0.75, "message": ""}
+{"id": "B026", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B113", "warn": true, "p_late": 0.6, "unfinished": 0.5, "message": "Two of our last three sprints closed late. Please flag blockers early, and let's close this sprint on its planned end date and carry over anything unfinished."}
+{"id": "B088", "warn": false, "p_late": 0.35, "unfinished": 0.65, "message": ""}
+{"id": "B091", "warn": false, "p_late": 0.1, "unfinished": 0.7, "message": ""}
+{"id": "B107", "warn": false, "p_late": 0.12, "unfinished": 0.65, "message": ""}
+{"id": "B010", "warn": false, "p_late": 0.1, "unfinished": 0.7, "message": ""}
+{"id": "B013", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B006", "warn": false, "p_late": 0.12, "unfinished": 0.6, "message": ""}
+{"id": "B021", "warn": false, "p_late": 0.3, "unfinished": 0.65, "message": ""}
+{"id": "B104", "warn": false, "p_late": 0.35, "unfinished": 0.65, "message": ""}
+{"id": "B115", "warn": false, "p_late": 0.1, "unfinished": 0.75, "message": ""}
+{"id": "B007", "warn": true, "p_late": 0.6, "unfinished": 0.75, "message": "Two of our last three sprints closed late, and 47 issues carried over from the last one. Let's keep scope tight and close this sprint on its planned end date, carrying over anything unfinished."}

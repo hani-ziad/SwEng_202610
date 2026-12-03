@@ -1,0 +1,20 @@
+{"id": "B018", "warn": false, "p_late": 0.35, "unfinished": 0.9, "message": ""}
+{"id": "B076", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B091", "warn": false, "p_late": 0.1, "unfinished": 0.7, "message": ""}
+{"id": "B084", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B006", "warn": false, "p_late": 0.15, "unfinished": 0.65, "message": ""}
+{"id": "B020", "warn": true, "p_late": 0.6, "unfinished": 0.5, "message": "Two of our last three sprints closed late, by almost four days on average. Let's plan to close this one on its end date, even if the Box2I story has to move to the next sprint."}
+{"id": "B083", "warn": false, "p_late": 0.3, "unfinished": 0.4, "message": ""}
+{"id": "B038", "warn": true, "p_late": 0.6, "unfinished": 0.85, "message": "We've committed 47 points, but recent sprints finished only about one issue each and two of the last three closed late. Let's agree now which bugs come first and close the sprint on its end date."}
+{"id": "B031", "warn": true, "p_late": 0.5, "unfinished": 0.7, "message": "We've committed 20 issues, but we usually finish about six, and 13 carried over last time. Let's cut the scope now or agree to close on time and move the rest forward."}
+{"id": "B015", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B055", "warn": false, "p_late": 0.3, "unfinished": 0.6, "message": ""}
+{"id": "B113", "warn": true, "p_late": 0.6, "unfinished": 0.5, "message": "Two of our last three sprints closed about four days late. Let's track these 15 stories closely and plan to close the sprint on its end date."}
+{"id": "B114", "warn": false, "p_late": 0.1, "unfinished": 0.75, "message": ""}
+{"id": "B047", "warn": false, "p_late": 0.15, "unfinished": 0.8, "message": ""}
+{"id": "B094", "warn": true, "p_late": 0.75, "unfinished": 0.9, "message": "All of our last three sprints closed late, by about 15 days on average. Let's plan to close this one on its end date, even if the bug isn't finished."}
+{"id": "B106", "warn": false, "p_late": 0.4, "unfinished": 0.9, "message": ""}
+{"id": "B066", "warn": true, "p_late": 0.65, "unfinished": 0.7, "message": "We've committed 61 points, including a 21-point feature, and two of our last three sprints closed about 10 days late. Let's trim the scope now and plan to close on time."}
+{"id": "B045", "warn": false, "p_late": 0.4, "unfinished": 0.6, "message": ""}
+{"id": "B030", "warn": false, "p_late": 0.4, "unfinished": 0.65, "message": ""}
+{"id": "B019", "warn": true, "p_late": 0.6, "unfinished": 0.8, "message": "Two of our last three short sprints closed late, by more than five days on average. Let's focus on the import and export bugs and close this sprint on its end date."}

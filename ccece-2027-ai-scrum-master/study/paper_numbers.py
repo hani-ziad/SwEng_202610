@@ -51,6 +51,9 @@ def expected():
     g0 = d[d.checkpoint == 0.0]
     late_pp = g0.groupby("project").late.sum()
     extra_sprints = [int(d.loc[(d[f"G{r}_warn"] == 1) & (d.m_warn == 0), "sprint_id"].nunique()) for r in (1, 2, 3)]
+    tx = json.loads((R / "text_summary.json").read_text())
+    txc, txd = tx["contrasts"], tx["departures_from_M"]["GT"]
+    assert sum(x["extra_on_late_sprints"] for x in txd) == 1
     rule_agree = [int((g0[f"L{r}_warn"] == g0.rule_warn).sum()) for r in (1, 2, 3)]
     am = pd.read_csv(R / "arm_metrics_by_run.csv").groupby(["arm", "checkpoint"]).mean(numeric_only=True)
     const_brier = float(((g0.late.mean() - g0.late) ** 2).mean())
@@ -76,6 +79,15 @@ def expected():
         "L agree M": f"already agreed on {round(100 * (s['by_arm']['L_c0']['agree_M']['mean'] + s['by_arm']['L_c50']['agree_M']['mean']) / 2)}\\%",
         "rule agree M": f"rule on {round(100 * s['by_arm']['rule_c0']['agree_M']['mean'])}\\% at planning",
         "extra warning sprints": f"on {min(extra_sprints)} to {max(extra_sprints)} sprints",
+        "title GT agree": f"agreed with the model on {round(100 * tx['by_arm']['GT']['agree_M_pooled'])}\\% of points (difference from the run without titles "
+                          f"{txc['GT_minus_G_agree_M']['point']:.2f}, {abs(txc['GT_minus_G_agree_M']['lo']):.2f} to {txc['GT_minus_G_agree_M']['hi']:.2f})",
+        "title GT auc": f"moved by {txc['GT_minus_G_auc_c0']['point']:.2f} ({txc['GT_minus_G_auc_c0']['lo']:.2f} to {txc['GT_minus_G_auc_c0']['hi']:.2f})",
+        "title extra": f"{min(x['extra_warnings'] for x in txd)} to {max(x['extra_warnings'] for x in txd)} extra warnings per run, "
+                       f"one of the {sum(x['extra_warnings'] for x in txd)} on a late sprint",
+        "title rule": "matched the rule on " + ", ".join(map(str, sorted(tx['rule_agree_planning']['LT'])[:2])) + f" and {sorted(tx['rule_agree_planning']['LT'])[2]} sprints",
+        "title same call": f"on {round(100 * tx['title_vs_no_title_same_call']['L'])}\\% of points",
+        "sonnet agree": f"{round(100 * tx['by_arm']['G_sonnet']['agree_M_pooled'])}\\% agreement with the model when grounded",
+        "sonnet rule": f"the rule's call on {tx['rule_agree_planning']['L_sonnet'][0]} of 120 sprints",
         "rule agree runs": ", ".join(map(str, rule_agree[:2])) + " and " + str(rule_agree[2]),
         "L within c0": f"{am.loc[('L', 0.0)].auc_within_project:.2f}",
         "rule within": f"{am.loc[('rule', 0.0)].auc_within_project:.2f}",

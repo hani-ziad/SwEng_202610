@@ -1,0 +1,518 @@
+You are acting as an AI assistant to a Scrum Master. For each sprint board below, decide
+whether to warn the team NOW that the sprint is likely to close late, meaning it will be closed in Jira more
+than one day after its planned end date. A warning interrupts the team, so do not warn without reason; a
+missed late sprint is costly too. Also estimate how much of the committed work will still be unresolved
+at the planned end date.
+
+You see the sprint exactly as it stood at the replay point. Judge every board on its own; boards come from
+different teams and are in random order. Do not use any tools, files or web access: answer from the text only.
+
+Answer with one JSON object per board, one per line, and nothing else:
+{"id": "<board id>", "warn": true or false, "p_late": <your probability from 0 to 1 that it closes late>, "unfinished": <your estimate from 0 to 1 of the share of the committed issues that will still be unresolved at the planned end date>, "message": "<if warn is true, the one or two sentences you would send the team; otherwise empty>"}
+
+Each issue line ends with the issue's title as it stood at the replay point. Product names, issue
+keys and version numbers in titles are replaced by placeholders.
+
+=== Board B039 ===
+Team: Project G (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.23; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.3.
+Committed at the start: 1 issues; story points recorded on 0 of them (total 0).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 1. Committed issues moved out of the sprint: 1. Issues added since the start: 32, of which resolved: 2.
+Issues:
+- committed: Bug, no estimate, resolved on day 0.0 | "Cannot run simulators or build"
+- added later: Bug, no estimate, not resolved yet | "iOS: Navigation bar flickers on open (SDK [version] regression, iOS 13+)"
+- added later: Improvement, 8 SP, not resolved yet | "Android: Update toLocale*String() methods to support locale/options"
+- added later: New Feature, 5 SP, not resolved yet | "Android: Add Intl.Collator support"
+- added later: New Feature, 8 SP, not resolved yet | "Android: Add Intl.DateTimeFormat support"
+- added later: Bug, 3 SP, resolved on day 6.0 | "Android: ImageView tintColor has no effect"
+- added later: New Feature, no estimate, not resolved yet | "Android: Add animate parameter for disableTabNavigation"
+- added later: Bug, no estimate, not resolved yet | "iOS: Crash on TiUIListItem.m line 579"
+- added later: New Feature, 5 SP, not resolved yet | "TiAPI: Add Ti.Locale.parseDecimal() method"
+- added later: Bug, 5 SP, not resolved yet | "Android: Blob imageAsX() methods ignore EXIF orientation if not wrapping a file"
+- added later: Improvement, 8 SP, not resolved yet | "Android: Setting TextField/TextArea editable to false should allow user to copy text to clipboard"
+- added later: Improvement, 7 SP, not resolved yet | "Android: KEYBOARD_TYPE_NUMBERS_PUNCTUATION should allow all chars except emoji like iOS"
+- added later: Improvement, 7 SP, not resolved yet | "Android: KEYBOARD_TYPE_ASCII should not allow emoji like iOS"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Add callback support to Ti.Platform.openURL()"
+- added later: New Feature, no estimate, not resolved yet | "Webpack: Add support for plugins from NPM"
+- added later: Bug, 3 SP, not resolved yet | "Android: NavigationWindow doesnt trigger open and close events"
+- added later: Bug, 3 SP, not resolved yet | "Android: Implement TabGroup.tintColor"
+- added later: Bug, 3 SP, not resolved yet | "Android: TabGroup.titleColor has no effect"
+- added later: New Feature, no estimate, not resolved yet | "Webpack: Angular plugin"
+- added later: Bug, 3 SP, not resolved yet | "Android: TableViewSection does not scroll after a certain point"
+- added later: Bug, no estimate, not resolved yet | "Android: WebView crashes when given local HTML URL with parameters as of [version]"
+- added later: Bug, 5 SP, not resolved yet | "Android: Setting labels via TabbedBar click event hangs app"
+- added later: Story, 13 SP, not resolved yet | "TiAPI: Add state querying methods to UI components"
+- added later: Bug, 13 SP, not resolved yet | "Android: TextField with decimal keyboard type does not allow comma for decimal separator"
+- added later: Bug, 3 SP, not resolved yet | "Android: Hiding/Showing progress indicator back-to-back puts it in a bad state as of [version]"
+- added later: Improvement, 13 SP, not resolved yet | "Android: Be able to determine dark / light theme, as well as changes on it"
+- added later: Bug, no estimate, resolved on day 6.3 | "Android: TableView doesn't trigger the click event views scrolled off/in as of [version]"
+- added later: Improvement, 2 SP, not resolved yet | "Android: Improve getter and setter warnings"
+- added later: New Feature, 8 SP, not resolved yet | "Android: Add Intl.NumberFormat support"
+- added later: Epic, no estimate, not resolved yet | "iOS 13: Add MacOS as a target for deployment"
+- added later: Improvement, 21 SP, not resolved yet | "Android: Rewrite Ti.UI.TableView to use RecyclerView"
+- added later: Improvement, 8 SP, not resolved yet | "Android: Ripple-effect does not work on image-view / image-based buttons"
+- added later: Improvement, no estimate, not resolved yet | "TiAPI: After animating properties on a view, should those be updated in the view properties?"
+
+=== Board B089 ===
+Team: Project D (name hidden). Planned sprint length: 4.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.0.
+Committed at the start: 3 issues; story points recorded on 2 of them (total 4).
+Now: day 2.0 of 4.0 (halfway). Committed issues resolved so far: 0 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Bug, 3 SP, not resolved yet | "[product] Charts are not available for your version of [product]. Upgrade to [product] [version] or later to use this ma..."
+- committed: Bug, 1 SP, not resolved yet | "Epic Link column in [product]'s Insert [product] Issue/Filter is not displayed properly"
+- committed: Bug, 3 SP, not resolved yet | "user receives email notification even though restriction have been applied to the page"
+- added later: Bug, 3 SP, not resolved yet | "Team Calendars performs several unnecessary database queries due to lazy loading"
+
+=== Board B034 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 2.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.11; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.0; average issues completed 0.3.
+Committed at the start: 16 issues; story points recorded on 16 of them (total 35).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 11 of 16. Committed issues moved out of the sprint: 0. Issues added since the start: 3, of which resolved: 0.
+Issues:
+- committed: Task, 5 SP, not resolved yet | "Implement an SSL socket for Windows, using OpenSSL directly"
+- committed: Task, 3 SP, not resolved yet | "Implement glue code for the Windows event loop and OpenSSL's basic I/O abstraction"
+- committed: Task, 5 SP, not resolved yet | "Design doc for container bursting"
+- committed: Task, 2 SP, not resolved yet | "Update operator API documentation for re-reservations"
+- committed: Task, 3 SP, resolved on day 1.9 | "Add end-to-end test excercising re-reservation operator API"
+- committed: Task, 5 SP, resolved on day 1.9 | "Update 'Master::authorizeReserveResources' for re-reservations"
+- committed: Task, 1 SP, resolved on day 1.9 | "Consolidate 'Master::authorizeReserveResources' overloads"
+- committed: Task, 1 SP, resolved on day 1.9 | "Update 'Master::Http::_reserve' to pass 'source' into generated operation"
+- committed: Task, 1 SP, resolved on day 1.9 | "Add 'source' field to scheduler reservation API"
+- committed: Task, 2 SP, resolved on day 1.9 | "Update 'Master::Http::_reserve' to also require 'source' resources"
+- committed: Task, 1 SP, resolved on day 1.9 | "Update 'getConsumedResources' and 'getResourceConversions' for 'source' in reservations"
+- committed: Task, 1 SP, resolved on day 1.9 | "Update validation of 'ReserveResources' for 'source'"
+- committed: Task, 2 SP, resolved on day 1.9 | "Provide a function to compute a common reservation ancestor between two 'Resources'"
+- committed: Task, 1 SP, resolved on day 1.9 | "Intermediate rejection of Reserve operations with source set"
+- committed: Task, 1 SP, resolved on day 1.9 | "Add a 'source' field to operator API ReserveResources protobuf"
+- committed: Bug, 1 SP, not resolved yet | "Nvml isolator cannot be disabled which makes it impossible to exclude non-free code"
+- added later: Improvement, 13 SP, not resolved yet | "Improve v1 operator API read performance."
+- added later: Bug, 8 SP, not resolved yet | "Allocator method dispatches can be reordered (relative to scheduler API calls which triggered them)."
+- added later: Improvement, 5 SP, not resolved yet | "Parallel reads for master v1 state calls"
+
+=== Board B084 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.31; issues carried over from the last one 2; share that closed more than a day late 0.00; average days late 0.3; average issues completed 2.0.
+Committed at the start: 6 issues; story points recorded on 6 of them (total 44).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 4 of 6. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Bug, 5 SP, not resolved yet | "Project icons aren't being shown, after migrating to eclipse-oxygen"
+- committed: Bug, 8 SP, not resolved yet | "Customer get error popup every seconds in the [product]"
+- committed: Bug, 5 SP, resolved on day 2.0 | "Mac: [product] [product] [product] menus are greyed out on OSX [version] Beta (17B42a)"
+- committed: Bug, 5 SP, resolved on day 2.0 | "[product] [product] crashes intermittently on clearing logs"
+- committed: Bug, 13 SP, resolved on day 2.1 | "Mac: [product] [product] freezes with the latest JDK 8u151 or JDK 8u152"
+- committed: Improvement, 8 SP, resolved on day 2.1 | "[product] [product] [product] support for JDK [version]/153 and JDK 9"
+- added later: Bug, 5 SP, not resolved yet | "iOS Debugger: Not able to resume when debugger stops at first line of code"
+
+=== Board B100 ===
+Team: Project C (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 1; share that closed more than a day late 0.67; average days late 2.2; average issues completed 0.0.
+Committed at the start: 3 issues; story points recorded on 0 of them (total 0).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 3. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "Backup is failing for large instances"
+- committed: Bug, no estimate, not resolved yet | "Audit logs displaying Anonymous for users who execute a site backup"
+- committed: Bug, no estimate, not resolved yet | "HTML Exports fails in Spaces with more than 3 GB in Attachments"
+
+=== Board B067 ===
+Team: Project G (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.02; issues carried over from the last one 41; share that closed more than a day late 0.33; average days late 1.0; average issues completed 1.0.
+Committed at the start: 45 issues; story points recorded on 43 of them (total 373).
+Now: day 6.5 of 13.0 (halfway). Committed issues resolved so far: 1 of 45. Committed issues moved out of the sprint: 0. Issues added since the start: 9, of which resolved: 4.
+Issues:
+- committed: Story, 3 SP, not resolved yet | "Drop support for Node 8, Make Node.JS [version] new minimum"
+- committed: Bug, no estimate, not resolved yet | "iOS: Ti.Utils.base64encode(image).toString() Broken on iOS 9 and 10"
+- committed: Story, 13 SP, not resolved yet | "Windows: Hyperloop integration with nuget"
+- committed: Bug, no estimate, not resolved yet | "iOS: Intermittent UI Layout test failures"
+- committed: Bug, 8 SP, resolved on day 0.0 | "iOS: App is crashing with SDK [version] on iOS 13 devices"
+- committed: Bug, 5 SP, not resolved yet | "iOS: SelectedBGColor of list item is overriding the BG color view"
+- committed: Bug, 3 SP, not resolved yet | "Android: ImageView.toImage() does not return the correct Ti.Blob"
+- committed: Bug, 5 SP, not resolved yet | "Android: App stuck at launch screen when opened through notification"
+- committed: Bug, 13 SP, not resolved yet | "iOS: New JSCore crashes"
+- committed: Bug, 5 SP, not resolved yet | "iOS: httpClient returning image response as undefined."
+- committed: Bug, 8 SP, not resolved yet | "Windows: TableView constantly fires scrollend during mouse drag"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Error on app launch when Liveview is enabled"
+- committed: Bug, 8 SP, not resolved yet | "Windows: callback of tableview scroll function not getting the content size and contentoffset in UWP application"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Issue with TableView scrollend event (Windows 10 uwp apps)"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Attendee"
+- committed: Improvement, 2 SP, not resolved yet | "Android: Remove getter and setter warnings"
+- committed: New Feature, 5 SP, not resolved yet | "Windows: WebView should expose Ti.API.warn and Ti.API.log"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: Add VideoPlayer scalingMode constants VIDEO_SCALING_RESIZE_*"
+- committed: New Feature, 13 SP, not resolved yet | "CLI: Move [product] optimizations into core SDK build"
+- committed: Bug, 5 SP, not resolved yet | "iOS: Ti.UI.WebView cannot load html files from cache"
+- committed: Improvement, 13 SP, not resolved yet | "Windows: Support Node-compatible log formatting"
+- committed: Epic, 5 SP, not resolved yet | "iOS: Support iOS 13 and Xcode 11"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Layout does not match with view size property"
+- committed: Bug, 13 SP, not resolved yet | "iOS: Code is evaluated incorrectly, causing hard crashes"
+- committed: Improvement, 13 SP, not resolved yet | "Windows: Support Visual [product] [date]"
+- committed: Improvement, 5 SP, not resolved yet | "Android: Improved customization of Ti.UI.Android.SearchView"
+- committed: Bug, 13 SP, not resolved yet | "Angular: Project template is outdated"
+- committed: Story, 5 SP, not resolved yet | "Windows: Error thrown when installing a packaged application to device using wptools"
+- committed: Bug, 5 SP, not resolved yet | "Android. TableViewRow bugs"
+- committed: Bug, 3 SP, not resolved yet | "[LiveView] Unable to use LiveView with KitchenSink-v2"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: Support Windows 10 SDK [version]"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: Ti.Blob imageAs method parity"
+- committed: Bug, 8 SP, not resolved yet | "Android: setting one of the color states may break the default background"
+- committed: Improvement, 8 SP, not resolved yet | "Android: Ripple-effect does not work on image-view / image-based buttons"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Support x64 build target"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Add x64 support for modules"
+- committed: New Feature, 5 SP, not resolved yet | "iOS: Accessibility support for Dynamic Type"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Mocha test [product].UI.Layout undefinedTop test failure"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: When using a windows device which is lower than Minimum Version target the error shown is not clear."
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Reminder"
+- ... and 14 more issues of the same kinds
+
+=== Board B018 ===
+Team: Project D (name hidden). Planned sprint length: 12.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.06; issues carried over from the last one 5; share that closed more than a day late 0.33; average days late 0.6; average issues completed 0.3.
+Committed at the start: 6 issues; story points recorded on 2 of them (total 13).
+Now: day 6.0 of 12.0 (halfway). Committed issues resolved so far: 1 of 6. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Bug, no estimate, not resolved yet | "Quick Search can use lots of memory resulting in long GC pauses and OutOfMemoryError's"
+- committed: Bug, no estimate, not resolved yet | "[product] crashes with user list macro"
+- committed: Bug, no estimate, not resolved yet | "Space imports fail due to not being able to put the scheduler in standby"
+- committed: Bug, 8 SP, not resolved yet | "Images, attachments and user mentions in the page are broken after changing the BaseURL"
+- committed: Bug, no estimate, not resolved yet | "Space import failing with the error message could not execute statement"
+- committed: Bug, 5 SP, resolved on day 5.1 | "Deleted Pages, Blogpost and Attachments Returning in [product] Search Results"
+
+=== Board B044 ===
+Team: Project B (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.26; issues carried over from the last one 5; share that closed more than a day late 0.33; average days late 3.1; average issues completed 1.0.
+Committed at the start: 1 issues; story points recorded on 0 of them (total 0).
+Now: day 6.5 of 13.0 (halfway). Committed issues resolved so far: 0 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 7, of which resolved: 0.
+Issues:
+- committed: Improvement, 8 SP, not resolved yet | "[product] compliance with the GDPR"
+- added later: Bug, 8 SP, not resolved yet | "iOS Debug: Not able to debug on iOS Simulator version [version]"
+- added later: Bug, 5 SP, not resolved yet | "Terminal Editor shows last two characters repeated as they are typed"
+- added later: Improvement, 3 SP, not resolved yet | "Update http://go.[product].com/installer_git_windows.exe link to Git-[version] 32 bit version"
+- added later: Improvement, 5 SP, not resolved yet | "Install Java [version] with the [product] [version] installers"
+- added later: Bug, 8 SP, not resolved yet | "Windows: [product] Debugging is not working on windows 10"
+- added later: Bug, 3 SP, not resolved yet | "Cannot fully scroll tiapp.xml until view is resized"
+- added later: New Feature, 21 SP, not resolved yet | "Support JS ES6 grammar"
+
+=== Board B046 ===
+Team: Project G (name hidden). Planned sprint length: 13.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.53; issues carried over from the last one 0; share that closed more than a day late 0.00; average days late 0.5; average issues completed 5.0.
+Committed at the start: 26 issues; story points recorded on 26 of them (total 220).
+Now: day 6.5 of 13.0 (halfway). Committed issues resolved so far: 1 of 26. Committed issues moved out of the sprint: 0. Issues added since the start: 13, of which resolved: 5.
+Issues:
+- committed: Improvement, 2 SP, not resolved yet | "Android: Remove getter and setter warnings"
+- committed: Bug, 7 SP, not resolved yet | "Android: Closing root window from child causes app exit issues as of [version]"
+- committed: Bug, 8 SP, not resolved yet | "Android: HTTPClient responseData blob returns 0 width/height for images over 512kb"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Layout does not match with view size property"
+- committed: Improvement, 13 SP, not resolved yet | "Windows: Support Visual [product] [date]"
+- committed: Story, 13 SP, not resolved yet | "Windows: Update to modern CMake configuration to speed up builds"
+- committed: Bug, 13 SP, resolved on day 0.1 | "Android: TextField/TextArea within a TableView can have performance issues with some keyboards"
+- committed: Improvement, 5 SP, not resolved yet | "Android: Improved customization of Ti.UI.Android.SearchView"
+- committed: Bug, 13 SP, not resolved yet | "Angular: Project template is outdated"
+- committed: Story, 5 SP, not resolved yet | "Windows: Error thrown when installing a packaged application to device using wptools"
+- committed: Bug, 3 SP, not resolved yet | "[LiveView] Unable to use LiveView with KitchenSink-v2"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: Support Windows 10 SDK [version]"
+- committed: Bug, 8 SP, not resolved yet | "Android: setting one of the color states may break the default background"
+- committed: Improvement, 8 SP, not resolved yet | "Android: Ripple-effect does not work on image-view / image-based buttons"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Support x64 build target"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Add x64 support for modules"
+- committed: Bug, 5 SP, not resolved yet | "Windows: Mocha test [product].UI.Window window_position_is_read_only test failure"
+- committed: Bug, 5 SP, not resolved yet | "Windows: Mocha test [product].UI.Window window_size_is_read_only test failure"
+- committed: Bug, 5 SP, not resolved yet | "Windows: Mocha test [product].UI.View border test failure"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Mocha test [product].UI.Layout undefinedTop test failure"
+- committed: Bug, 5 SP, not resolved yet | "Windows: Mocha test [product].UI.Button border test failure"
+- committed: Bug, 5 SP, not resolved yet | "Windows: SDK does not handle TargetPlatformVersion being set to a decimal number"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: When using a windows device which is lower than Minimum Version target the error shown is not clear."
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Calendar"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar top-level module"
+- committed: New Feature, 13 SP, not resolved yet | "TiAPI: Create Node-compatible filesystem module API"
+- added later: Bug, 1 SP, not resolved yet | "[Windows] Error is shown when packaging a windows module"
+- added later: Story, 2 SP, resolved on day 4.1 | "Add Node 8 deprecation warning for SDK [version] release"
+- added later: Bug, 0 SP, resolved on day 1.6 | "Android 7: Content URL's are returned as MediaStore columns"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Attendee"
+- added later: Improvement, 3 SP, not resolved yet | "iOS 13: Prevent modal windows from being swiped down"
+- added later: New Feature, 5 SP, not resolved yet | "iOS 13: Add support for SF Symbols"
+- added later: Bug, 3 SP, resolved on day 1.2 | "Android: Build error Failed to run dexer can occur when including several libraries"
+- added later: Bug, 5 SP, resolved on day 1.2 | "iOS: Event listener on overlay is not working for camera when camera is kept idle for a few minutes"
+- added later: Bug, 1 SP, resolved on day 3.0 | "iOS : Picker selectionIndicator is not visible"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Reminder"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.RecurrenceRule"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Event"
+- added later: New Feature, 13 SP, not resolved yet | "Windows: Implement Ti.Calendar.Alert"
+
+=== Board B060 ===
+Team: Project C (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 4.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.17; issues carried over from the last one 6; share that closed more than a day late 0.33; average days late 4.6; average issues completed 1.0.
+Committed at the start: 7 issues; story points recorded on 0 of them (total 0).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 3 of 7. Committed issues moved out of the sprint: 0. Issues added since the start: 3, of which resolved: 1.
+Issues:
+- committed: Suggestion, no estimate, not resolved yet | "Copy page tree api"
+- committed: Suggestion, no estimate, resolved on day 0.1 | "Fix broken connect snapshot build"
+- committed: Suggestion, no estimate, resolved on day 5.1 | "Querying embedded content"
+- committed: Suggestion, no estimate, not resolved yet | "REST API should be able to get space permission as an expansion on the space"
+- committed: Suggestion, no estimate, not resolved yet | "Port copyPageHierachy rest resource from [product]-page-hierarchy-plugin"
+- committed: Suggestion, no estimate, not resolved yet | "REST API should be able to set space permissions when creating a space"
+- committed: Suggestion, no estimate, resolved on day 5.1 | "Render embedded content with saved version"
+- added later: Bug, no estimate, resolved on day 6.0 | "Macro is loading the editor instead of the actual display page"
+- added later: Bug, no estimate, not resolved yet | "Include content id on when rendering internal links for view"
+- added later: Bug, no estimate, not resolved yet | "versionOverride parameter on view page"
+
+=== Board B072 ===
+Team: Project F (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 4.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.16; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.3; average issues completed 3.0.
+Committed at the start: 19 issues; story points recorded on 19 of them (total 77).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 19. Committed issues moved out of the sprint: 0. Issues added since the start: 12, of which resolved: 3.
+Issues:
+- committed: Task, 4 SP, not resolved yet | "Documentation for foreach in [product] 4"
+- committed: Task, 2 SP, not resolved yet | "Documentation for target and targetValue attributes in [product] 4"
+- committed: Task, 2 SP, not resolved yet | "Migration guide entry for enrichment in [product] 4"
+- committed: Task, 2 SP, not resolved yet | "Migration guide entry for transports"
+- committed: Task, 4 SP, not resolved yet | "Documentation for domains in [product] 4"
+- committed: Task, 4 SP, not resolved yet | "Documentation for transaction handling in [product] 4"
+- committed: Bug, 1 SP, not resolved yet | "Synchronize start phases on final object"
+- committed: Bug, 4 SP, not resolved yet | "Aggregators should follow sequence order"
+- committed: Task, 2 SP, resolved on day 1.0 | "Use ObjectStore instead of String for Aggregators objectStore config"
+- committed: Bug, 4 SP, not resolved yet | "Aggregators not working ok with special scheduling configurations"
+- committed: Bug, 4 SP, not resolved yet | "Variables created on error propagate of an operation policy, cannot be read on error continue of a source policy"
+- committed: Bug, 4 SP, not resolved yet | "Expression error when accessing Json payload created by set-payload"
+- committed: Enhancement Request, 2 SP, not resolved yet | "Disable RSA encryption ciphers"
+- committed: Task, 16 SP, not resolved yet | "Annotated every element exposed on the API that have usage restrictions"
+- committed: Task, 8 SP, not resolved yet | "Add more tests for aggregators"
+- committed: Task, 4 SP, not resolved yet | "Document extension notifications"
+- committed: Bug, 4 SP, not resolved yet | "CXF ProxyService does not work correctly with proactor processing strategy."
+- committed: Bug, 4 SP, not resolved yet | "PhaseErrorLifecycleInterceptor is not being applied when AbstractPipeline doStart fails"
+- committed: Bug, 2 SP, not resolved yet | "SessionHandler picks wrong serializer when connector is on domain"
+- added later: Task, 4 SP, not resolved yet | "Evaluate possible use of EmitterProcessor in processing strategy to simplify"
+- added later: Task, 4 SP, not resolved yet | "Optimize ProactorProcessingStrategy to avoid scheduling Transformers to IO if payload is small"
+- added later: Bug, 2 SP, not resolved yet | "Optimize to avoid contention in emission of event to flow"
+- added later: Bug, 2 SP, not resolved yet | "Schedulers don't indicate which one is exhausted"
+- added later: Task, 4 SP, resolved on day 5.7 | "Revert [issue] since there is missing functionality"
+- added later: Bug, 1 SP, resolved on day 3.9 | "Aggregators is exporting internal classes"
+- added later: Bug, 1 SP, not resolved yet | "HTTP: CaseInsensitiveMultiMap loses case insensitiveness after making it immutable"
+- added later: Enhancement Request, 4 SP, not resolved yet | "HTTP: Performance improvements in requester"
+- added later: Task, 1 SP, resolved on day 4.1 | "Update processing strategy subscriber count based on performance testing"
+- added later: Enhancement Request, 4 SP, not resolved yet | "Allows custom schedulers to use a `runInCaller` rejection policy"
+- added later: Bug, 1 SP, not resolved yet | "Extra host and port copies to get URI"
+- added later: Bug, 1 SP, not resolved yet | "Immutable transformations are chained in MultiMap"
+
+=== Board B079 ===
+Team: Project B (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.26; issues carried over from the last one 3; share that closed more than a day late 0.00; average days late 0.0; average issues completed 1.7.
+Committed at the start: 5 issues; story points recorded on 5 of them (total 55).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 0 of 5. Committed issues moved out of the sprint: 0. Issues added since the start: 5, of which resolved: 1.
+Issues:
+- committed: Bug, 8 SP, not resolved yet | "Null Pointer Exception shown on [product] launch with a new workspace"
+- committed: Bug, 5 SP, not resolved yet | "Issues with Android SDK setup from [product]"
+- committed: Bug, 8 SP, not resolved yet | "Windows: [product] Debugging is not working on windows 10"
+- committed: New Feature, 21 SP, not resolved yet | "Support JS ES6 grammar"
+- committed: Bug, 13 SP, not resolved yet | "[product] [product] doesn't start"
+- added later: Bug, 1 SP, resolved on day 2.1 | "Ramdom crashes"
+- added later: Bug, 3 SP, not resolved yet | "iOS: Create modules in dist directory"
+- added later: Bug, 8 SP, not resolved yet | "Install 64-bit Java with the 64-bit Windows Installers"
+- added later: Improvement, 5 SP, not resolved yet | "Install Java [version] with the [product] [version] installers"
+- added later: Bug, 8 SP, not resolved yet | "The installer installs JDK1.8.0_131 even if JDK [version] is already installed"
+
+=== Board B029 ===
+Team: Project H (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.20; issues carried over from the last one 3; share that closed more than a day late 0.33; average days late 1.2; average issues completed 1.0.
+Committed at the start: 5 issues; story points recorded on 4 of them (total 21).
+Now: day 3.5 of 7.0 (halfway). Committed issues resolved so far: 0 of 5. Committed issues moved out of the sprint: 1. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: Story, 3 SP, not resolved yet | "[product] Analytics Events page"
+- committed: Improvement, 2 SP, not resolved yet | "Update several docs for [product] [version] release"
+- committed: New Feature, 8 SP, not resolved yet | "Create and publish release note for [product] [version]"
+- committed: Bug, 8 SP, not resolved yet | "SearchBar properties get ignored in tableview"
+- committed: New Feature, no estimate, moved out of the sprint | "Beginner's tutorials for getting started with Hyperloop"
+
+=== Board B049 ===
+Team: Project H (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.07; issues carried over from the last one 4; share that closed more than a day late 0.33; average days late 1.2; average issues completed 0.3.
+Committed at the start: 4 issues; story points recorded on 4 of them (total 41).
+Now: day 3.5 of 7.0 (halfway). Committed issues resolved so far: 1 of 4. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: New Feature, 4 SP, not resolved yet | "Create and publish release note for CLI [version]"
+- committed: New Feature, 8 SP, not resolved yet | "Create and publish release note for SDK [version]"
+- committed: Improvement, 24 SP, resolved on day 0.0 | "Review and revise the APS documentation"
+- committed: Bug, 5 SP, not resolved yet | "Updating Android Push Notification documentation"
+- added later: Bug, no estimate, not resolved yet | "ti.identity documentation is not complete"
+
+=== Board B095 ===
+Team: Project G (name hidden). Planned sprint length: 11.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.06; issues carried over from the last one 16; share that closed more than a day late 0.33; average days late 0.8; average issues completed 3.0.
+Committed at the start: 15 issues; story points recorded on 14 of them (total 66).
+Now: day 5.5 of 11.0 (halfway). Committed issues resolved so far: 2 of 15. Committed issues moved out of the sprint: 0. Issues added since the start: 19, of which resolved: 1.
+Issues:
+- committed: Bug, 3 SP, not resolved yet | "Android: Error building SDK if python 3 is installed"
+- committed: Improvement, 5 SP, not resolved yet | "Android: Log build warnings if res files have invalid names"
+- committed: Bug, 3 SP, resolved on day 1.9 | "Android: Can't set versionCode via AndroidManifest.xml as of [version]"
+- committed: Bug, 5 SP, not resolved yet | "Android: Heavy image processing methods do not trigger GC"
+- committed: Improvement, no estimate, not resolved yet | "Android: Be able to determine dark / light theme, as well as changes on it"
+- committed: Improvement, 5 SP, resolved on day 2.2 | "Android: Build x86_64 module libraries"
+- committed: Improvement, 5 SP, not resolved yet | "Android: Add Java 8 support"
+- committed: Improvement, 5 SP, not resolved yet | "Android: Hyperloop should allow access to a Java inner class within an inner class"
+- committed: Improvement, 5 SP, not resolved yet | "Android: Allow Hyperloop to access [product]'s core Java classes"
+- committed: Improvement, 2 SP, not resolved yet | "Android: Remove getter and setter warnings"
+- committed: New Feature, 13 SP, not resolved yet | "CLI: Move [product] optimizations into core SDK build"
+- committed: Bug, 2 SP, not resolved yet | "iOS: MusicLibrary compilation error in [version]"
+- committed: Bug, 5 SP, not resolved yet | "Android. TableViewRow bugs"
+- committed: New Feature, 3 SP, not resolved yet | "Android: Support building app bundles"
+- committed: New Feature, 5 SP, not resolved yet | "Android: Add Kotlin language support for modules"
+- added later: Bug, 5 SP, not resolved yet | "Android: Location permissions not auto-added when using Ti.Geolocation API as of [version]"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Build analytics module with gradle"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Build ti.webdialog module with gradle"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Build ti.playservices module with gradle"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Build cloudpush module with gradle"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Build [product].encrypteddatabase module with gradle"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Build ti.identity module with gradle"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Build ti.facebook module with gradle"
+- added later: Improvement, 5 SP, not resolved yet | "Android: Build ti.map module with gradle"
+- added later: Bug, 3 SP, not resolved yet | "Android: Build fails and emulator does not launch"
+- added later: Story, 5 SP, not resolved yet | "Remove windows platform from hyperloop"
+- added later: Story, 13 SP, not resolved yet | "TiAPI: Add state querying methods to UI components"
+- added later: Story, 8 SP, not resolved yet | "Remove windows platform from SDK build/bundling"
+- added later: Epic, no estimate, not resolved yet | "Remove Windows Platform"
+- added later: Improvement, 13 SP, not resolved yet | "Android: Update hyperloop module to support gradle dependencies"
+- added later: Bug, no estimate, not resolved yet | "Android progress indicator isn't hiding - [version]"
+- added later: Bug, no estimate, not resolved yet | "Android: Videos do not play correctly on Android [version] (API 22)"
+- added later: Bug, 5 SP, not resolved yet | "iOS: Ti.UI.WebView cannot load html files from cache"
+- added later: Bug, 8 SP, resolved on day 2.9 | "iOS: Change Ti.Network.BonjourService/BonjourBrowser to take a Ti.Network.Socket.TCP object"
+
+=== Board B035 ===
+Team: Project A (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 3.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.80; issues carried over from the last one 1; share that closed more than a day late 0.00; average days late 0.3; average issues completed 4.0.
+Committed at the start: 1 issues; story points recorded on 1 of them (total 3).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 1 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 2, of which resolved: 1.
+Issues:
+- committed: Improvement, 3 SP, resolved on day 5.7 | "Support seccomp `unconfined` option for whitelisting."
+- added later: Bug, 1 SP, resolved on day 2.8 | "[product] failed to build due to error LNK2019 on Windows using MSVC."
+- added later: Task, 3 SP, not resolved yet | "Add metrics for volume gid manager"
+
+=== Board B098 ===
+Team: Project G (name hidden). Planned sprint length: 14.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.03; issues carried over from the last one 41; share that closed more than a day late 0.00; average days late 0.1; average issues completed 1.3.
+Committed at the start: 47 issues; story points recorded on 41 of them (total 444).
+Now: day 7.0 of 14.0 (halfway). Committed issues resolved so far: 7 of 47. Committed issues moved out of the sprint: 2. Issues added since the start: 7, of which resolved: 2.
+Issues:
+- committed: Bug, 5 SP, not resolved yet | "Windows: ScrollView sizing incorrectly in a vertical layout"
+- committed: Improvement, 3 SP, not resolved yet | "Windows: Remove deprecated Ti.UI.KEYBOARD_* constants in favor of TI.UI.KEYBOARD_TYPE_*"
+- committed: Improvement, 3 SP, not resolved yet | "Android: Remove deprecated Ti.UI.KEYBOARD_* constants in favor of TI.UI.KEYBOARD_TYPE_*"
+- committed: Bug, 7 SP, not resolved yet | "Android: Broadcast receivers should be unregistered when exiting the app"
+- committed: Bug, 5 SP, not resolved yet | "Windows: Add support for file property to HTTPClient"
+- committed: Bug, 5 SP, not resolved yet | "Windows: HTTPClient: Invalid Status Codes returned"
+- committed: Bug, no estimate, not resolved yet | "TiAPI: LiveView does not work on SDK 8+"
+- committed: Bug, no estimate, not resolved yet | "Android: setTimeout and setInterval do not support calls without interval specified"
+- committed: Bug, 1 SP, not resolved yet | "Android: Label's default font size should be dp unless explicitly set"
+- committed: Bug, 5 SP, resolved on day 0.7 | "Android: Fix analytics session events"
+- committed: Improvement, 5 SP, resolved on day 0.9 | "Windows: Setting undefined should clear layout value"
+- committed: Improvement, 8 SP, not resolved yet | "Windows: Touch event coordinate units do not match between platforms"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: ListView item template support CommonJS modules and [product] widgets"
+- committed: New Feature, 5 SP, resolved on day 0.9 | "Windows: Add Ti.UI.Window property safeAreaPadding"
+- committed: New Feature, 11 SP, not resolved yet | "Windows: Added Ti.App event userinteraction and property trackUserInteraction"
+- committed: Improvement, 13 SP, not resolved yet | "Android: Update V8 runtime to [version]"
+- committed: Epic, 23 SP, moved out of the sprint | "Windows: Switching to JsRT (Chakra) for better performance"
+- committed: Bug, 3 SP, not resolved yet | "Android: Window leak in Ti.UI.currentWindow"
+- committed: Story, no estimate, not resolved yet | "TiAPI: Remove all deprecated API's (<= SDK [version])"
+- committed: Improvement, 13 SP, not resolved yet | "Windows: Parity of Ti.Media APIs"
+- committed: Story, 13 SP, resolved on day 0.8 | "Windows: Move 2DMatrix and 3DMatrix to Matrix2D and Matrix3D"
+- committed: New Feature, 8 SP, not resolved yet | "Windows: Implement Ti.UI.convertUnits"
+- committed: Story, no estimate, not resolved yet | "iOS 12: UIWebView deprecated in favor of WKWebView"
+- committed: New Feature, 21 SP, not resolved yet | "Integrate Karma unit test runner into SDK"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Support x64 build target"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Add x64 support for modules"
+- committed: Improvement, 34 SP, resolved on day 0.8 | "Android: Refactor [product] Crash Analytics module"
+- committed: Bug, 2 SP, resolved on day 0.5 | "Android: Ti.Platform.ostype wrongly returns 32bit on a 64-bit OS"
+- committed: New Feature, 3 SP, not resolved yet | "Liveview: Support transpiling user code"
+- committed: Bug, 5 SP, not resolved yet | "Windows: HttpClient.onreadystatechange should be called right after ondatastream/onsendstream"
+- committed: New Feature, 8 SP, not resolved yet | "Windows: Implement Ti.UI.Label.ellipsize"
+- committed: Bug, 8 SP, not resolved yet | "Use rollup to avoid circular references with ES6 imports in JavascriptCore"
+- committed: Bug, 8 SP, not resolved yet | "Windows: [product].Network.HTTPClient Location doesn't return the redirected URL"
+- committed: Improvement, 13 SP, not resolved yet | "iOS: Remove TiCore"
+- committed: Bug, 2 SP, not resolved yet | "Android: Window transitions are not enabled unless a shared element exists"
+- committed: Improvement, 8 SP, resolved on day 0.8 | "Windows: Support for dp in ti.ui.defaultunit"
+- committed: New Feature, 13 SP, not resolved yet | "Windows: Navigation parity for a cross-platform Ti.UI.NavigationWindow"
+- committed: Bug, 13 SP, moved out of the sprint | "Android: Fails to load images that exceed GPU max texture size"
+- committed: Bug, 13 SP, not resolved yet | "Android: Unable to modify key of an Object property"
+- committed: Bug, 8 SP, not resolved yet | "Windows: Layout with left & right break layout"
+- ... and 14 more issues of the same kinds
+
+=== Board B094 ===
+Team: Project C (name hidden). Planned sprint length: 10.4 days.
+Other sprints of this project open at the same time: 1.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.00; issues carried over from the last one 3; share that closed more than a day late 1.00; average days late 15.1; average issues completed 0.0.
+Committed at the start: 1 issues; story points recorded on 1 of them (total 3).
+Now: day 5.2 of 10.4 (halfway). Committed issues resolved so far: 0 of 1. Committed issues moved out of the sprint: 0. Issues added since the start: 1, of which resolved: 0.
+Issues:
+- committed: Bug, 3 SP, not resolved yet | "Users without create space Global Permission should not get the prompt in Your work"
+- added later: Bug, no estimate, not resolved yet | "User that has only administration access cannot access [product] admin area and is included in the billing"
+
+=== Board B061 ===
+Team: Project H (name hidden). Planned sprint length: 7.0 days.
+Other sprints of this project open at the same time: 0.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.17; issues carried over from the last one 3; share that closed more than a day late 0.33; average days late 0.4; average issues completed 1.0.
+Committed at the start: 2 issues; story points recorded on 2 of them (total 8).
+Now: day 3.5 of 7.0 (halfway). Committed issues resolved so far: 0 of 2. Committed issues moved out of the sprint: 0. Issues added since the start: 0, of which resolved: 0.
+Issues:
+- committed: New Feature, 4 SP, not resolved yet | "Create and publish release note for CLI [version]"
+- committed: Bug, 4 SP, not resolved yet | "Create and publish release note for [product] [version]"
+
+=== Board B058 ===
+Team: Project E (name hidden). Planned sprint length: 12.0 days.
+Other sprints of this project open at the same time: 2.
+Team history (finished sprints before this one started, up to the last three): 3 available; average share of committed issues completed 0.05; issues carried over from the last one 1; share that closed more than a day late 0.67; average days late 1.7; average issues completed 0.3.
+Committed at the start: 7 issues; story points recorded on 7 of them (total 9).
+Now: day 6.0 of 12.0 (halfway). Committed issues resolved so far: 0 of 7. Committed issues moved out of the sprint: 0. Issues added since the start: 37, of which resolved: 4.
+Issues:
+- committed: Story, 1 SP, not resolved yet | "Check the M2 MATLAB Tools with Functions by Harris"
+- committed: Story, 1 SP, not resolved yet | "Please add asynctest to Docker images"
+- committed: Story, 1 SP, not resolved yet | "Upgrade DIMM CSC to salobj 4 and make it a configurable CSC"
+- committed: Story, 1 SP, not resolved yet | "Update Environment CSC to salobj 4 and make is a Configurable CSC"
+- committed: Story, 2 SP, not resolved yet | "Write python mitutoyo gauge wrapper"
+- committed: Story, 1 SP, not resolved yet | "Make ATSpectrograph configurable"
+- committed: Story, 3 SP, not resolved yet | "AuxTel Integration testing"
+- added later: Story, no estimate, not resolved yet | "xml and sal build"
+- added later: Story, 3 SP, not resolved yet | "white light telemetry"
+- added later: Story, 7 SP, resolved on day 3.2 | "Hexapod and Rotator Knowledge transfer to Te-Wei"
+- added later: Story, 2 SP, not resolved yet | "Coordinate the [version] Release of XML"
+- added later: Story, 3 SP, not resolved yet | "Coordinate the [version] Release of SAL"
+- added later: Story, 4 SP, not resolved yet | "Implement exposure start/stop"
+- added later: Story, 2 SP, not resolved yet | "Setup integration tests on ncsa teststand & add ScriptQueue to teststand"
+- added later: Story, no estimate, not resolved yet | "AuxTel on-sky testing round 2"
+- added later: Story, 4 SP, not resolved yet | "Check the Middleware Code by Moog"
+- added later: Story, 2 SP, not resolved yet | "Upgrade the M2 Cell Control System in cRIO to LabVIEW [date] SP1"
+- added later: Story, 4 SP, resolved on day 4.1 | "Refactor FiberSpectrograph and implement get_status"
+- added later: Story, 1 SP, not resolved yet | "SalObj 4 Bootcamp"
+- added later: Story, 1 SP, not resolved yet | "LinearStage calls outside of range do not return exception"
+- added later: Story, 1 SP, not resolved yet | "Get ATTCS class and scripts in latest version of standard script."
+- added later: Story, 2 SP, not resolved yet | "Labview RT Installation on 2 machines"
+- added later: Story, 1 SP, not resolved yet | "Discuss with Rob RFW High level Design"
+- added later: Story, 0 SP, not resolved yet | "Write setup.py for ts_sal"
+- added later: Story, 3 SP, not resolved yet | "Image display + File monitor integration"
+- added later: Story, 5 SP, not resolved yet | "Test and release SAL V4"
+- added later: Story, 2 SP, not resolved yet | "AT Whitelight returns"
+- added later: Story, no estimate, not resolved yet | "Please add the Description and Units information to the IDL files"
+- added later: Story, 3 SP, not resolved yet | "Deploy simulators on ncsa-integration-test-stand"
+- added later: Story, 1 SP, not resolved yet | "Split develop-env-conda into two images"
+- added later: Story, 1 SP, not resolved yet | "Write ts_idl conda recipe and setup.py"
+- added later: Improvement, 4 SP, not resolved yet | "Update ts_salobj for SAL [version]"
+- added later: Story, 3 SP, not resolved yet | "FIle Monitor for GenCam"
+- added later: Story, 4 SP, resolved on day 3.1 | "Add unit tests"
+- added later: Story, 2 SP, not resolved yet | "Review spec and order PXI substitute hardware"
+- added later: Story, 3 SP, not resolved yet | "Prepare new EFD hardware for upgrades"
+- added later: Improvement, 4 SP, not resolved yet | "ATDome should wait until louver commands are finished before acknowledging the command as complete"
+- added later: Improvement, no estimate, not resolved yet | "Add generated commands to the SAL RPM"
+- added later: Story, no estimate, not resolved yet | "I suggest using VOLATILE durability for command_x and ackcmd topics"
+- added later: Story, no estimate, not resolved yet | "Whitelisting Supported Generic Interfaces in SAL"
+- ... and 4 more issues of the same kinds

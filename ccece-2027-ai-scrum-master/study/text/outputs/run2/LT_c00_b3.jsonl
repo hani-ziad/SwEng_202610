@@ -1,0 +1,20 @@
+{"id": "B092", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B047", "warn": false, "p_late": 0.15, "unfinished": 0.8, "message": ""}
+{"id": "B097", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B063", "warn": false, "p_late": 0.12, "unfinished": 0.5, "message": ""}
+{"id": "B015", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}
+{"id": "B043", "warn": false, "p_late": 0.2, "unfinished": 0.75, "message": ""}
+{"id": "B042", "warn": false, "p_late": 0.25, "unfinished": 0.85, "message": ""}
+{"id": "B091", "warn": false, "p_late": 0.15, "unfinished": 0.6, "message": ""}
+{"id": "B016", "warn": false, "p_late": 0.15, "unfinished": 0.9, "message": ""}
+{"id": "B074", "warn": false, "p_late": 0.35, "unfinished": 0.8, "message": ""}
+{"id": "B011", "warn": true, "p_late": 0.7, "unfinished": 0.85, "message": "Heads-up: two of our last three sprints closed late (about 10 days on average), and we've committed 39 issues / 255 SP with 29 carried over. Let's trim scope now and agree on a firm close date."}
+{"id": "B116", "warn": true, "p_late": 0.75, "unfinished": 0.5, "message": "Our last three sprints all closed late. Let's agree now to close this one on the planned end date and move anything unfinished to the next sprint."}
+{"id": "B029", "warn": false, "p_late": 0.35, "unfinished": 0.75, "message": ""}
+{"id": "B104", "warn": false, "p_late": 0.45, "unfinished": 0.65, "message": ""}
+{"id": "B006", "warn": false, "p_late": 0.15, "unfinished": 0.6, "message": ""}
+{"id": "B046", "warn": false, "p_late": 0.2, "unfinished": 0.75, "message": ""}
+{"id": "B069", "warn": false, "p_late": 0.15, "unfinished": 0.6, "message": ""}
+{"id": "B018", "warn": false, "p_late": 0.35, "unfinished": 0.9, "message": ""}
+{"id": "B012", "warn": false, "p_late": 0.15, "unfinished": 0.9, "message": ""}
+{"id": "B055", "warn": false, "p_late": 0.3, "unfinished": 0.55, "message": ""}

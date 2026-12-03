@@ -1,0 +1,20 @@
+{"id": "B023", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B043", "warn": false, "p_late": 0.12, "unfinished": 0.7, "message": ""}
+{"id": "B012", "warn": false, "p_late": 0.12, "unfinished": 0.85, "message": ""}
+{"id": "B077", "warn": true, "p_late": 0.55, "unfinished": 0.85, "message": "We've committed 44 issues (267 SP), but recent sprints finished only a small share of their scope and two of the last three closed late. Let's cut this down to what we can really finish by the end date, or agree now on what moves out."}
+{"id": "B116", "warn": true, "p_late": 0.8, "unfinished": 0.6, "message": "All of our last three sprints closed late, and with six other sprints open at the same time this one looks headed the same way. Let's confirm who owns each story and plan to close the sprint on the planned end date."}
+{"id": "B097", "warn": false, "p_late": 0.12, "unfinished": 0.55, "message": ""}
+{"id": "B016", "warn": false, "p_late": 0.2, "unfinished": 0.8, "message": ""}
+{"id": "B028", "warn": false, "p_late": 0.25, "unfinished": 0.7, "message": ""}
+{"id": "B082", "warn": true, "p_late": 0.45, "unfinished": 0.7, "message": "This sprint has one unestimated story, and one of our last three sprints closed late. Let's size 'Remove API Builder capabilities' today and agree to close the sprint on the planned end date, even if it isn't done."}
+{"id": "B031", "warn": false, "p_late": 0.25, "unfinished": 0.6, "message": ""}
+{"id": "B080", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}
+{"id": "B009", "warn": false, "p_late": 0.12, "unfinished": 0.85, "message": ""}
+{"id": "B062", "warn": false, "p_late": 0.15, "unfinished": 0.85, "message": ""}
+{"id": "B114", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B011", "warn": true, "p_late": 0.65, "unfinished": 0.85, "message": "We've committed 39 issues (255 SP), while recent sprints closed only a few, and two of the last three ran about 10 days late. Let's trim the scope to a realistic set now and plan to close the sprint on the planned end date."}
+{"id": "B092", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B033", "warn": true, "p_late": 0.55, "unfinished": 0.65, "message": "We've committed 17 stories, but 23 carried over last time and we have two other sprints open. Let's focus on the summit and CSC testing items first and agree on what moves out, so the sprint closes on time."}
+{"id": "B015", "warn": false, "p_late": 0.25, "unfinished": 0.8, "message": ""}
+{"id": "B070", "warn": false, "p_late": 0.2, "unfinished": 0.6, "message": ""}
+{"id": "B109", "warn": false, "p_late": 0.12, "unfinished": 0.6, "message": ""}

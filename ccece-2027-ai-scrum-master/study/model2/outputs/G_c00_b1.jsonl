@@ -1,0 +1,20 @@
+{"id": "B030", "warn": false, "p_late": 0.33, "unfinished": 0.75, "message": ""}
+{"id": "B053", "warn": false, "p_late": 0.12, "unfinished": 0.7, "message": ""}
+{"id": "B106", "warn": true, "p_late": 0.6, "unfinished": 0.7, "message": "This team has finished almost nothing in its last three sprints and one ran 5.6 days late on average. Half of these four bugs have no estimate, so please size them and cut scope now."}
+{"id": "B067", "warn": true, "p_late": 0.55, "unfinished": 0.8, "message": "You committed 45 issues (about 373 points) and carried over 41 from the last sprint. This is far more than your recent output, so please trim the commitment now or expect a late close."}
+{"id": "B093", "warn": false, "p_late": 0.15, "unfinished": 0.65, "message": ""}
+{"id": "B019", "warn": true, "p_late": 0.42, "unfinished": 0.78, "message": "Two of your last three sprints closed late, about 5.6 days on average, and half of these four bugs are unestimated. With three other sprints open at once, please check scope and plan the close early."}
+{"id": "B050", "warn": false, "p_late": 0.14, "unfinished": 0.75, "message": ""}
+{"id": "B111", "warn": false, "p_late": 0.16, "unfinished": 0.7, "message": ""}
+{"id": "B063", "warn": false, "p_late": 0.24, "unfinished": 0.55, "message": ""}
+{"id": "B014", "warn": false, "p_late": 0.28, "unfinished": 0.68, "message": ""}
+{"id": "B120", "warn": false, "p_late": 0.25, "unfinished": 0.75, "message": ""}
+{"id": "B084", "warn": false, "p_late": 0.22, "unfinished": 0.7, "message": ""}
+{"id": "B091", "warn": false, "p_late": 0.3, "unfinished": 0.7, "message": ""}
+{"id": "B046", "warn": false, "p_late": 0.35, "unfinished": 0.55, "message": ""}
+{"id": "B061", "warn": false, "p_late": 0.14, "unfinished": 0.7, "message": ""}
+{"id": "B079", "warn": false, "p_late": 0.24, "unfinished": 0.7, "message": ""}
+{"id": "B002", "warn": true, "p_late": 0.55, "unfinished": 0.7, "message": "You carried over 18 issues from the last sprint and one in three of your recent sprints closed late. With 17 issues committed and a few unestimated, please check that the scope fits."}
+{"id": "B024", "warn": false, "p_late": 0.18, "unfinished": 0.6, "message": ""}
+{"id": "B082", "warn": false, "p_late": 0.4, "unfinished": 0.6, "message": ""}
+{"id": "B107", "warn": false, "p_late": 0.13, "unfinished": 0.7, "message": ""}

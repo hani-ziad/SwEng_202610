@@ -1,0 +1,20 @@
+{"id": "B085", "warn": true, "p_late": 0.62, "unfinished": 0.75, "message": "We committed 21 issues (118 SP, including two 21-point RecyclerView rewrites) while recent sprints finished about 11% of commitments. Let's trim scope now or plan for this sprint running past its end date."}
+{"id": "B037", "warn": false, "p_late": 0.25, "unfinished": 0.75, "message": ""}
+{"id": "B053", "warn": false, "p_late": 0.12, "unfinished": 0.6, "message": ""}
+{"id": "B044", "warn": true, "p_late": 0.42, "unfinished": 0.8, "message": "The GDPR compliance item is open-ended and unestimated, and a third of recent sprints closed late by about three days. Let's break it into concrete pieces now so the sprint can close on time."}
+{"id": "B100", "warn": true, "p_late": 0.5, "unfinished": 0.8, "message": "Two of the last three sprints closed late and none of their commitments were completed; these three unestimated backup/export bugs look similar. Can we check feasibility today and agree how we'll close on the planned date?"}
+{"id": "B065", "warn": true, "p_late": 0.58, "unfinished": 0.75, "message": "We've committed 45 issues (263 SP) while recent sprints completed around 10 issues and carried 38 over. Let's prioritise the must-haves now so the sprint can still close on its planned date."}
+{"id": "B116", "warn": true, "p_late": 0.75, "unfinished": 0.6, "message": "All of the last three sprints closed late, and this one runs alongside six other open sprints with summit and Chile integration work. Please flag early if the Chile/AuxTel items will slip so we can close on schedule."}
+{"id": "B119", "warn": false, "p_late": 0.3, "unfinished": 0.7, "message": ""}
+{"id": "B048", "warn": false, "p_late": 0.3, "unfinished": 0.75, "message": ""}
+{"id": "B018", "warn": true, "p_late": 0.42, "unfinished": 0.8, "message": "Recent sprints completed only about 6% of committed work, and these six mostly unestimated memory and import bugs could be deep. Let's size them today and drop what won't fit so we close on time."}
+{"id": "B055", "warn": false, "p_late": 0.2, "unfinished": 0.45, "message": ""}
+{"id": "B120", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B087", "warn": false, "p_late": 0.1, "unfinished": 0.75, "message": ""}
+{"id": "B098", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}
+{"id": "B039", "warn": false, "p_late": 0.25, "unfinished": 0.6, "message": ""}
+{"id": "B033", "warn": true, "p_late": 0.5, "unfinished": 0.65, "message": "We've committed 17 stories across summit, lab and La Serena work while carrying 23 over from last sprint. Let's confirm the summit/lab dependencies now so this sprint closes on its planned date."}
+{"id": "B052", "warn": false, "p_late": 0.33, "unfinished": 0.6, "message": ""}
+{"id": "B014", "warn": false, "p_late": 0.3, "unfinished": 0.65, "message": ""}
+{"id": "B066", "warn": true, "p_late": 0.5, "unfinished": 0.6, "message": "Two of the last three sprints closed late, by about 10 days on average, and this one includes a 21-point ES6 grammar feature plus two launch-failure bugs. Let's agree today what to cut if we're behind so we close on the planned date."}
+{"id": "B071", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}

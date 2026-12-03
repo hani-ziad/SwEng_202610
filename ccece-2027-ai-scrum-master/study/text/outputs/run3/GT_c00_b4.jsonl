@@ -1,0 +1,20 @@
+{"id": "B009", "warn": false, "p_late": 0.15, "unfinished": 0.85, "message": ""}
+{"id": "B045", "warn": false, "p_late": 0.25, "unfinished": 0.6, "message": ""}
+{"id": "B115", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B118", "warn": true, "p_late": 0.45, "unfinished": 0.8, "message": "Two of our last three sprints closed late and we finished very little of what we committed. Can we agree now which of these six items must land, and plan to close the sprint on its end date?"}
+{"id": "B062", "warn": false, "p_late": 0.2, "unfinished": 0.85, "message": ""}
+{"id": "B114", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B112", "warn": false, "p_late": 0.15, "unfinished": 0.75, "message": ""}
+{"id": "B103", "warn": true, "p_late": 0.45, "unfinished": 0.8, "message": "Our recent one-week sprints closed about five days late on average and five issues carried over last time. Let's keep these three bugs small and close the sprint on its planned end date."}
+{"id": "B002", "warn": true, "p_late": 0.5, "unfinished": 0.65, "message": "We carried 18 issues over from last sprint and finish roughly half of what we commit, so this sprint looks at risk of running late. Can we pick the must-finish stories today and agree to close on the planned date?"}
+{"id": "B007", "warn": true, "p_late": 0.7, "unfinished": 0.75, "message": "Our last sprints closed late with 47 issues carried over, and we usually finish under a quarter of what we commit. Let's trim this sprint to what we can really finish and close it on the planned end date."}
+{"id": "B004", "warn": false, "p_late": 0.15, "unfinished": 0.75, "message": ""}
+{"id": "B089", "warn": false, "p_late": 0.2, "unfinished": 0.85, "message": ""}
+{"id": "B029", "warn": false, "p_late": 0.25, "unfinished": 0.7, "message": ""}
+{"id": "B105", "warn": false, "p_late": 0.2, "unfinished": 0.75, "message": ""}
+{"id": "B074", "warn": false, "p_late": 0.25, "unfinished": 0.75, "message": ""}
+{"id": "B086", "warn": false, "p_late": 0.25, "unfinished": 0.45, "message": ""}
+{"id": "B080", "warn": false, "p_late": 0.25, "unfinished": 0.85, "message": ""}
+{"id": "B058", "warn": true, "p_late": 0.55, "unfinished": 0.75, "message": "Two of our last three sprints closed late and we completed very little of the committed work. Let's flag blockers early, especially on AuxTel integration testing, and close on the planned end date."}
+{"id": "B017", "warn": true, "p_late": 0.6, "unfinished": 0.6, "message": "We committed 44 issues after carrying 46 over, and recent sprints closed about five days late. Let's agree on the top priorities now and close the sprint on its planned end date, moving the rest to the backlog."}
+{"id": "B013", "warn": false, "p_late": 0.3, "unfinished": 0.85, "message": ""}

@@ -1,0 +1,458 @@
+[
+ {
+  "agent": "model2 L_c00_b1",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c00_b1.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c00_b1.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c00_b2",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c00_b2.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c00_b2.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c00_b3",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c00_b3.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c00_b3.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c00_b4",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c00_b4.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c00_b4.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c00_b5",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c00_b5.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c00_b5.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c00_b6",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c00_b6.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c00_b6.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c50_b1",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c50_b1.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c50_b1.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c50_b2",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c50_b2.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c50_b2.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c50_b3",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c50_b3.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c50_b3.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c50_b4",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c50_b4.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c50_b4.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c50_b5",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c50_b5.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c50_b5.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 L_c50_b6",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/L_c50_b6.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/L_c50_b6.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c00_b1",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c00_b1.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c00_b1.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c00_b2",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c00_b2.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c00_b2.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c00_b3",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c00_b3.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c00_b3.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c00_b4",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c00_b4.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c00_b4.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c00_b5",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c00_b5.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c00_b5.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c00_b6",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c00_b6.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c00_b6.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c50_b1",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c50_b1.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c50_b1.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c50_b2",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c50_b2.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c50_b2.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c50_b3",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c50_b3.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c50_b3.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c50_b4",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c50_b4.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c50_b4.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c50_b5",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c50_b5.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c50_b5.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ },
+ {
+  "agent": "model2 G_c50_b6",
+  "models": [
+   "claude-sonnet-5-5"
+  ],
+  "reads_of_own_prompt": 1,
+  "tool_calls": [
+   {
+    "tool": "Read",
+    "path": "/home/claude/agentbox_m2/G_c50_b6.txt"
+   },
+   {
+    "tool": "Write",
+    "path": "/home/claude/agentbox_m2/out/G_c50_b6.jsonl"
+   }
+  ],
+  "only_own_prompt_and_answer": true,
+  "answers_complete": true
+ }
+]

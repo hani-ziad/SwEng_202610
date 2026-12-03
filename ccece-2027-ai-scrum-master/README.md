@@ -18,6 +18,8 @@ Position paper for IEEE CCECE 2027, with a replay study of the sprint-replay tes
 | `study/train_side.py` | Added 15 Nov late: model AUC and error from cross-validation on training sprints, and M's thresholds tuned to each cost scenario (`results/cost_optimal_M.csv`). |
 | `study/sensitivity.py` | Added 15 Nov late: 36 more agent calls. T (training-only performance lines), C (true number, opposite written verdict), F2 (second flipped run). |
 | `study/rate_masked.py` | Added 15 Nov late: all 395 warnings re-rated by two fresh raters with the model lines shown for both arms, so the arm cannot be guessed. |
+| `study/text.py` | Added 3 Dec 2026: the same 120 boards with issue titles replayed to the checkpoint (72 agent calls, arms LT and GT), plus one run of the original prompts on claude-sonnet-5-5 (24 calls). Audit and bootstrap intervals; writes `results/text_summary.json`. |
+| `study/human_rating.py` | Added 3 Dec 2026: blind Excel sheet of 60 warnings for a human rater (`study/human/Human_Rating_Sheet.xlsx`) and its scoring against the Claude raters. Not yet filled in. |
 | `study/paper_numbers.py` | Prints the paper's table rows and checks all study numbers in the paper against the result files. |
 | `study/write_guides.py` | Rebuilds the two guide documents from the result files. |
 | `pilot/` | The first 40-sprint pilot (4 Nov 2026), kept as it was. |
@@ -89,3 +91,5 @@ The 4 Nov pilot reruns with `python -m pilot.build`, `python -m pilot.score` and
 Our run used Python 3.13, scikit-learn 1.9.1, pandas 3.0 and scipy.
 
 **Strict review (3 Dec 2026).** Abstract cut to 250 words. The paper now reports the agreement of the agent without the model (78%) beside the 89%, counts the extra warnings in sprints (9 to 11), gives the calls kept under the flipped signal (138 of 240), matches the Choudhuri sentence to that paper's abstract and names the literature search in the AI-use note. Five arXiv references were opened and checked. Still open: no human rater, one model and one prompt, boards without issue text.
+
+**Issue titles and a second model (3 Dec 2026).** With titles, the grounded agent agrees with M on 91% of points (difference from G 0.01 [0.00, 0.03]), its planning AUC moves by 0.01 [-0.01, 0.03], and it makes 14 to 16 extra warnings per run (1 of 46 on a late sprint). Without the model, the agent with titles matches the rule on 116, 119 and 120 of 120 sprints. Claude Sonnet, one run on the original boards: 90% agreement with M when grounded; the rule's call on 106 of 120 when not. All 96 agents passed the audit (own prompt read, own answer written, nothing else). Still open: the human rating sheet is not filled in.

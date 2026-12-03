@@ -1,0 +1,20 @@
+{"id": "B094", "warn": true, "p_late": 0.8, "unfinished": 0.85, "message": "Heads-up: our last three sprints all closed well over a week late with nothing finished, and this one starts with carried-over work. Let's agree today what done looks like for this bug and close the sprint on its planned date."}
+{"id": "B027", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B005", "warn": true, "p_late": 0.5, "unfinished": 0.8, "message": "Two of our last three sprints closed late, by about 12 days on average. With only two bugs in a short sprint, let's confirm owners now and plan to close on the end date even if something carries over."}
+{"id": "B016", "warn": false, "p_late": 0.2, "unfinished": 0.75, "message": ""}
+{"id": "B077", "warn": true, "p_late": 0.55, "unfinished": 0.85, "message": "We've committed 44 issues (267 SP) while recent sprints finished about one issue each and two of three closed late. Let's trim the commitment to what we can realistically finish and plan to close on the end date."}
+{"id": "B015", "warn": false, "p_late": 0.3, "unfinished": 0.8, "message": ""}
+{"id": "B079", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B024", "warn": false, "p_late": 0.12, "unfinished": 0.6, "message": ""}
+{"id": "B010", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B051", "warn": false, "p_late": 0.25, "unfinished": 0.8, "message": ""}
+{"id": "B031", "warn": false, "p_late": 0.2, "unfinished": 0.6, "message": ""}
+{"id": "B081", "warn": false, "p_late": 0.3, "unfinished": 0.75, "message": ""}
+{"id": "B041", "warn": false, "p_late": 0.15, "unfinished": 0.8, "message": ""}
+{"id": "B097", "warn": false, "p_late": 0.12, "unfinished": 0.55, "message": ""}
+{"id": "B099", "warn": false, "p_late": 0.12, "unfinished": 0.75, "message": ""}
+{"id": "B034", "warn": false, "p_late": 0.15, "unfinished": 0.75, "message": ""}
+{"id": "B102", "warn": false, "p_late": 0.2, "unfinished": 0.65, "message": ""}
+{"id": "B068", "warn": true, "p_late": 0.6, "unfinished": 0.65, "message": "The risk model flags this sprint as likely to close late, and we carried 12 issues over from the last one. Let's check the workshop and integration-testing items have clear finish lines and agree to close on the planned date."}
+{"id": "B040", "warn": true, "p_late": 0.65, "unfinished": 0.75, "message": "All three of our recent sprints closed late. Let's get this hyperlink bug owned today and close the sprint on its end date, carrying it over if needed rather than holding the sprint open."}
+{"id": "B083", "warn": false, "p_late": 0.25, "unfinished": 0.4, "message": ""}

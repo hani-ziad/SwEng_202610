@@ -102,6 +102,17 @@ def plain(e):
       "work. Jira also keeps only the last date an issue was resolved, so an issue finished on time and reopened "
       "later looks unfinished: that is 3.7% of the committed issues in the seven projects scored for unfinished work "
       "(16% in Apache Mesos). The study shows the test works and catches both failures. It does not show agents can never add value.")
+    H("Added on 3 December 2026: issue titles, a second model and a human check")
+    P("A reviewer could say the agent had nothing to work with, because the boards showed no issue text. So the same "
+      "120 sprints were replayed again with every issue's title, as it read at that moment, with product names hidden.")
+    B("Titles changed almost nothing. With the model, the agent still agreed with it about 91% of the time. Without "
+      "the model, it still behaved like the past-lateness rule.")
+    B("A second AI model (Claude Sonnet) was run once on the original boards. It behaved the same way: about 90% "
+      "agreement with the model, and the rule's answer on 106 of 120 sprints.")
+    B("The agent also agrees with the model about 78% of the time even when it never sees the model, so the model's "
+      "output moves about one answer in nine. The paper now says this.")
+    B("A sheet of 60 warnings is ready for a human to rate (study/human/Human_Rating_Sheet.xlsx). Until it is filled "
+      "in, the only raters are Claude, which is the paper's weakest point.")
     d.save(G / "Plain_Explanation.docx")
 
 
@@ -242,6 +253,23 @@ def manual(e):
     H("9. Push")
     P("cd C:\\Project\\course-submission\\SwEng_202610\ngit add ccece-2027-ai-scrum-master\n"
       "git commit -m \"AI Scrum Master paper: second-review fixes, masked re-rating and sensitivity runs\"\ngit push")
+    d.add_paragraph("Added on 3 December 2026", style="Heading 1")
+    for line in [
+        "Issue titles. Run: python -m study.text build <folder with tawos_issue_text.csv and tawos_text_log.csv> "
+        "(the two files come from the journal repository, data_export/06_issue_text.sql). This writes 72 prompt files "
+        "to study/text/prompts and to /home/claude/agentbox_text.",
+        "Give each prompt file to a fresh agent (claude-opus-5-5) with this instruction: read only that file, write the "
+        "JSON lines to /home/claude/agentbox_text/out/run<k>/<prompt>.jsonl, use no other tool.",
+        "Second model. Copy study/prompts/run1/*.txt to /home/claude/agentbox_m2 and give each to a claude-sonnet-5-5 "
+        "agent in the same way, writing to /home/claude/agentbox_m2/out/<prompt>.jsonl.",
+        "Run: python -m study.text collect <folder with the sub-agent transcripts>. It checks that every agent only "
+        "read its own prompt and wrote its own answer, and copies the answers to study/text/outputs and study/model2/outputs.",
+        "Run: python -m study.text score (about 4 minutes). It writes results/text_summary.json and study/text/points.csv.",
+        "Human rating. Run: python -m study.human_rating build to write study/human/Human_Rating_Sheet.xlsx (60 warnings, "
+        "blind). After the yellow cells are filled in: python -m study.human_rating score writes results/human_rating_summary.json.",
+        "Run: python -m study.paper_numbers check. All numbers in the paper must match.",
+    ]:
+        d.add_paragraph(line, style="List Number" if "List Number" in [s.name for s in d.styles] else "Normal")
     d.save(G / "Rebuild_Manual.docx")
 
 

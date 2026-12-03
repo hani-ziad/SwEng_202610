@@ -1,0 +1,20 @@
+{"id": "B107", "warn": false, "p_late": 0.15, "unfinished": 0.65, "message": ""}
+{"id": "B053", "warn": false, "p_late": 0.12, "unfinished": 0.75, "message": ""}
+{"id": "B065", "warn": false, "p_late": 0.35, "unfinished": 0.75, "message": ""}
+{"id": "B101", "warn": true, "p_late": 0.65, "unfinished": 0.9, "message": "Heads-up: two of our last three sprints closed late and we finished very little of what we committed. With seven mostly unestimated bugs, let's size them now and agree what we can realistically close by the end date."}
+{"id": "B079", "warn": false, "p_late": 0.12, "unfinished": 0.75, "message": ""}
+{"id": "B108", "warn": false, "p_late": 0.35, "unfinished": 0.5, "message": ""}
+{"id": "B009", "warn": false, "p_late": 0.1, "unfinished": 0.9, "message": ""}
+{"id": "B011", "warn": true, "p_late": 0.65, "unfinished": 0.85, "message": "Heads-up: we've committed 39 issues (255 SP) while recent sprints finished about 4 issues and two of the last three closed over a week late. Let's trim the scope to what we can really finish and plan to close on the end date."}
+{"id": "B061", "warn": false, "p_late": 0.2, "unfinished": 0.7, "message": ""}
+{"id": "B035", "warn": false, "p_late": 0.08, "unfinished": 0.3, "message": ""}
+{"id": "B097", "warn": false, "p_late": 0.15, "unfinished": 0.7, "message": ""}
+{"id": "B057", "warn": false, "p_late": 0.1, "unfinished": 0.7, "message": ""}
+{"id": "B050", "warn": false, "p_late": 0.15, "unfinished": 0.85, "message": ""}
+{"id": "B052", "warn": false, "p_late": 0.1, "unfinished": 0.7, "message": ""}
+{"id": "B120", "warn": false, "p_late": 0.12, "unfinished": 0.75, "message": ""}
+{"id": "B104", "warn": false, "p_late": 0.35, "unfinished": 0.6, "message": ""}
+{"id": "B067", "warn": true, "p_late": 0.42, "unfinished": 0.95, "message": "Heads-up: we've committed 45 issues (373 SP) but recently finished about one issue per sprint, with 41 carried over last time. Let's cut this down to a realistic set now so the sprint can close on time."}
+{"id": "B086", "warn": false, "p_late": 0.25, "unfinished": 0.45, "message": ""}
+{"id": "B075", "warn": false, "p_late": 0.2, "unfinished": 0.3, "message": ""}
+{"id": "B088", "warn": false, "p_late": 0.3, "unfinished": 0.65, "message": ""}

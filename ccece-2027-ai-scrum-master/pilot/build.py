@@ -148,7 +148,7 @@ def issue_boards(sprint_ids, start, end):
             in0 = sid in members(t0) and (created is None or created <= t0) and not (resolved is not None and resolved < t0)
             ink = sid in members(tk) and (created is None or created <= tk)
             done_day = (resolved - t0) / 86400e9 if resolved is not None and resolved <= tk else None
-            row = {"type": issue.issue_type, "sp_start": story(t0) if in0 else None, "sp_mid": story(tk),
+            row = {"issue_id": issue.raw_issue_id, "type": issue.issue_type, "sp_start": story(t0) if in0 else None, "sp_mid": story(tk),
                    "done_day_by_mid": done_day, "in_at_mid": bool(ink),
                    "created_day": None if created is None else (created - t0) / 86400e9}
             if in0:

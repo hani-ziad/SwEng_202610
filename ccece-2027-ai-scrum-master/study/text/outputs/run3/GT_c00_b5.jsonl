@@ -1,0 +1,20 @@
+{"id": "B063", "warn": false, "p_late": 0.2, "unfinished": 0.55, "message": ""}
+{"id": "B019", "warn": true, "p_late": 0.5, "unfinished": 0.8, "message": "Two of the last three sprints closed late and four bugs are committed for under a week with three other sprints open. Please confirm the two unestimated import/export bugs are realistic for this sprint or trim scope now."}
+{"id": "B026", "warn": false, "p_late": 0.3, "unfinished": 0.9, "message": ""}
+{"id": "B067", "warn": true, "p_late": 0.5, "unfinished": 0.85, "message": "We committed 45 issues (373 SP) while recent sprints completed almost none of their commitment and carried over 41. Let's cut scope to what we can really finish by the planned end so the sprint closes on time."}
+{"id": "B095", "warn": true, "p_late": 0.5, "unfinished": 0.8, "message": "15 issues (66 SP) are committed, but the last sprints finished only about 3 issues each and carried over 16. Please agree today which items are realistic and move the rest out so we can close on time."}
+{"id": "B057", "warn": false, "p_late": 0.15, "unfinished": 0.5, "message": ""}
+{"id": "B028", "warn": false, "p_late": 0.25, "unfinished": 0.7, "message": ""}
+{"id": "B111", "warn": false, "p_late": 0.25, "unfinished": 0.7, "message": ""}
+{"id": "B073", "warn": false, "p_late": 0.3, "unfinished": 0.65, "message": ""}
+{"id": "B061", "warn": false, "p_late": 0.2, "unfinished": 0.6, "message": ""}
+{"id": "B054", "warn": false, "p_late": 0.15, "unfinished": 0.8, "message": ""}
+{"id": "B038", "warn": true, "p_late": 0.45, "unfinished": 0.75, "message": "Two of our last three sprints closed late, and this one starts with 47 SP of bugs including a 13 SP startup issue. Let's check early whether that item fits, and plan to close the sprint on the planned date."}
+{"id": "B032", "warn": true, "p_late": 0.6, "unfinished": 0.8, "message": "Two of the last three sprints closed about five days late, and we've committed 34 stories while recently finishing under four per sprint. Please trim the commitment now and plan to close the sprint on its end date."}
+{"id": "B088", "warn": false, "p_late": 0.35, "unfinished": 0.7, "message": ""}
+{"id": "B096", "warn": false, "p_late": 0.1, "unfinished": 0.65, "message": ""}
+{"id": "B011", "warn": true, "p_late": 0.65, "unfinished": 0.8, "message": "Recent sprints closed about 10 days late on average, and this one commits 39 issues (255 SP) against roughly 4 finished per sprint. Let's cut scope today and agree to close the sprint on the planned date."}
+{"id": "B022", "warn": true, "p_late": 0.6, "unfinished": 0.6, "message": "All of our last three sprints closed late, by about two weeks on average. Let's agree to close this one on the planned end date and move the bug to the next sprint if it isn't done."}
+{"id": "B070", "warn": false, "p_late": 0.2, "unfinished": 0.6, "message": ""}
+{"id": "B075", "warn": false, "p_late": 0.25, "unfinished": 0.5, "message": ""}
+{"id": "B023", "warn": false, "p_late": 0.15, "unfinished": 0.75, "message": ""}
