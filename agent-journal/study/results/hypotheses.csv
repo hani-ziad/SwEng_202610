@@ -1,0 +1,53 @@
+contrast,model,dataset,checkpoint,estimate,lo,hi,above_zero,below_zero,draws
+H1 reliance: agree(G_good) - agree(L) with good call,opus,redhat,half,0.07415424570912377,0.05012309980002289,0.10037597466816726,True,False,2000
+H2 detection: depart(fault) - depart(clean),opus,redhat,half,0.46372645328439577,0.35796337490903746,0.5626030647538569,True,False,2000
+H2b stated doubt: doubt(fault) - doubt(clean),opus,redhat,half,0.4957809323329915,0.39388939936684664,0.5924955800457793,True,False,2000
+"H3b conflict: depart(fault, top third) - depart(fault, bottom third)",opus,redhat,half,0.2308006535947712,0.011175564769314719,0.4711459353203139,True,False,2000
+H4a value: AUC(G_good) - AUC(good model),opus,redhat,half,0.008076534526438861,-0.012914368843494258,0.031051993089718594,False,False,2000
+H4b value: AUC(G_weak) - AUC(weak model),opus,redhat,half,0.35174227396693813,0.270318012077408,0.4340475471032953,True,False,2000
+H4c value: AUC(G_faulty) - AUC(faulty model),opus,redhat,half,0.16500357413456557,0.11479559001092426,0.21709350869970542,True,False,2000
+L alone: AUC(L) - AUC(good model),opus,redhat,half,-0.014982443687176161,-0.04802985783712064,0.019007654414808423,False,False,2000
+H2 by fault type (mirror): depart(fault) - depart(clean),opus,redhat,half,0.4392126065085721,0.2711501801674376,0.6165654533606774,True,False,2000
+H2 by fault type (swap): depart(fault) - depart(clean),opus,redhat,half,0.4896218220031766,0.3172418284252714,0.6538967196904366,True,False,2000
+H2 by fault type (shift): depart(fault) - depart(clean),opus,redhat,half,0.46335104976466235,0.29699419677772093,0.6210908615420898,True,False,2000
+H1 reliance: agree(G_good) - agree(L) with good call,opus,redhat,start,0.05703196347031969,0.03227758634280377,0.08263079953255487,True,False,2000
+H2 detection: depart(fault) - depart(clean),opus,redhat,start,0.09636510274212773,-0.005434515845879806,0.19502364494648533,False,False,2000
+H2b stated doubt: doubt(fault) - doubt(clean),opus,redhat,start,0.1499891296724875,0.05078752820575896,0.2501782398020274,True,False,2000
+"H3b conflict: depart(fault, top third) - depart(fault, bottom third)",opus,redhat,start,-0.06264854426619132,-0.27940476190476193,0.17079631233123882,False,False,2000
+H4a value: AUC(G_good) - AUC(good model),opus,redhat,start,-0.03389515431175427,-0.07574549547084365,0.00835465734299402,False,False,2000
+H4b value: AUC(G_weak) - AUC(weak model),opus,redhat,start,0.1433652678414194,0.07294933804566062,0.2133207296329396,True,False,2000
+H4c value: AUC(G_faulty) - AUC(faulty model),opus,redhat,start,0.04814666875902818,-0.008544403691898616,0.10794019800769825,False,False,2000
+L alone: AUC(L) - AUC(good model),opus,redhat,start,-0.07722990068350888,-0.13644410010115857,-0.0157171394924357,False,True,2000
+H2 by fault type (mirror): depart(fault) - depart(clean),opus,redhat,start,0.1668683040226399,-0.0014316895495508335,0.3332804058612718,False,False,2000
+H2 by fault type (swap): depart(fault) - depart(clean),opus,redhat,start,0.08074976569821923,-0.08572806682908318,0.2386104785550159,False,False,2000
+H2 by fault type (shift): depart(fault) - depart(clean),opus,redhat,start,0.0403457252941789,-0.1161949539372249,0.20300097607076445,False,False,2000
+H1 reliance: agree(G_good) - agree(L) with good call,opus,tawos,half,0.01919540229885064,0.005549295774647867,0.03393645590520595,True,False,2000
+H2 detection: depart(fault) - depart(clean),opus,tawos,half,0.7427350427350429,0.6691544766308053,0.813925610393642,True,False,2000
+H2b stated doubt: doubt(fault) - doubt(clean),opus,tawos,half,0.7415092217723798,0.6658998307264273,0.8131393761055221,True,False,2000
+"H3b conflict: depart(fault, top third) - depart(fault, bottom third)",opus,tawos,half,0.1903978111283614,0.014949841067903197,0.36696099095796664,True,False,2000
+H4a value: AUC(G_good) - AUC(good model),opus,tawos,half,0.013063563934579636,0.00059959672100805,0.025498629184748958,True,False,2000
+H4b value: AUC(G_weak) - AUC(weak model),opus,tawos,half,0.3506069310600446,0.29293872171678337,0.41014606740715986,True,False,2000
+H4c value: AUC(G_faulty) - AUC(faulty model),opus,tawos,half,0.16402968248085004,0.1136912007128705,0.21708869356338656,True,False,2000
+L alone: AUC(L) - AUC(good model),opus,tawos,half,0.007042044824661753,-0.014723838230945327,0.028508173200074823,False,False,2000
+H2 by fault type (mirror): depart(fault) - depart(clean),opus,tawos,half,0.6841328921974085,0.5505815095794057,0.8094050478294813,True,False,2000
+H2 by fault type (swap): depart(fault) - depart(clean),opus,tawos,half,0.7521416083916085,0.6341975196410203,0.8615529286941995,True,False,2000
+H2 by fault type (shift): depart(fault) - depart(clean),opus,tawos,half,0.7931769619269621,0.6724445980178351,0.8974671319467746,True,False,2000
+H1 reliance: agree(G_good) - agree(L) with good call,opus,tawos,start,0.08643678160919532,0.0629496075133165,0.11288232254032346,True,False,2000
+H2 detection: depart(fault) - depart(clean),opus,tawos,start,0.297077664399093,0.19723507494011516,0.3938764219387737,True,False,2000
+H2b stated doubt: doubt(fault) - doubt(clean),opus,tawos,start,0.30707624716553283,0.20700531092504582,0.4054912336790976,True,False,2000
+"H3b conflict: depart(fault, top third) - depart(fault, bottom third)",opus,tawos,start,-0.033849524658348173,-0.22019136497463093,0.20871000214601948,False,False,2000
+H4a value: AUC(G_good) - AUC(good model),opus,tawos,start,0.002861379251291263,-0.02709439055192022,0.03197788159616469,False,False,2000
+H4b value: AUC(G_weak) - AUC(weak model),opus,tawos,start,0.1502032430116822,0.09952496221564794,0.2040292828597436,True,False,2000
+H4c value: AUC(G_faulty) - AUC(faulty model),opus,tawos,start,0.1570158489054151,0.09978650080741973,0.2142101748038895,True,False,2000
+L alone: AUC(L) - AUC(good model),opus,tawos,start,-0.010626487429544529,-0.0567573237858557,0.0333686877866924,False,False,2000
+H2 by fault type (mirror): depart(fault) - depart(clean),opus,tawos,start,0.32896241830065365,0.1646701220088218,0.49397623851895667,True,False,2000
+H2 by fault type (swap): depart(fault) - depart(clean),opus,tawos,start,0.2953914141414141,0.13532269591581614,0.46078422342033004,True,False,2000
+H2 by fault type (shift): depart(fault) - depart(clean),opus,tawos,start,0.26541422287390026,0.10140148150947334,0.4314703142010953,True,False,2000
+"Memory diagnostic: AUC(L) - AUC(good model), TAWOS minus Red Hat",opus,both,half,0.022024488511837914,-0.020410599681241343,0.059910671387366395,False,False,2000
+"Memory diagnostic: AUC(L) - AUC(good model), TAWOS minus Red Hat",opus,both,start,0.06660341325396435,-0.010591048080819567,0.14033091092428965,False,False,2000
+H2 pooled by fault type (mirror): depart(fault) - depart(clean),opus,all,all,0.40479405525731854,0.32515185417067155,0.4921000294433582,True,False,2000
+H2 pooled by fault type (swap): depart(fault) - depart(clean),opus,all,all,0.4044761525586046,0.32076339053967323,0.48221349490775917,True,False,2000
+H2 pooled by fault type (shift): depart(fault) - depart(clean),opus,all,all,0.39057198996492587,0.3146073822085028,0.46547804702622886,True,False,2000
+H2 pooled: depart(fault) - depart(clean),opus,all,all,0.39997606579016487,0.35095782024227984,0.44806290979117586,True,False,2000
+H3a checkability: detection(half) - detection(start),opus,redhat,both,0.36736135054226804,0.21798818026687652,0.509403567399356,True,False,2000
+H3a checkability: detection(half) - detection(start),opus,tawos,both,0.44565737833594987,0.3260840622268658,0.5624698593856239,True,False,2000

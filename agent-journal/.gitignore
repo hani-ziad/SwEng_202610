@@ -8,3 +8,6 @@ study/requests/probe.jsonl.gz
 study/requests/variant.jsonl.gz
 study/data/masked_terms.csv
 __pycache__/
+# call logs live on the laptop while runs continue; archived when all runs are done
+study/outputs/
+study/results/points_scored.csv
