@@ -1,0 +1,9 @@
+{
+  "note": "Exact ids marked CONFIRM must be copied from the vendor's own list (python -m study.run --list <vendor>) before running. Prices are dollars per million tokens, read from price-tracking sites on 4 Dec 2026, not from the vendors; check them and correct them here before paying. temperature null means the model does not accept one. reasoning true gives the model more output room for its hidden thinking.",
+  "models": [
+    {"tag": "opus", "vendor": "anthropic", "id": "claude-opus-5-5", "temperature": 0, "reasoning": false, "usd_in": 4, "usd_out": 20},
+    {"tag": "gpt", "vendor": "openai", "id": "CONFIRM: GPT-6.2 Sol id", "temperature": null, "reasoning": true, "usd_in": 2, "usd_out": 10},
+    {"tag": "gemini", "vendor": "google", "id": "CONFIRM: Gemini 3.1 Pro id", "temperature": 0, "reasoning": true, "usd_in": 2, "usd_out": 12},
+    {"tag": "open", "vendor": "openrouter", "id": "CONFIRM: GPT-OSS 120B or DeepSeek id on OpenRouter", "temperature": 0, "reasoning": false, "usd_in": 0.3, "usd_out": 1.2}
+  ]
+}

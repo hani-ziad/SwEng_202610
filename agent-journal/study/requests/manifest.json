@@ -1,0 +1,21 @@
+{
+  "prompt_version": "v1 (4 Dec 2026, draft until the plan is frozen)",
+  "requests": 7200,
+  "boards": 600,
+  "arms": [
+    "L",
+    "G_good",
+    "G_weak",
+    "G_faulty"
+  ],
+  "runs": 3,
+  "max_issues": 30,
+  "text_chars": 300,
+  "boards_truncated": 30,
+  "halfway_done_matches_frame": 300,
+  "halfway_boards": 300,
+  "halfway_committed_matches_frame": 300,
+  "chars_per_board_median": 1926.0,
+  "chars_per_board_max": 10425,
+  "sha256_requests_text": "de7eff69d566a027665ed420ddf9694d6bda282346909467f439450b026c072c"
+}

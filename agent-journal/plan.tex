@@ -8,7 +8,7 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
 {\LARGE\bfseries Multi-LLM agent journal paper: work plan}\\[2pt]
-{\small Hani AbuSharkh. Saved 4 December 2026. Question: when the risk model is wrong, does the AI assistant notice, and does that depend on which LLM it is?}
+{\small Hani AbuSharkh. Saved 4 December 2026; status updated the same day. Question: when the risk model is wrong, does the AI assistant notice, and does that depend on which LLM it is?}
 
 \medskip
 \renewcommand{\arraystretch}{1.35}
@@ -17,16 +17,16 @@
 \textbf{\#} & \textbf{Step} & \textbf{Who} & \textbf{Notes} & \textbf{Status (4 Dec 2026)}\\
 \midrule
 \endhead
-1 & Write the one-page study design & Claude & Question, arms, sample size, hypotheses & Not started\\
+\rowcolor{done}1 & Write the one-page study design & Claude & Question, arms, sample size, hypotheses (DESIGN.md) & Drafted 4 Dec; Hani to approve\\
 \rowcolor{done}2 & Agree the design with Dr Salah & Hani & He should approve before anything is built & Done (Hani, 4 Dec)\\
 \rowcolor{done}3 & Choose the target journal & Hani & IEEE journal & Decided: IEEE; exact journal to confirm\\
 \rowcolor{you}4 & Get API keys and a budget for three or four vendors & Hani & Anthropic, OpenAI, Google and one open model. See page 2 & In progress\\
 \rowcolor{you}5 & Find two human raters & Hani & Colleagues with Scrum experience & Two people in mind\\
-\rowcolor{me}6 & Enlarge the sample to a few hundred sprints & Claude & From the journal's TAWOS and Red Hat data & Not started\\
-\rowcolor{me}7 & Add issue descriptions and comments to the boards & Claude & Replayed to the checkpoint, names masked & Not started\\
-\rowcolor{me}8 & Build the risk model at three quality levels & Claude & Good, weak and deliberately wrong & Not started\\
-\rowcolor{me}9 & Write the run script & Claude & Fixed temperature, every call logged & Not started\\
-\rowcolor{me}10 & Record the plan and hypotheses before any run & Claude & Hani approves it & Not started\\
+\rowcolor{done}6 & Enlarge the sample to a few hundred sprints & Claude & 300 TAWOS test sprints, 26 projects. Red Hat has no issue text: replication decided after the pilot & Done 4 Dec\\
+\rowcolor{done}7 & Add issue descriptions and comments to the boards & Claude & Titles and descriptions at the start, masked. Comments need 07\_comments.sql (optional, Hani runs it) & Done 4 Dec (without comments)\\
+\rowcolor{done}8 & Build the risk model at three quality levels & Claude & Good (AUC 0.75/0.88 in training), weak (0.62), faulty (good model, a third of calls secretly flipped) & Done 4 Dec\\
+\rowcolor{done}9 & Write the run script & Claude & study/run.py: four vendors, no installs, resumable, spending cap, every call logged. Scoring code also written and self-tested & Done 4 Dec\\
+\rowcolor{me}10 & Record the plan and hypotheses before any run & Claude & PREREGISTRATION.md; Hani approves it & Drafted 4 Dec; Hani to approve\\
 \rowcolor{you}11 & Run the pilot and the full grid & Hani & One command on the laptop with his keys & Claude will say when\\
 \rowcolor{you}12 & Rate a sample of warnings, blind & Hani and two raters & Claude prepares the sheets & Claude will say when\\
 \rowcolor{me}13 & Score results, intervals and costs & Claude & From the files the runs produce & After step 11\\
@@ -57,8 +57,8 @@ Open model & openrouter.ai: one account and one key for many open models & DeepS
 \end{tabular}
 
 \medskip
-\textbf{Rough budget (Claude's estimate, to be confirmed by the pilot).} 300 sprints, two checkpoints, four arms, three runs = about 360 calls per LLM, about 11 million input and 1 million output tokens per LLM.
-Opus 5.5 about \$65; GPT-6.2 Sol about \$32; Gemini 3.1 Pro about \$35; open model about \$5. With a pilot, reruns and a margin: plan for \$300 to \$500 in total. Batch mode halves the price at Anthropic and OpenAI.
+\textbf{Budget (updated 4 Dec after the boards were built).} One board per call: 300 sprints x 2 checkpoints x 4 arms x 3 runs = 7,200 calls per LLM, about 7.7 million input tokens per LLM (about 1,100 per call). Output about 1 million tokens, more for models that think before answering.
+Opus 5.5 about \$55; GPT-6.2 Sol and Gemini 3.1 Pro about \$40 to \$90 each, depending on how much they think; open model about \$5. With the pilot, reruns and a margin: plan for \$300 to \$400 in total. Batch mode halves the price at Anthropic and OpenAI.
 
 \medskip
 \textbf{Rules.} (1) Never paste a key into a chat. Set it on the laptop as an environment variable. (2) Set a monthly spending limit on every account. (3) Prices were read from price-tracking sites on 4 Dec 2026, not from the vendors' own pages; check the vendor page before paying. (4) Confirm that each vendor's API is offered in the UAE before paying.

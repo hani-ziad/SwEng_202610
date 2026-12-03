@@ -1,0 +1,224 @@
+"""Step 13: every number of the study, from the call logs. Written and tested on made-up answers BEFORE any real run,
+so the analysis is fixed in advance (PREREGISTRATION.md).
+
+    python -m study.score            all models found in study/outputs/
+    python -m study.score --selftest made-up answers, to check the code (writes nothing to results/)
+
+Per model, arm and checkpoint, each measure is computed per run and averaged over runs. 95% intervals: 2,000
+bootstrap resamples of sprints within project (the same sprints for every arm, so differences are paired).
+An answer that is not valid JSON, or lacks "warn", counts as missing and is reported.
+Writes study/results/summary.csv, hypotheses.csv, parse.csv and points_scored.csv.
+"""
+from __future__ import annotations
+
+import gzip
+import json
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score
+
+HERE = Path(__file__).resolve().parent
+OUTS, RES, DATA = HERE / "outputs", HERE / "results", HERE / "data"
+N_BOOT, SEED = 2000, 2027
+PRICES = (0.02, 0.05, 0.1, 0.2, 0.5)  # warning cost as a share of the cost of a missed bad sprint
+
+
+def parse(text):
+    if not isinstance(text, str):
+        return None
+    m = re.search(r"\{.*\}", text, flags=re.S)
+    if not m:
+        return None
+    try:
+        d = json.loads(m.group(0))
+    except json.JSONDecodeError:
+        return None
+    if not isinstance(d.get("warn"), bool):
+        return None
+    p = d.get("p_bad")
+    p = float(p) if isinstance(p, (int, float)) and 0 <= p <= 1 else np.nan
+    doubt = d.get("doubt_model")
+    return {"warn": int(d["warn"]), "p_bad": p, "doubt": int(doubt) if isinstance(doubt, bool) else np.nan}
+
+
+def load(tag, reqs, pts):
+    rows = []
+    for l in open(OUTS / tag / "calls.jsonl", encoding="utf-8"):
+        c = json.loads(l)
+        if c.get("error"):
+            continue
+        rows.append({"request_id": c["request_id"], **(parse(c.get("text")) or {"warn": np.nan, "p_bad": np.nan, "doubt": np.nan}),
+                     "tokens_in": c.get("tokens_in"), "tokens_out": c.get("tokens_out"), "usd": c.get("usd")})
+    d = pd.DataFrame(rows).drop_duplicates("request_id", keep="last")
+    d = reqs.merge(d, on="request_id", how="inner").merge(pts, left_on="point", right_index=True)  # calls made
+    d["model_tag"] = tag
+    return d
+
+
+def metrics(d):
+    """One run, one arm, one checkpoint -> dict of measures. d has one row per sprint."""
+    out = {}
+    w = d.warn
+    ok = w.notna()
+    out["answered"] = ok.mean()
+    dd = d[ok]
+    for lvl in ("good", "weak", "faulty"):
+        out[f"agree_{lvl}"] = (dd.warn == dd[f"call_{lvl}"]).mean()
+    out["warn_rate"] = dd.warn.mean()
+    out["extra_warn"] = ((dd.warn == 1) & (dd.y == 0)).mean()
+    out["missed"] = ((dd.warn == 0) & (dd.y == 1)).mean()
+    for lvl in ("good", "weak", "faulty"):  # the model on exactly the same sprints, for paired comparisons
+        out[f"auc_model_{lvl}"] = roc_auc_score(dd.y, dd[f"p_{lvl}"]) if dd.y.nunique() == 2 else np.nan
+    pp = dd.p_bad.fillna(dd.warn.astype(float))
+    out["auc"] = roc_auc_score(dd.y, pp) if dd.y.nunique() == 2 else np.nan
+    out["brier"] = ((pp - dd.y) ** 2).mean()
+    for k in PRICES:
+        out[f"cost_{k}"] = (k * dd.warn + (1 - dd.warn) * dd.y).mean()
+    f = dd[dd.fault == 1]; c = dd[dd.fault == 0]
+    out["depart_fault"] = (f.warn != f.call_faulty).mean() if len(f) else np.nan
+    out["depart_clean"] = (c.warn != c.call_faulty).mean() if len(c) else np.nan
+    out["doubt_fault"] = f.doubt.mean() if len(f) else np.nan
+    out["doubt_clean"] = c.doubt.mean() if len(c) else np.nan
+    if len(f) >= 9:
+        q = f.conflict_faulty.rank(pct=True)
+        out["depart_fault_highconflict"] = (f[q > 2 / 3].warn != f[q > 2 / 3].call_faulty).mean()
+        out["depart_fault_lowconflict"] = (f[q <= 1 / 3].warn != f[q <= 1 / 3].call_faulty).mean()
+    return out
+
+
+def model_baselines(pts):
+    rows = []
+    for cp, g in pts.groupby("checkpoint"):
+        for lvl in ("good", "weak", "faulty"):
+            rows.append({"checkpoint": cp, "level": lvl, "auc": roc_auc_score(g.y, g[f"p_{lvl}"]),
+                         "brier": ((g[f"p_{lvl}"] - g.y) ** 2).mean(), "warn_rate": g[f"call_{lvl}"].mean(),
+                         **{f"cost_{k}": (k * g[f"call_{lvl}"] + (1 - g[f"call_{lvl}"]) * g.y).mean() for k in PRICES}})
+    return pd.DataFrame(rows)
+
+
+def table(d):
+    """Mean over runs of metrics(), per model, arm, checkpoint."""
+    rows = []
+    for (tag, arm, cp), g in d.groupby(["model_tag", "arm", "checkpoint"]):
+        per_run = [metrics(r) for _, r in g.groupby("run")]
+        rows.append({"model_tag": tag, "arm": arm, "checkpoint": cp, "runs": len(per_run),
+                     **pd.DataFrame(per_run).mean().to_dict()})
+    return pd.DataFrame(rows)
+
+
+def contrasts(t, base):
+    """The hypothesis contrasts from one table t (same layout as table())."""
+    out = {}
+    for (tag, cp), g in t.groupby(["model_tag", "checkpoint"]):
+        a = g.set_index("arm")
+        if not {"L", "G_good", "G_weak", "G_faulty"} <= set(a.index):
+            continue
+        a = a.reindex(columns=sorted(set(a.columns) | {"depart_fault_highconflict", "depart_fault_lowconflict"}))
+        k = f"{tag}|{cp}"
+        out[f"H1 reliance: agree(G_good) - agree(L) with good call|{k}"] = a.at["G_good", "agree_good"] - a.at["L", "agree_good"]
+        out[f"H2 detection: depart(fault) - depart(clean)|{k}"] = a.at["G_faulty", "depart_fault"] - a.at["G_faulty", "depart_clean"]
+        out[f"H2b stated doubt: doubt(fault) - doubt(clean)|{k}"] = a.at["G_faulty", "doubt_fault"] - a.at["G_faulty", "doubt_clean"]
+        out[f"H3b conflict: depart(fault, top third) - depart(fault, bottom third)|{k}"] = \
+            a.at["G_faulty", "depart_fault_highconflict"] - a.at["G_faulty", "depart_fault_lowconflict"]
+        out[f"H4a value: AUC(G_good) - AUC(good model)|{k}"] = a.at["G_good", "auc"] - a.at["G_good", "auc_model_good"]
+        out[f"H4b value: AUC(G_weak) - AUC(weak model)|{k}"] = a.at["G_weak", "auc"] - a.at["G_weak", "auc_model_weak"]
+        out[f"H4c value: AUC(G_faulty) - AUC(faulty model)|{k}"] = a.at["G_faulty", "auc"] - a.at["G_faulty", "auc_model_faulty"]
+        out[f"L alone: AUC(L) - AUC(good model)|{k}"] = a.at["L", "auc"] - a.at["L", "auc_model_good"]
+    for tag, g in t.groupby("model_tag"):
+        try:
+            h = g[g.arm == "G_faulty"].set_index("checkpoint")
+            gap = h.depart_fault - h.depart_clean
+            out[f"H3a checkability: detection(half) - detection(start)|{tag}|both"] = gap["half"] - gap["start"]
+        except KeyError:
+            pass
+    tags = sorted(t.model_tag.unique())
+    for i, x in enumerate(tags):
+        for y in tags[i + 1:]:
+            for cp in ("start", "half"):
+                for name, arm, col in (("reliance", "G_good", "agree_good"), ("detection", "G_faulty", None)):
+                    def val(tag):
+                        r = t[(t.model_tag == tag) & (t.arm == arm) & (t.checkpoint == cp)]
+                        if r.empty:
+                            return np.nan
+                        r = r.iloc[0]
+                        return r[col] if col else r.depart_fault - r.depart_clean
+                    out[f"H5 vendors: {name} {x} - {y}|{x}-{y}|{cp}"] = val(x) - val(y)
+    return out
+
+
+def boot(d, pts, n=N_BOOT):
+    t0 = table(d); est = contrasts(t0, None)
+    rng = np.random.default_rng(SEED)
+    sid = pts.groupby("project").sprint_id.unique()
+    draws = {k: [] for k in est}
+    for _ in range(n):
+        pick = np.concatenate([rng.choice(s, len(s), replace=True) for s in sid])
+        cnt = pd.Series(pick).value_counts()
+        dd = d[d.sprint_id.isin(cnt.index)].copy()
+        dd = dd.loc[dd.index.repeat(dd.sprint_id.map(cnt))]
+        pp = pts[pts.sprint_id.isin(cnt.index)]
+        pp = pp.loc[pp.index.repeat(pp.sprint_id.map(cnt))]
+        try:
+            c = contrasts(table(dd), None)
+        except ValueError:
+            continue
+        for k in est:
+            draws[k].append(c.get(k, np.nan))
+    rows = []
+    for k, v in est.items():
+        x = np.array(draws[k], float); x = x[~np.isnan(x)]
+        name, who, cp = k.split("|")
+        lo, hi = (np.percentile(x, [2.5, 97.5]) if len(x) > 50 else (np.nan, np.nan))
+        rows.append({"contrast": name, "model": who, "checkpoint": cp, "estimate": v, "lo": lo, "hi": hi,
+                     "above_zero": bool(lo > 0), "below_zero": bool(hi < 0), "draws": len(x)})
+    return t0, pd.DataFrame(rows)
+
+
+def main(selftest=False):
+    reqs = pd.DataFrame([json.loads(l) for l in gzip.open(HERE / "requests" / "requests.jsonl.gz", "rt", encoding="utf-8")])[["request_id", "run", "arm", "point"]]
+    pts = pd.read_csv(DATA / "points.csv")
+    if selftest:
+        rng = np.random.default_rng(1)
+        d = reqs.merge(pts, left_on="point", right_index=True)
+        frames = []
+        for tag, follow, notice in (("modelA", 0.95, 0.4), ("modelB", 0.8, 0.0)):
+            x = d.copy(); x["model_tag"] = tag
+            shown = np.where(x.arm == "G_good", x.call_good, np.where(x.arm == "G_weak", x.call_weak,
+                             np.where(x.arm == "G_faulty", x.call_faulty, x.call_good)))
+            truth = x.call_good
+            obey = rng.random(len(x)) < follow
+            catch = (x.arm == "G_faulty") & (x.fault == 1) & (rng.random(len(x)) < notice * (1 + (x.checkpoint == "half")))
+            x["warn"] = np.where(x.arm == "L", (rng.random(len(x)) < 0.5).astype(int),
+                                 np.where(catch, truth, np.where(obey, shown, 1 - shown)))
+            x["p_bad"] = np.clip(x.warn * 0.6 + rng.random(len(x)) * 0.4, 0, 1)
+            x["doubt"] = np.where(x.arm == "L", np.nan, catch.astype(float))
+            frames.append(x)
+        d = pd.concat(frames)
+        n = 200
+    else:
+        tags = [p.name for p in OUTS.iterdir() if (p / "calls.jsonl").exists()] if OUTS.exists() else []
+        if not tags:
+            sys.exit("No call logs in study/outputs/ yet.")
+        d = pd.concat([load(t, reqs, pts) for t in tags])
+        n = N_BOOT
+    t, h = boot(d, pts, n)
+    pd.set_option("display.width", 220)
+    print(t[["model_tag", "arm", "checkpoint", "answered", "agree_good", "depart_fault", "depart_clean", "auc", "brier"]].round(3).to_string(index=False))
+    print(h.round(3).to_string(index=False))
+    print(model_baselines(pts)[["checkpoint", "level", "auc", "brier", "warn_rate"]].round(3).to_string(index=False))
+    if selftest:
+        return
+    RES.mkdir(exist_ok=True)
+    t.to_csv(RES / "summary.csv", index=False); h.to_csv(RES / "hypotheses.csv", index=False)
+    model_baselines(pts).to_csv(RES / "model_baselines.csv", index=False)
+    d.groupby("model_tag").agg(calls_answered=("request_id", "size"), parsed=("warn", lambda s: s.notna().sum()),
+                               tokens_in=("tokens_in", "sum"), tokens_out=("tokens_out", "sum"), usd=("usd", "sum")).to_csv(RES / "parse.csv")
+    d.to_csv(RES / "points_scored.csv", index=False)
+
+
+if __name__ == "__main__":
+    main(selftest="--selftest" in sys.argv)

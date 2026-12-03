@@ -1,0 +1,83 @@
+{
+  "seed": 2027,
+  "pool_test_sprints": 728,
+  "pool_after_cap": 404,
+  "sampled": 300,
+  "primary_outcome": "label_serious_spillover_median",
+  "secondary_outcome": "label_delay",
+  "levels": {
+    "good_start": {
+      "model": "gradient_boosting",
+      "features": 17,
+      "project_onehot": true,
+      "threshold": 0.44474683777900825,
+      "train_cv_auc": 0.7525343620369251,
+      "sample_auc": 0.7005023115220483,
+      "train_n": 1675
+    },
+    "weak_start": {
+      "model": "logreg",
+      "features": 3,
+      "project_onehot": false,
+      "threshold": 0.513756919342042,
+      "train_cv_auc": 0.6229525173895784,
+      "sample_auc": 0.5262491109530584,
+      "train_n": 1675
+    },
+    "headline_start": {
+      "features": [
+        "committed_issue_count",
+        "hist_avg_completion_ratio_3",
+        "hist_last_carryover",
+        "carried_in_share",
+        "unestimated_share",
+        "scope_to_capacity"
+      ],
+      "train_r2": 0.6255305928225641
+    },
+    "faulty_start": {
+      "faults": 100,
+      "sample_auc": 0.48484174964438115,
+      "calls_changed": 100
+    },
+    "good_half": {
+      "model": "gradient_boosting",
+      "features": 30,
+      "project_onehot": true,
+      "threshold": 0.45844042820242953,
+      "train_cv_auc": 0.881111023258077,
+      "sample_auc": 0.8732663584637268,
+      "train_n": 1630
+    },
+    "weak_half": {
+      "model": "logreg",
+      "features": 3,
+      "project_onehot": false,
+      "threshold": 0.5297352794977943,
+      "train_cv_auc": 0.620056746302063,
+      "sample_auc": 0.5263824679943101,
+      "train_n": 1630
+    },
+    "headline_half": {
+      "features": [
+        "committed_issue_count",
+        "hist_avg_completion_ratio_3",
+        "carried_in_share",
+        "unestimated_share",
+        "done_share",
+        "remaining_n",
+        "burn_gap"
+      ],
+      "train_r2": 0.7212950344743468
+    },
+    "faulty_half": {
+      "faults": 100,
+      "sample_auc": 0.6771426031294452,
+      "calls_changed": 100
+    }
+  },
+  "points": 600,
+  "primary_positive_rate": 0.5066666666666667,
+  "late_rate": 0.38333333333333336,
+  "projects": 26
+}
