@@ -2,7 +2,8 @@
 
 Uses only the Python standard library, so nothing needs installing. Keys are read from environment variables
 and never written to any file:
-  ANTHROPIC_API_KEY, OPENAI_API_KEY, GEMINI_API_KEY, OPENROUTER_API_KEY
+  STUDY_ANTHROPIC_KEY, STUDY_OPENAI_KEY, STUDY_GEMINI_KEY, STUDY_OPENROUTER_KEY
+(own names on purpose: if ANTHROPIC_API_KEY is set, Claude Code bills that key instead of the Max plan).
 
 Models are listed in study/models.json (tag, vendor, exact model id, temperature, prices). Check each id with
 --list first: vendors rename models, and the id must match the vendor's own list.
@@ -42,8 +43,8 @@ OUTS = HERE / "outputs"
 MAX_TOKENS = 500
 PILOT_BOARDS = 20  # per dataset
 PILOT_SEED = 7
-KEYS = {"anthropic": "ANTHROPIC_API_KEY", "openai": "OPENAI_API_KEY", "google": "GEMINI_API_KEY",
-        "openrouter": "OPENROUTER_API_KEY"}
+KEYS = {"anthropic": "STUDY_ANTHROPIC_KEY", "openai": "STUDY_OPENAI_KEY", "google": "STUDY_GEMINI_KEY",
+        "openrouter": "STUDY_OPENROUTER_KEY"}
 
 
 def key(vendor):

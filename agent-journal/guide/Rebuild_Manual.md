@@ -7,7 +7,7 @@ Every step to rebuild the study by hand. Updated 4 December 2026 (version 3: Red
 - Python 3.13 with pandas, numpy and scikit-learn (the journal repository's `requirements.txt`).
 - The journal repository at `C:\Project\journal-ieee-access-2027`, with `data\tawos_all_clean\` and `data\redhat_clean\` (in git), `data\raw\tawos_all\tawos_issue.csv` (not in git; made by its `data_export\02_export_all_projects.sql`) and `data\raw\redhat_pull\redhat_pull.json.gz` (not in git; its Red Hat pull).
 - For the runs: an API key per vendor, set as an environment variable, never typed into a file or a chat:
-  `setx ANTHROPIC_API_KEY "..."` (then open a new terminal). Same for `OPENAI_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`.
+  `setx STUDY_ANTHROPIC_KEY "..."` (then open a new terminal). Same for `STUDY_OPENAI_KEY`, `STUDY_GEMINI_KEY`, `STUDY_OPENROUTER_KEY`. Do not use the name `ANTHROPIC_API_KEY`: Claude Code would then bill that key instead of the Max plan.
 
 ## 2. The samples and the models (`study/sample.py`)
 
