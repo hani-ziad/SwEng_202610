@@ -50,6 +50,7 @@ def expected():
     d = pd.read_csv(R / "replay_all_arms.csv")
     g0 = d[d.checkpoint == 0.0]
     late_pp = g0.groupby("project").late.sum()
+    extra_sprints = [int(d.loc[(d[f"G{r}_warn"] == 1) & (d.m_warn == 0), "sprint_id"].nunique()) for r in (1, 2, 3)]
     rule_agree = [int((g0[f"L{r}_warn"] == g0.rule_warn).sum()) for r in (1, 2, 3)]
     am = pd.read_csv(R / "arm_metrics_by_run.csv").groupby(["arm", "checkpoint"]).mean(numeric_only=True)
     const_brier = float(((g0.late.mean() - g0.late) ** 2).mean())
@@ -72,6 +73,9 @@ def expected():
         "cost gap 0.02 hi": f"{-cv[0.02]['M_minus_G_lo']:.3f}",
         "cost gap 0.5": f"{-cv[0.5]['M_minus_G']:.3f}", "cost gap 0.5 lo": f"{-cv[0.5]['M_minus_G_hi']:.3f}",
         "cost gap 0.5 hi": f"{-cv[0.5]['M_minus_G_lo']:.3f}",
+        "L agree M": f"already agreed on {round(100 * (s['by_arm']['L_c0']['agree_M']['mean'] + s['by_arm']['L_c50']['agree_M']['mean']) / 2)}\\%",
+        "rule agree M": f"rule on {round(100 * s['by_arm']['rule_c0']['agree_M']['mean'])}\\% at planning",
+        "extra warning sprints": f"on {min(extra_sprints)} to {max(extra_sprints)} sprints",
         "rule agree runs": ", ".join(map(str, rule_agree[:2])) + " and " + str(rule_agree[2]),
         "L within c0": f"{am.loc[('L', 0.0)].auc_within_project:.2f}",
         "rule within": f"{am.loc[('rule', 0.0)].auc_within_project:.2f}",
@@ -112,6 +116,7 @@ def expected():
         "P agree": f"{round(100 * ab['pooled']['P_agree_true_M'])}\\%",
         "P-G": f"{iv['P_minus_G_agree']['point']:.2f}", "P-G lo": f"{iv['P_minus_G_agree']['lo']:.2f}",
         "P-G hi": f"{iv['P_minus_G_agree']['hi']:.2f}",
+        "F kept": f"kept the real call on the other {240 - ab['pooled']['F_follow_n']}",
         "F follow n": f"{ab['pooled']['F_follow_n']} of 240",
         "F-L": f"{iv['F_follow_minus_L']['point']:.2f} more often", "F-L lo": f"({iv['F_follow_minus_L']['lo']:.2f} to",
         "F-L hi": f"{iv['F_follow_minus_L']['hi']:.2f})",

@@ -5,7 +5,7 @@ Position paper for IEEE CCECE 2027, with a replay study of the sprint-replay tes
 | File | What it is |
 |---|---|
 | `CCECE_2027_Grounding_AI_Scrum_Master.tex` | The paper (IEEEtran). Same text as the Overleaf project "Grounding the AI Scrum Master - CCECE 2027". |
-| `CCECE_2027_Grounding_AI_Scrum_Master.pdf` | Compiled PDF from Overleaf. |
+| `CCECE_2027_Grounding_AI_Scrum_Master.pdf` | Compiled PDF of the current text (6 pages; rebuilt 3 Dec 2026). |
 | `study/` | The 120-sprint replay (15 Nov 2026), the study the paper reports. Code, prompts, raw agent and rater answers, audits and results. |
 | `study/build.py` | Draws 15 held-out sprints per project, rebuilds their boards, scores the late-closure and unfinished-share models, writes 72 prompt files (3 runs). |
 | `study/collect.py` | Saves each agent answer word for word and audits every tool call (`agent_outputs/audit.json`). |
@@ -35,10 +35,10 @@ Main results (agent numbers are means of three runs; intervals are 95% bootstrap
 
 | | Value |
 |---|---|
-| G agrees with M | 89% of decisions, kappa 0.75 |
+| G agrees with M | 89% of decisions, kappa 0.75. L, with no model, already agrees on 78%; the rule on 80% at planning |
 | Verdict hidden (P) | agrees with M's real call on 88%, same as G (difference -0.01 [-0.05, 0.02]) |
-| Verdict flipped (F) | follows the wrong call on 102 of 240 points, 0.20 [0.14, 0.27] more often than L would; AUC at planning 0.49, 0.14 [0.05, 0.22] below L |
-| G's departures from M | 24 to 26 of 240 per run: 16 extra warnings, all on sprints that closed on time; 8 to 10 silences, 5 right |
+| Verdict flipped (F) | follows the wrong call on 102 of 240 points (keeps the real call on 138), 0.20 [0.14, 0.27] more often than L would; AUC at planning 0.49, 0.14 [0.05, 0.22] below L |
+| G's departures from M | 24 to 26 of 240 per run: 16 extra warnings on 9 to 11 sprints, all on sprints that closed on time; 8 to 10 silences, 5 right |
 | AUC, G minus M | -0.04 at both checkpoints (intervals about -0.10 to 0.02) |
 | Cost, G minus M | G costs more at every warning price: 0.010 F [0.002, 0.024] at kappa/F = 0.02 up to 0.031 F [0.006, 0.059] at 0.5 |
 | Cost scenarios | G costs more than M under the default and strong scenarios (strong: 0.015 to 0.036 F); with e = 0 the gap is within noise. By default M beats both never-warn and always-warn only for kappa/F 0.09 to 0.27, G only 0.11 to 0.22 |
@@ -49,7 +49,7 @@ Main results (agent numbers are means of three runs; intervals are 95% bootstrap
 | Unfinished share at planning | nothing predicts it (all correlations under 0.11; no arm beats a constant guess) |
 | Unfinished share at halfway (Spearman) | M 0.66, G 0.64, L 0.56; team's own record 0.10 |
 | Numbers in warnings traced to the board | 1,129 of 1,131 (one advice, one real error) |
-| Unsupported claims (both raters) | L 16 of 168 (10%), G 13 of 227 (6%); rater kappa 0.49 |
+| Unsupported claims (both raters) | First rating: L 16 of 168 (10%), G 13 of 227 (6%); rater kappa 0.49. Masked re-rating (the one the paper reports): L 17 (10%), G 15 (7%); kappa 0.59 |
 | "Close on the date, carry work over" (both raters) | L 49 of 168 (29%), G 34 of 227 (15%); rater kappa 0.66; on the 81 pilot warnings the raters matched the original hand coding at kappa 0.81 |
 
 What it means: the grounded agent follows its model's number, with or without the verdict, and cannot tell when the model is wrong; its own calls are false alarms; the agent alone is the past-lateness rule; its messages are mostly faithful to the board, with overreach rather than invented numbers; and its close-on-date advice is what the Scrum Guide asks, so late closure measures timebox discipline more than delivery.
@@ -87,3 +87,5 @@ python -m study.write_guides                # rebuild the two guide documents
 The 4 Nov pilot reruns with `python -m pilot.build`, `python -m pilot.score` and `python -m pilot.rule_baseline`.
 
 Our run used Python 3.13, scikit-learn 1.9.1, pandas 3.0 and scipy.
+
+**Strict review (3 Dec 2026).** Abstract cut to 250 words. The paper now reports the agreement of the agent without the model (78%) beside the 89%, counts the extra warnings in sprints (9 to 11), gives the calls kept under the flipped signal (138 of 240), matches the Choudhuri sentence to that paper's abstract and names the literature search in the AI-use note. Five arXiv references were opened and checked. Still open: no human rater, one model and one prompt, boards without issue text.
