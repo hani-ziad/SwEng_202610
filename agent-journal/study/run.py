@@ -42,11 +42,17 @@ SETS = {"main": (HERE / "requests" / "requests.jsonl.gz", "calls.jsonl"),
         "probe": (HERE / "requests" / "probe.jsonl.gz", "probe_calls.jsonl"),
         "variant": (HERE / "requests" / "variant.jsonl.gz", "variant_calls.jsonl")}
 OUTS = HERE / "outputs"
-MAX_TOKENS = 500
+MAX_TOKENS = 1000  # raised from 500 after the pilot, where 31 of 160 Opus answers were cut off
 PILOT_BOARDS = 20  # per dataset
 PILOT_SEED = 7
 KEYS = {"anthropic": "STUDY_ANTHROPIC_KEY", "openai": "STUDY_OPENAI_KEY", "google": "STUDY_GEMINI_KEY",
         "openrouter": "STUDY_OPENROUTER_KEY"}
+
+
+def rhash(r):
+    """Fingerprint of the exact text sent; an answer counts only for the request text it was given."""
+    import hashlib
+    return hashlib.sha1((r["system"] + "\n" + r["user"]).encode("utf-8")).hexdigest()[:12]
 
 
 def key(vendor):
@@ -155,6 +161,7 @@ def run_batch(a, m, todo, log, spent):
             res = post(API, _hdr(), body, timeout=600)
             state.append({"id": res["id"], "status": res.get("processing_status", "in_progress"),
                           "submitted": datetime.now(timezone.utc).isoformat(), "custom_ids": [r["request_id"] for r in part],
+                          "req_hash": {r["request_id"]: rhash(r) for r in part},
                           "est_usd": round(sum(cost(r) for r in part), 2)})
             state_file.write_text(json.dumps(state, indent=1))
             print(f"Sent batch {res['id']}: {len(part)} requests, about ${state[-1]['est_usd']:.2f}", flush=True)
@@ -174,8 +181,8 @@ def run_batch(a, m, todo, log, spent):
                 with urllib.request.urlopen(req, timeout=600) as resp, open(log, "a", encoding="utf-8") as f:
                     for line in resp:
                         x = json.loads(line)
-                        rec = {"request_id": x["custom_id"], "model_tag": a.model, "model_requested": m["id"],
-                               "time": b["submitted"], "batch": b["id"]}
+                        rec = {"request_id": x["custom_id"], "req_hash": b.get("req_hash", {}).get(x["custom_id"]),
+                               "model_tag": a.model, "model_requested": m["id"], "time": b["submitted"], "batch": b["id"]}
                         res = x["result"]
                         if res["type"] == "succeeded":
                             msg = res["message"]; u = msg["usage"]
@@ -224,10 +231,11 @@ def main():
     log = out / log_name
     done = set()
     spent = 0.0
+    want = {r["request_id"]: rhash(r) for r in reqs}
     if log.exists():
         for l in open(log):
             c = json.loads(l)
-            if not c.get("error"):
+            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]):
                 done.add(c["request_id"])
             spent += c.get("usd") or 0.0
     todo = [r for r in reqs if r["request_id"] not in done]
@@ -241,7 +249,7 @@ def main():
     def one(r):
         if state["stop"]:
             return
-        rec = {"request_id": r["request_id"], "model_tag": a.model, "model_requested": m["id"],
+        rec = {"request_id": r["request_id"], "req_hash": rhash(r), "model_tag": a.model, "model_requested": m["id"],
                "time": datetime.now(timezone.utc).isoformat()}
         t0 = time.time()
         for attempt in range(6):

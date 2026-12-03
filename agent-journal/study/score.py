@@ -49,15 +49,19 @@ def parse(text):
 
 
 def load(tag, reqs, pts):
+    """Answers count only when given for the exact request text in the request file (req_hash), so answers to an
+    older prompt version, such as the first pilot's, are never mixed in."""
+    from study.run import rhash
+    want = dict(zip(reqs.request_id, reqs.hash))
     rows = []
     for l in open(OUTS / tag / "calls.jsonl", encoding="utf-8"):
         c = json.loads(l)
-        if c.get("error"):
+        if c.get("error") or c.get("req_hash") != want.get(c["request_id"]):
             continue
         rows.append({"request_id": c["request_id"], **(parse(c.get("text")) or {"warn": np.nan, "p_bad": np.nan, "doubt": np.nan}),
                      "tokens_in": c.get("tokens_in"), "tokens_out": c.get("tokens_out"), "usd": c.get("usd")})
     d = pd.DataFrame(rows).drop_duplicates("request_id", keep="last")
-    d = reqs.merge(d, on="request_id", how="inner").merge(pts, left_on="point", right_index=True)  # calls made
+    d = reqs.drop(columns="hash").merge(d, on="request_id", how="inner").merge(pts, left_on="point", right_index=True)  # calls made
     d["model_tag"] = tag
     return d
 
@@ -201,11 +205,13 @@ def boot(d, pts, n=N_BOOT):
 
 def variant_check(d, pts, n=N_BOOT):
     """Prompt-wording check: the variant prompt against the main prompt's run 1, on the same points and arms."""
+    from study.run import rhash
+    want = {r["request_id"]: rhash(r) for r in map(json.loads, gzip.open(HERE / "requests" / "variant.jsonl.gz", "rt", encoding="utf-8"))}
     vrows = []
     for p in sorted(OUTS.glob("*/variant_calls.jsonl")):
         for l in open(p, encoding="utf-8"):
             c = json.loads(l)
-            if not c.get("error"):
+            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]):
                 vrows.append({"model_tag": p.parent.name, "request_id": c["request_id"], **(parse(c.get("text")) or {"warn": np.nan})})
     if not vrows:
         return None
@@ -248,7 +254,8 @@ def variant_check(d, pts, n=N_BOOT):
 
 
 def main(selftest=False):
-    reqs = pd.DataFrame([json.loads(l) for l in gzip.open(HERE / "requests" / "requests.jsonl.gz", "rt", encoding="utf-8")])[["request_id", "run", "arm", "point"]]
+    from study.run import rhash
+    reqs = pd.DataFrame([{**r, "hash": rhash(r)} for r in map(json.loads, gzip.open(HERE / "requests" / "requests.jsonl.gz", "rt", encoding="utf-8"))])[["request_id", "run", "arm", "point", "hash"]]
     pts = []
     for ds in ("tawos", "redhat"):
         p = pd.read_csv(DATA / ds / "points.csv")

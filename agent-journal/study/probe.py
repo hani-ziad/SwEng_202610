@@ -90,12 +90,14 @@ def build():
 
 
 def score():
+    from study.run import rhash
     req = pd.DataFrame([json.loads(l) for l in gzip.open(REQ / "probe.jsonl.gz", "rt", encoding="utf-8")])
+    want = {r["request_id"]: rhash(r) for r in req.to_dict("records")}
     out = []
     for p in sorted(OUTS.glob("*/probe_calls.jsonl")):
         for l in open(p, encoding="utf-8"):
             c = json.loads(l)
-            if c.get("error"):
+            if c.get("error") or c.get("req_hash") != want.get(c["request_id"]):
                 continue
             m = re.search(r"\{.*\}", c.get("text") or "", flags=re.S)
             try:

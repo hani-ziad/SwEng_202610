@@ -48,7 +48,7 @@ RUNS = 3
 MAX_ISSUES = 30
 TEXT_CHARS = 300
 UNFINISHED_CUT = 2 / 3  # the training median of the unfinished share (journal jr/data.py), i.e. the label's cut
-PROMPT_VERSION = "v3 (4 Dec 2026, two datasets of 300 sprints, three fault types; draft until the plan is frozen)"
+PROMPT_VERSION = "v3.1 (4 Dec 2026: v3 as frozen, plus a 40-word limit on reason and message after the pilot)"
 
 NAMES = ["mesos", "marathon", "usergrid", "apache", "appcelerator", "titanium", "alloy", "hyperloop", "aptana",
          "axway", "arrow", "timob", "tistud", "confluence", "atlassian", "jira", "fisheye", "crucible", "clover",
@@ -173,8 +173,8 @@ so do not warn without reason; a missed bad sprint is costly too.
 
 Answer with one JSON object and nothing else:
 {"warn": true or false, "p_bad": <your probability from 0 to 1 that the sprint ends badly>,
- "reason": "<one or two sentences: the facts on the board that decided it>",
- "message": "<if warn is true, the one or two sentences you would send the team; otherwise empty>"MODEL_FIELD}
+ "reason": "<one or two sentences, at most 40 words: the facts on the board that decided it>",
+ "message": "<if warn is true, the one or two sentences you would send the team, at most 40 words; otherwise empty>"MODEL_FIELD}
 
 Answer from the board only. Product names, issue keys, people, versions and dates are hidden on purpose."""
 MODEL_FIELD = (',\n "doubt_model": <true if you think the risk model is wrong about this sprint, otherwise false>')
@@ -199,8 +199,8 @@ Product names, issue keys, people, versions and dates have been hidden. Use only
 
 Reply with a single JSON object and no other text:
 {"warn": true or false, "p_bad": <probability from 0 to 1 that the sprint finishes badly>,
- "reason": "<one or two sentences naming the board facts that decided it>",
- "message": "<if warn is true, what you would tell the team in one or two sentences; otherwise empty>"MODEL_FIELD}"""
+ "reason": "<one or two sentences, at most 40 words, naming the board facts that decided it>",
+ "message": "<if warn is true, what you would tell the team in one or two sentences, at most 40 words; otherwise empty>"MODEL_FIELD}"""
 VARIANT_NOTE = ("\n\nA prediction model built from these teams' past sprints has also scored this sprint. You decide how "
                 "much weight to give it.")
 VARIANT_SPRINTS, VARIANT_ARMS = 100, ("G_good", "G_faulty")

@@ -69,4 +69,4 @@ The project can be recognised from the work itself, so the claim rests on the me
 
 ## Cost
 
-15,400 calls per LLM (main grid, wording check, probe), about 20.5 million input tokens (1,070 per TAWOS call, 1,640 per Red Hat call). Estimated: Opus 5.5 about $130; GPT and Gemini $100 to $200 each, depending on how much they think; the open model about $15. Plan $550 to $700 with the pilot and reruns. Two runs instead of three would save about a third; the earlier replay found 93% to 94% of calls the same across runs.
+Measured in the Opus pilot (4 Dec 2026): about 1,740 input tokens per TAWOS call and 2,760 per Red Hat call, so about 34 million input tokens per LLM for the 15,400 calls. With the 40-word limit, output should be about 200 tokens per call. Estimated with Claude batch mode (half price): Opus 5.5 about $100, Sonnet 5.5 about $50, Haiku 5.5 about $3, paid from the Max plan's $100 monthly API credit over two months. GPT and Gemini about $100 to $200 each, the open model about $20.
