@@ -90,3 +90,34 @@ This paper is now chapter 1, the pilot, of the thesis "Who Checks the AI Approve
 | Study 2, wording check, thinking check, human baseline | Dropped; future work |
 
 Paid total still to spend: about $120 to $140, plus GPT only with credits. Title of the paper stays multi-LLM only if at least Gemini and the open model are in; otherwise it is retitled as a Claude-only study.
+
+## Journal target and two additions, 5 December 2026 (second pass)
+
+**Target.** IEEE Transactions on Software Engineering (TSE, Q1) if study 3 below passes its gate; otherwise IEEE Access (Q1, faster, same author's sprint-risk paper is going there too). Why: a TSE reviewer will call a sprint-only LLM study narrow, and study 3 gives it a second, current domain. Without study 3 the paper is a solid IEEE Access paper, not a TSE one.
+
+**Contribution 3: a guard outside the LLM** (`study/guard.py`, no new calls). A label-free check flags a shown score when it sits far from what the plain board facts predict; flagged points use the LLM's answer without the score. Rule fixed before any non-Claude call (logged in `PREREGISTRATION.md`), so G1 and G2 are confirmatory for Gemini, the open model and GPT, and exploratory for Claude.
+
+Claude results (exploratory, 95% intervals in `study/results/guard.csv`):
+
+| LLM | G1 catch (check minus LLM doubt) | G2 benefit (AUC guarded minus broken) | G3 gap left to the healthy score |
+|---|---|---|---|
+| Opus | +0.20 [0.14, 0.26] | +0.027 [0.016, 0.038] | 0.011 |
+| Sonnet | +0.13 [0.06, 0.18] | +0.020 [0.006, 0.034] | 0.021 |
+| Haiku | +0.06 [0.02, 0.10] | +0.004 [-0.002, 0.010], not supported | 0.011 |
+
+The check flags 75% of broken scores and 10% of healthy ones (by design). It is weakest on a mirrored score at sprint start (54% caught) and strongest on a swapped score at halfway (89%). Limits to state: the faults are large by design, which favours the check; Haiku is barely hurt by a broken score, so there is little for the guard to recover; the guard needs the LLM's answer without the score on the flagged points (about one call in four here).
+
+**Study 3: replication on agent-written code changes** (optional; needed for TSE). Its own preregistration (`PREREGISTRATION_3.md`) is written and frozen before any data is pulled.
+
+| Part | Plan |
+|---|---|
+| Changes | Merged pull requests opened by coding agents on public GitHub, opened 1 July to 31 October 2026 (after the LLMs' training data); found through GH Archive, details through the GitHub API |
+| Bad outcome | Reverted, or its lines changed by a fix within 30 days; 50 labels checked by hand |
+| Risk model | Change-level features (size, files, churn, tests touched, repository history, agent), trained on older agent PRs (AIDev); good, weak and faulty levels with the same three fault types |
+| Board | Title, description, file list, change stats, CI result, diff cut to about 3,000 tokens |
+| Grid | 300 PRs (bad cases oversampled to one third, weighted back), one checkpoint (at review), arms L, G_good, G_weak, G_faulty, three runs: 3,600 calls per LLM |
+| LLMs | The open model (OpenRouter, about $5 to $10); Sonnet through Claude Code on the Max plan, only if the 10-call check passes (all Claude answers in study 3 go the same way, so they are comparable within the study); Gemini only with credits |
+| Tests | H1 and H2 as in study 1, and G1 and G2, all confirmatory |
+| Gate (go/no-go, by 20 December 2026) | At least 1,500 eligible PRs with at least 100 bad; label precision at least 0.8 on the 50 checked; good-model AUC at least 0.65 on a time-ordered training check. Any miss: study 3 is dropped and the target is IEEE Access |
+
+Overlap with the thesis: journal 1 of "Who Checks the AI Approver?" studies AI approval verdicts on agent PRs over time. Study 3 asks a different question (how an LLM uses a risk score) and may share the pool of PRs, but no result is reused; both papers will say so.

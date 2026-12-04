@@ -56,3 +56,7 @@ Open the paper itself (the arXiv HTML page) and search for the number. Example: 
 ## 5. Recheck novelty
 
 Repeat sections 1 and 2 before each submission. J1 is the paper most at risk of being scooped.
+
+## Link to the pilot (5 December 2026)
+
+The pilot's guard is `agent-journal/study/guard.py` (run `python -m study.guard` from `agent-journal`). If the pilot's study 3 goes ahead, its PR pull (July to October 2026) can reuse the same GH Archive and GitHub API code as J1. Keep J1's live rounds at January 2027 or later so the two papers never score the same PRs.

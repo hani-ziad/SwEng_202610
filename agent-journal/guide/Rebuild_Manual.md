@@ -86,3 +86,21 @@ This study is now chapter 1, the pilot, of the thesis in `../who-checks-the-ai-a
    - GPT, unless research credits come through.
 
 All cuts are logged in `PREREGISTRATION.md` and `PREREGISTRATION_2.md`.
+
+## 9. The guard (contribution 3) and study 3 (5 December 2026)
+
+**Guard** (`study/guard.py`, no LLM calls). It reads `study/results/points_scored.csv`, so run `python -m study.score` first.
+
+1. `python -m study.guard --selftest` must print `selftest ok`.
+2. `python -m study.guard` takes 2 to 3 minutes and writes `study/results/guard.csv`.
+3. By hand, for one model: on the faulty arm, a point is flagged when `conflict_faulty` is above the 90th percentile of `conflict_good` for its dataset and checkpoint. The guarded answer is the arm-L answer when flagged and the G_faulty answer otherwise. G1 = the check's catch rate on broken points, at the LLM's own doubt false-alarm rate, minus the LLM's doubt catch rate. G2 = AUC(guarded) minus AUC(G_faulty), averaged over the four dataset and checkpoint cells.
+4. Expected for Claude: G1 +0.20 Opus, +0.13 Sonnet, +0.06 Haiku; G2 +0.027, +0.020, +0.004; the flag catches 75% of broken scores and 10% of healthy ones.
+5. After each new LLM's study 1 run, rerun steps 1 and 2. G1 and G2 count as tests for that LLM (logged in `PREREGISTRATION.md`); do not change Q = 0.90.
+
+**Study 3** (only if its gate passes on 20 December; design in `DESIGN.md`):
+
+1. Write and freeze `PREREGISTRATION_3.md` before any pull.
+2. Pull the merged agent PRs (July to October 2026) and label them.
+3. Hand-check 50 labels and check the gate: at least 1,500 PRs, at least 100 bad, precision at least 0.8, good-model AUC at least 0.65.
+4. If the gate passes, build the boards and run the open model. Run Sonnet only through Claude Code, after the 10-call check.
+5. If the gate fails, drop study 3 and switch the target to IEEE Access.

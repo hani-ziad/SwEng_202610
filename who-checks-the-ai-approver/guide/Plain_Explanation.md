@@ -38,3 +38,7 @@ Two searches on 4 and 5 December 2026 covered Scopus, IEEE, ACM, Google Scholar 
 ## Cost
 
 Claude runs use the Max plan, so they cost no extra money but are limited by usage caps. Other vendors (GPT, Gemini or an open model) are needed on a sample, for about $100 to $500 in total. The data (AIDev, GH Archive, GitHub) is free.
+
+## Link to the pilot paper (5 December 2026)
+
+The pilot paper (folder `agent-journal`) now has a third result: a very simple check, outside the AI, that asks whether a risk score fits the plain facts. It catches more broken scores than the AI's own doubts do. That is the thesis question in its smallest form: who checks the AI? The pilot may also add a small study on 300 code changes written by AI agents between July and October 2026. That study does not use the same months as this thesis's live rounds, which start in January 2027.

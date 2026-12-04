@@ -86,3 +86,15 @@ To finish it sooner and cheaper, the plan was cut on 5 December, before any of t
 - **Cost.** About $120 to $140 still to spend.
 
 An animated walk-through of the study is in `explainer/index.html`. The full plan and literature review are at https://claude.ai/artifact/D1AEB4rb1fZHamXjWbVumV.
+
+## The journal and two additions (5 December 2026)
+
+**Where it goes.** The aim is IEEE Transactions on Software Engineering, the field's top IEEE journal, but only if study 3 below works out. A study of sprints alone is too narrow for that journal. If study 3 fails its check, the paper goes to IEEE Access, which is also Q1 and quicker.
+
+**A guard outside the AI.** We already had every answer we needed for this, so it costs nothing. The idea is a very simple check that knows nothing about the outcome. It asks: does this score fit the plain facts on the board? If the score is far off, the check does not trust it. We then use the AI's answer from when it never saw the score.
+
+- **Catching broken scores.** The check catches more broken scores than the AI's own doubts do: 20 points more for Opus, 13 for Sonnet and 6 for Haiku.
+- **Getting accuracy back.** It gives back part of the accuracy the broken score took away. For Haiku there was almost nothing to give back, because Haiku was hardly fooled.
+- **Fair warning.** Our broken scores are badly broken on purpose, and that makes them easier to catch. For Gemini and the open model this is a proper test, because the rule was written down before they answered.
+
+**Study 3: the same test on code.** Coding agents now write pull requests on GitHub. We would take 300 of their merged changes from July to October 2026, which is newer than what any of the AIs learned from. A change is "bad" if it was undone or fixed within 30 days. The four versions of each question are the same as before: no score, a good score, a weak score and a broken score. We go ahead only if the data is good enough by 20 December: enough changes, enough bad ones, labels that are right when checked by hand, and a risk model that works. This study links the paper directly to the thesis, which is about AI approving code that agents write.

@@ -8,7 +8,7 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
 {\LARGE\bfseries Multi-LLM agent journal paper: work plan (slim version)}\\[2pt]
-{\small Hani AbuSharkh. Replanned 5 December 2026. Question: when an LLM assistant is shown a risk model's score, does that help or hurt its decision, and does it notice when the score is broken? Since 5 December this paper is chapter 1, the pilot, of the thesis \emph{Who Checks the AI Approver? Measuring and Bounding the Errors of AI Code Approval for Agent-Written Changes}. The scope is cut so it can be finished early; every cut was made before any affected answer existed and is logged in both preregistrations. Still to spend: about \$120 to \$140 (GPT only with research credits).}
+{\small Hani AbuSharkh. Replanned 5 December 2026. Question: when an LLM assistant is shown a risk model's score, does that help or hurt its decision, and does it notice when the score is broken? Since 5 December this paper is chapter 1, the pilot, of the thesis \emph{Who Checks the AI Approver? Measuring and Bounding the Errors of AI Code Approval for Agent-Written Changes}. The scope is cut so it can be finished early; every cut was made before any affected answer existed and is logged in both preregistrations. Target: IEEE TSE if study 3 (agent pull requests) passes its gate on 20 December, otherwise IEEE Access. Contributions: (1) how LLMs use a healthy, weak or broken score; (2) whether they notice a broken one; (3) a cheap guard outside the LLM that catches broken scores better than the LLM does. Still to spend: about \$125 to \$150 (GPT only with research credits).}
 
 \medskip
 \renewcommand{\arraystretch}{1.12}\small
@@ -18,19 +18,22 @@
 \midrule
 \endhead
 \rowcolor{done}1 & Study design & Claude & DESIGN.md, with the slim plan at the end & Done\\
-\rowcolor{done}2 & Agree the design with Dr Salah & Hani & Study 1 agreed & Done (step 12 tells him the rest)\\
-\rowcolor{done}3 & Choose the journal & Hani & IEEE journal & Exact journal to confirm\\
+\rowcolor{done}2 & Agree the design with Dr Salah & Hani & Study 1 agreed & Done (step 12 tells him the rest, with the guard and study 3)\\
+\rowcolor{you}3 & Choose the journal & Hani & IEEE TSE (Q1) if study 3 passes its gate; otherwise IEEE Access (Q1). A sprint-only study is too narrow for TSE & Decide on 20 Dec (step 11b)\\
 \rowcolor{done}4 & Samples, issue text, risk model levels & Claude & 300 TAWOS and 300 Red Hat sprints (Jul--Oct 2026); good, weak, faulty; study 2 adds mid & Done\\
 \rowcolor{done}5 & Run and scoring scripts & Claude & run.py, score.py, explore.py; study 2: build2, step2, score2 & Done\\
 \rowcolor{done}6 & Freeze both plans & Claude & PREREGISTRATION.md, PREREGISTRATION\_2.md; slim cuts logged 5 Dec & Done\\
 \rowcolor{done}7 & Study 1 for Opus, Sonnet, Haiku & Hani & 14,400 answers each, about \$165 & Done and scored\\
+\rowcolor{done}7b & Contribution 3: the guard & Claude & study/guard.py: a label-free check outside the LLM against broken scores. Claude (exploratory): catch +0.20 Opus, +0.13 Sonnet, +0.06 Haiku; AUC back +0.027, +0.020, +0.004 (Haiku not supported). Rule logged before the other LLMs, so it is a test for them & Done (5 Dec)\\
 \rowcolor{you}8 & Apply for research credits & Hani & Gemini Academic Program and OpenAI Researcher Access (free, slow) & Now\\
 \rowcolor{you}9 & Gemini and OpenRouter keys & Hani & Set as STUDY\_GEMINI\_KEY and STUDY\_OPENROUTER\_KEY on the laptop; Claude fills the model ids and training cut-offs in models.json & To do\\
 \rowcolor{you}10 & Study 1 for Gemini and the open model & Hani & Pilot first (160 calls), then the grid, the wording check and the memory probe & After step 9\\
 \rowcolor{me}11 & Max-plan check for study 2 & Claude & 10 calls through Claude Code: the study's own system prompt, no tools, a real two-step conversation. Pass: Sonnet and Opus run on Max. Fail: they are left out & Before step 13\\
+\rowcolor{me}11b & Study 3 gate (agent pull requests) & Claude & Pull merged agent PRs from Jul--Oct 2026 (GH Archive, GitHub API); label reverts and fixes within 30 days; hand-check 50 labels; train the risk model on older agent PRs. Go if: at least 1,500 PRs and 100 bad, label precision at least 0.8, good-model AUC at least 0.65. Write and freeze PREREGISTRATION\_3.md before any call & By 20 Dec\\
+\rowcolor{you}11c & Study 3 runs (only if go) & Hani and Claude & 300 PRs, arms L, G\_good, G\_weak, G\_faulty, 3 runs: 3,600 calls per LLM. Open model (OpenRouter); Sonnet on Max if step 11 passes; Gemini only with credits & After 11b\\
 \rowcolor{you}12 & Tell Dr Salah: slim plan and the new thesis & Hani & One page; this paper is chapter 1 & This week\\
 \rowcolor{you}13 & Study 2, main grid & Hani and Claude & Open model (clean test), Haiku (API, about \$4), Sonnet and Opus (Max, if step 11 passes) & After steps 10 and 11\\
-\rowcolor{me}14 & Score everything & Claude & score.py, explore.py, score2.py; results into study/results & After step 13\\
+\rowcolor{me}14 & Score everything & Claude & score.py, explore.py, guard.py, score2.py; study 3 scoring if run; results into study/results & After step 13\\
 \rowcolor{me}15 & Write the paper, guides and number checks & Claude & Framed as chapter 1; the discussion leads to AI approval of agent-written code & After step 14\\
 \rowcolor{me}16 & Strict review and fixes & Claude & & After step 15\\
 \rowcolor{you}17 & Confirm authors and the AI-use note, then submit & Hani & & Last\\
@@ -56,8 +59,11 @@ Study 2, open model & about \$17 & Main grid only (2,400 + 12,000 calls)\\
 Study 2, Haiku (API) & about \$4 & Batch mode\\
 Study 2, Sonnet and Opus & \$0 & Max plan through Claude Code, only if the 10-call check passes; otherwise left out\\
 GPT (study 1) & \$85 to \$105 & Only with research credits\\
+Study 3, open model & about \$5 to \$10 & 3,600 calls; only if the gate passes\\
+Study 3, Sonnet & \$0 & Max plan through Claude Code, same 10-call check\\
+Contribution 3, the guard & \$0 & Uses answers already collected\\
 \midrule
-\textbf{Total to spend} & \textbf{\$120 to \$140} & Already spent: about \$165 (study 1, Claude). Prices from price-tracking sites on 4 Dec 2026; check each vendor's page before paying\\
+\textbf{Total to spend} & \textbf{\$125 to \$150} & Already spent: about \$165 (study 1, Claude). Prices from price-tracking sites on 4 Dec 2026; check each vendor's page before paying\\
 \bottomrule
 \end{tabular}
 
@@ -68,5 +74,5 @@ GPT (study 1) & \$85 to \$105 & Only with research credits\\
 \textbf{Rules.} (1) Never paste a key into a chat; use environment variables (STUDY\_ANTHROPIC\_KEY, STUDY\_GEMINI\_KEY, STUDY\_OPENROUTER\_KEY, STUDY\_OPENAI\_KEY; never ANTHROPIC\_API\_KEY). (2) Set a monthly spending limit on every account. (3) Before a new LLM's first call, write its training cut-off in models.json. (4) The title says multi-LLM only if at least Gemini and the open model are in; otherwise retitle as a Claude-only study.
 
 \medskip
-\textbf{What this paper gives the thesis.} How LLMs treat a risk score (a good score helps a little but never beats the score alone; much of the "noticing" is the LLM's own view), the faulty-score arms, the reliance measures, the memory probe and the frozen-plan pipeline. The thesis reuses all of them for AI approval of agent-written code.
+\textbf{What this paper gives the thesis.} How LLMs treat a risk score (a good score helps a little but never beats the score alone; much of the "noticing" is the LLM's own view), the faulty-score arms, the reliance measures, the memory probe and the frozen-plan pipeline. The thesis reuses all of them for AI approval of agent-written code. The guard is the first, simplest version of the thesis's question: a check outside the AI that catches what the AI misses. Study 3 tests the same thing on agent-written code.
 \end{document}

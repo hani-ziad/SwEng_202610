@@ -44,7 +44,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
   <h1>Should an AI assistant be shown the risk model's score?</h1>
   <span class="who">Hani AbuSharkh, PhD research, UAEU</span>
   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
-  <span class="who" id="count">1 / 10</span>
+  <span class="who" id="count">1 / 13</span>
 </header>
 
 <!-- 1 -->
@@ -240,7 +240,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     </div>
     <div><h3>Takes good advice (out of 100 cases)</h3>
       <div class="rb"><span>Opus</span><div class="track"><i class="a" style="--lo:14%;--hi:29%"></i></div><b>14 to 29</b></div>
-      <div class="rb"><span>Sonnet</span><div class="track"><i class="a" style="--lo:53%;--hi:70%"></i></div><b>53 to 70</b></div>
+      <div class="rb"><span>Sonnet</span><div class="track"><i class="a" style="--lo:53%;--hi:69%"></i></div><b>53 to 69</b></div>
       <div class="rb"><span>Haiku</span><div class="track"><i class="a" style="--lo:22%;--hi:43%"></i></div><b>22 to 43</b></div>
       <div class="scale"><span></span><div><span>0</span><span>50</span><span>100</span></div><span></span></div>
     </div>
@@ -260,6 +260,85 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 
 <!-- 9 -->
 <style>
+.lane{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media (max-width:560px){.lane{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}}
+.sc{position:relative;border-radius:10px;padding:10px 4px;text-align:center;font:700 1.05rem var(--display);font-variant-numeric:tabular-nums;background:var(--bg);border:2px solid var(--line)}
+.sc small{display:block;font:400 .68rem var(--body);color:var(--muted)}
+.sc.brk{border-style:dashed}
+.sc em{position:absolute;top:-9px;right:-6px;font:700 .64rem var(--body);font-style:normal;padding:1px 6px;border-radius:999px;opacity:0}
+.sc.hit em{background:var(--good-bg);color:var(--good);border:1px solid var(--good)}
+.sc.miss em{background:var(--bad-bg);color:var(--bad);border:1px solid var(--bad)}
+.sc.fa em{background:var(--model-bg);color:var(--model);border:1px solid var(--model)}
+@keyframes slidein{from{opacity:0;transform:translateX(-30px)}}
+@keyframes badge{to{opacity:1}}
+@keyframes flagged{to{background:var(--bad-bg);border-color:var(--bad)}}
+.scene.active .sc{animation:slidein .35s both;animation-delay:calc(var(--k)*90ms)}
+.scene.active .sc em{animation:badge .3s both;animation-delay:calc(1.4s + var(--k)*60ms)}
+.scene.active .sc.hit,.scene.active .sc.fa{animation:slidein .35s calc(var(--k)*90ms) both,flagged .4s calc(1.4s + var(--k)*60ms) forwards}
+.vs{display:flex;flex-direction:column;gap:8px}
+.vrow{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;align-items:center;font-size:.88rem}
+.pair{display:flex;flex-direction:column;gap:3px}.pair div{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px;align-items:center}
+.hb{height:12px;border-radius:6px;background:var(--bg);position:relative;overflow:hidden}.hb i{position:absolute;inset:0 auto 0 0;border-radius:6px;width:var(--w)}
+.hb i.a{background:var(--ai)}.hb i.c{background:var(--good)}
+.scene.active .hb i{animation:grow .9s .4s both}
+.pair b{font-variant-numeric:tabular-nums;font-size:.82rem;text-align:right}
+</style>
+<section class="scene" data-name="A guard outside the AI" hidden>
+  <div class="pic">
+    <p class="kick">Twelve scores pass a simple check</p>
+    <div class="lane" id="lane" aria-label="Twelve example scores. Four are broken. The check flags three of the broken ones and one healthy one."></div>
+    <div class="lg"><span><i style="background:var(--good)"></i>broken, caught</span><span><i style="background:var(--bad)"></i>broken, missed</span><span><i style="background:var(--model)"></i>healthy, false alarm</span><span>dashed = broken</span></div>
+    <div class="vs">
+      <p class="kick">Out of 100 broken scores, how many are doubted?</p>
+      <div class="vrow"><span>Opus</span><div class="pair"><div><div class="hb"><i class="a" style="--w:61%"></i></div><b>61</b></div><div><div class="hb"><i class="c" style="--w:81%"></i></div><b>81</b></div></div></div>
+      <div class="vrow"><span>Sonnet</span><div class="pair"><div><div class="hb"><i class="a" style="--w:63%"></i></div><b>63</b></div><div><div class="hb"><i class="c" style="--w:76%"></i></div><b>76</b></div></div></div>
+      <div class="vrow"><span>Haiku</span><div class="pair"><div><div class="hb"><i class="a" style="--w:81%"></i></div><b>81</b></div><div><div class="hb"><i class="c" style="--w:87%"></i></div><b>87</b></div></div></div>
+      <div class="lg"><span><i style="background:var(--ai)"></i>the AI's own doubt</span><span><i style="background:var(--good)"></i>the simple check, allowed the same number of false alarms</span></div>
+    </div>
+  </div>
+  <div class="txt">
+    <div class="kick">9. A guard</div>
+    <h2>A plain check outside the AI catches more broken scores than the AI does</h2>
+    <p>The check knows nothing about how the sprint ended and uses no AI. It only asks: <b>does this score fit the plain facts on the board?</b> If 3 of 20 issues are done at halfway and the score says 12% risk, it does not fit.</p>
+    <p>On the real data it flags 75 of every 100 broken scores and 10 of every 100 healthy ones, roughly as in the picture.</p>
+    <p>Allowed exactly as many false alarms as each AI, it caught 6 to 20 more broken scores in 100. The AI's doubts were real, but the check was better at this one job.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<style>
+.pick{display:flex;gap:6px}.pick .sw[aria-pressed="true"]{border-color:var(--ai);background:var(--ai-bg);color:var(--ai)}
+.acc{display:flex;flex-direction:column;gap:9px}
+.ar{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:.88rem}
+.ar .hb{height:18px}.ar .hb i{transition:width .6s cubic-bezier(.3,1.2,.5,1)}
+.ar b{font-variant-numeric:tabular-nums;text-align:right}
+.hb i.b{background:var(--bad)}.hb i.g2{background:var(--good)}.hb i.m{background:var(--model)}.hb i.s{background:var(--muted)}
+.axis{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:8px;font-size:.72rem;color:var(--muted)}.axis div{display:flex;justify-content:space-between}
+.note{border-radius:10px;padding:10px 12px;background:var(--bg);font-size:.9rem;min-height:66px}
+</style>
+<section class="scene" data-name="Does the guard pay off?" hidden>
+  <div class="pic acc">
+    <div class="pick" role="group" aria-label="Choose an AI assistant">
+      <button class="sw" data-m="opus" aria-pressed="true">Opus</button><button class="sw" data-m="sonnet" aria-pressed="false">Sonnet</button><button class="sw" data-m="haiku" aria-pressed="false">Haiku</button>
+    </div>
+    <p class="kick">Skill at telling a bad sprint from a fine one (50 = coin toss)</p><p class="fine">The bars start at 70 so the small gaps can be seen.</p>
+    <div class="ar"><span>AI, no score</span><div class="hb"><i class="s" id="g_alone"></i></div><b id="v_alone"></b></div>
+    <div class="ar"><span>AI, broken scores</span><div class="hb"><i class="b" id="g_broken"></i></div><b id="v_broken"></b></div>
+    <div class="ar"><span>AI, with the guard</span><div class="hb"><i class="g2" id="g_guard"></i></div><b id="v_guard"></b></div>
+    <div class="ar"><span>AI, healthy scores</span><div class="hb"><i class="a" id="g_healthy"></i></div><b id="v_healthy"></b></div>
+    <div class="axis"><span></span><div><span>70</span><span>75</span><span>80</span></div><span></span></div>
+    <div class="note" id="gnote" aria-live="polite"></div>
+  </div>
+  <div class="txt">
+    <div class="kick">10. Does the guard pay off?</div>
+    <h2>When the check flags a score, use the AI's answer without it</h2>
+    <p>That is the whole guard. It needs no new AI and no outcome, only one extra answer on the flagged sprints (about one in three here).</p>
+    <p>For Opus and Sonnet the guarded answers beat the broken-score answers by a small but clear margin, 2 to 3 points, and also came out above the AI on its own. For Haiku there was little to win back, because Haiku was hardly fooled.</p>
+    <p class="fine">Honest limits: these broken scores are badly broken on purpose, which helps the check. For the three Claude AIs this was found after their answers were in. For Gemini and the open model, the rule was written down first, so for them it is a real test.</p>
+  </div>
+</section>
+
+<!-- 11 -->
+<style>
 .steps{display:flex;flex-direction:column;gap:8px}.st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}.st i{width:34px;height:34px;border-radius:50%;background:var(--ai);color:var(--surface);display:grid;place-items:center;font:700 1rem var(--display);font-style:normal}
 .st div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:.93rem}.st.m i{background:var(--model)}
 .scene.active .st{animation:rise .5s both}.scene.active .st:nth-child(2){animation-delay:.6s}.scene.active .st:nth-child(3){animation-delay:1.2s}.scene.active .st:nth-child(4){animation-delay:1.8s}
@@ -272,34 +351,78 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <div class="st"><i>4</i><div><b>Control:</b> for some sprints it is only told "look again", with no model, to see how often it changes its mind for no reason.</div></div>
   </div>
   <div class="txt">
-    <div class="kick">9. The next study</div>
+    <div class="kick">11. The second study</div>
     <h2>Ask twice, and watch the assistant change its mind</h2>
-    <p>The first study compared two separate conversations. The next one puts both questions in a single conversation, so every change of mind is seen directly.</p>
-    <p>It also adds a middling risk model, four ways of wording the question, more AI vendors (GPT, Gemini and an open model), and two human Scrum practitioners doing the same task.</p>
+    <p>The first study compared two separate conversations. The second puts both questions in one conversation, so every change of mind is seen directly. It adds a middling risk model.</p>
+    <p>It is kept small on purpose: one wording and two runs. An open model is the clean test; Haiku follows, and Sonnet and Opus only if they can run on the Claude Max plan exactly as the plan says. Gemini and an open model also join the first study.</p>
     <p class="fine">The plan is written down and frozen before any answer is collected, so the results cannot be bent afterwards.</p>
   </div>
 </section>
 
-<!-- 10 -->
+<!-- 12 -->
+<style>
+.pr{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.85rem}
+.pr header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:var(--bg);flex-wrap:wrap}
+.pr header b{font-weight:700}.pr .tg{font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--ai-bg);color:var(--ai);font-weight:700}
+.diff{font:.78rem/1.5 ui-monospace,Consolas,monospace;padding:6px 0;margin:0}
+.diff div{padding:0 12px;white-space:pre;overflow:hidden;text-overflow:ellipsis}.diff .p{background:var(--good-bg);color:var(--good)}.diff .n{background:var(--bad-bg);color:var(--bad)}
+.scene.active .diff div{animation:rise .3s both;animation-delay:calc(var(--k)*120ms + .3s)}
+.gate{display:flex;flex-direction:column;gap:6px}
+.gk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:.88rem}
+.gk i{width:22px;height:22px;border-radius:6px;border:2px solid var(--ai);display:block}
+.scene.active .gk{animation:rise .4s both;animation-delay:calc(var(--k)*200ms + 1.2s)}
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fork div{border-radius:10px;padding:8px 10px;font-size:.86rem;border:2px solid}.fork .y{border-color:var(--good);background:var(--good-bg)}.fork .n{border-color:var(--line);background:var(--bg)}
+</style>
+<section class="scene" data-name="The same test on code" hidden>
+  <div class="pic">
+    <div class="pr">
+      <header><span class="tg">opened by a coding agent</span><b>Fix retry loop in upload client</b><span class="pill m">risk 18%</span></header>
+      <div class="diff" aria-label="A short made-up code change">
+        <div style="--k:0">  for attempt in range(retries):</div>
+        <div class="n" style="--k:1">-     if resp.ok: break</div>
+        <div class="p" style="--k:2">+     if resp.status &lt; 500: break</div>
+        <div class="p" style="--k:3">+     sleep(backoff * attempt)</div>
+      </div>
+    </div>
+    <div class="gate">
+      <p class="kick">Go ahead only if, by 20 December</p>
+      <div class="gk" style="--k:0"><i></i><span>at least 1,500 merged agent changes, with at least 100 that went bad</span></div>
+      <div class="gk" style="--k:1"><i></i><span>"went bad" is right in at least 8 of 10 cases checked by hand</span></div>
+      <div class="gk" style="--k:2"><i></i><span>the risk model works (it picks the bad change at least 65% of the time)</span></div>
+    </div>
+    <div class="fork"><div class="y"><b>All pass:</b> the paper goes to IEEE Transactions on Software Engineering</div><div class="n"><b>Any fails:</b> study 3 is dropped; the paper goes to IEEE Access</div></div>
+    <p class="fine">Made-up change, to show the idea.</p>
+  </div>
+  <div class="txt">
+    <div class="kick">12. The third study (planned)</div>
+    <h2>The same test, on code written by AI agents</h2>
+    <p>Coding agents now open pull requests on GitHub, and people merge them. Some of those changes are later undone or fixed.</p>
+    <p>Study 3 takes 300 merged agent changes from July to October 2026, newer than what the AIs learned from. A change "went bad" if it was undone or fixed within 30 days. The AI sees the change with no score, a good one, a weak one or a broken one, and the guard is tested again.</p>
+    <p>A sprint-only study is too narrow for the top IEEE journal. Code changes make it current, and link it to the thesis.</p>
+  </div>
+</section>
+
+<!-- 13 -->
 <style>
 .road{display:flex;flex-direction:column;gap:8px}.rd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border-radius:10px;padding:9px 12px;border-left:6px solid var(--line)}
 .rd.done{border-left-color:var(--good)}.rd.plan{border-left-color:var(--ai)}.rd.idea{border-left-color:var(--model)}.rd b{display:block}.rd span.d{font-size:.86rem;color:var(--muted)}
-.scene.active .rd{animation:rise .45s both}.scene.active .rd:nth-child(2){animation-delay:.25s}.scene.active .rd:nth-child(3){animation-delay:.5s}.scene.active .rd:nth-child(4){animation-delay:.75s}.scene.active .rd:nth-child(5){animation-delay:1s}
+.scene.active .rd{animation:rise .45s both}.scene.active .rd:nth-child(2){animation-delay:.25s}.scene.active .rd:nth-child(3){animation-delay:.5s}.scene.active .rd:nth-child(4){animation-delay:.75s}.scene.active .rd:nth-child(5){animation-delay:1s}.scene.active .rd:nth-child(6){animation-delay:1.25s}
 </style>
 <section class="scene" data-name="Where it leads" hidden>
   <div class="pic road">
-    <div class="rd done"><div><b>Sprint test, three Claude assistants</b><span class="d">First study run and scored</span></div><span class="pill g">Done</span></div>
-    <div class="rd plan"><div><b>Ask-twice test, more AI vendors, human raters</b><span class="d">Plan frozen, not yet run</span></div><span class="pill a">Planned</span></div>
-    <div class="rd idea"><div><b>Same test on code changes and code reviews</b><span class="d">Will this change cause a bug? Will it be rejected?</span></div><span class="pill m">Proposed</span></div>
-    <div class="rd idea"><div><b>Theory: when can showing the score help?</b><span class="d">The best possible result, as a fair target</span></div><span class="pill m">Proposed</span></div>
-    <div class="rd idea"><div><b>A safeguard, tested the same way</b><span class="d">For example, combine the two answers with a rule outside the AI</span></div><span class="pill m">Proposed</span></div>
+    <div class="rd done"><div><b>Sprint test, three Claude assistants</b><span class="d">43,200 answers, scored</span></div><span class="pill g">Done</span></div>
+    <div class="rd done"><div><b>The guard</b><span class="d">Found on the Claude answers; written down as a test for the rest</span></div><span class="pill g">Done</span></div>
+    <div class="rd plan"><div><b>Gemini and an open model; ask-twice test</b><span class="d">Plans frozen, next to run</span></div><span class="pill a">Next</span></div>
+    <div class="rd plan"><div><b>Study 3 on agent code changes</b><span class="d">Go or no-go on 20 December</span></div><span class="pill a">Planned</span></div>
+    <div class="rd idea"><div><b>Thesis: Who Checks the AI Approver?</b><span class="d">AI approving AI-written code: over time, with missing labels, and with a limit on wrong approvals</span></div><span class="pill m">Next chapters</span></div>
   </div>
   <div class="txt">
-    <div class="kick">10. Where it leads</div>
-    <h2>From one experiment to a thesis on trusting AI predictions</h2>
-    <p>The sprint study is the first chapter. It builds the test and shows the problem is real.</p>
-    <p>The same test can run wherever someone wants to hand a prediction to an AI assistant. The later chapters ask when that can help and how to do it safely.</p>
-    <p><b>The message for teams today:</b> before you show a risk score to an AI assistant, test whether it helps. For these three assistants it did not beat the score alone, and a broken score made things worse.</p>
+    <div class="kick">13. Where it leads</div>
+    <h2>From one experiment to a thesis on checking AI approvals</h2>
+    <p>This paper is the first chapter. It builds the test, shows the problem is real, and shows that a cheap check outside the AI can do better than the AI's own doubts.</p>
+    <p>The thesis then asks the same question where it matters most now: when one AI approves code that another AI wrote, who checks the approver?</p>
+    <p><b>The message for teams today:</b> before you show a risk score to an AI assistant, test whether it helps, and put a simple check outside the AI. For these three assistants the score did not beat the score alone, a broken score made things worse, and the check caught more of the broken ones.</p>
   </div>
 </section>
 
@@ -342,6 +465,16 @@ const V={'11':['Both agree, and both are right','Nothing to decide. The assistan
 function verdict(){const v=V[''+st.a+st.m];$('verdict').innerHTML=`<b>${v[0]}</b>${v[1]}`;
   $('a1').setAttribute('aria-pressed',st.a===1);$('a0').setAttribute('aria-pressed',st.a===0);$('m1').setAttribute('aria-pressed',st.m===1);$('m0').setAttribute('aria-pressed',st.m===0)}
 $('a1').onclick=()=>{st.a=1;verdict()};$('a0').onclick=()=>{st.a=0;verdict()};$('m1').onclick=()=>{st.m=1;verdict()};$('m0').onclick=()=>{st.m=0;verdict()};
+const lane=$('lane');
+[['72','h'],['15','hit'],['64','h'],['81','h'],['22','fa'],['70','hit'],['58','h'],['88','miss'],['33','h'],['9','hit'],['61','h'],['47','h']].forEach(([v,k],i)=>{
+  const d=document.createElement('div');d.className='sc'+(k!=='h'?' '+k:'')+(k==='hit'||k==='miss'?' brk':'');d.style.setProperty('--k',i);
+  d.innerHTML=`${v}%<small>${k==='hit'||k==='miss'?'broken':'healthy'}</small>`+(k==='hit'?'<em>caught</em>':k==='miss'?'<em>missed</em>':k==='fa'?'<em>false alarm</em>':'');lane.appendChild(d)});
+const G={opus:[76.3,74.6,77.3,78.4,'The broken scores cost Opus 1.7 points against working alone. The guard more than wins them back: +2.7 over the broken scores, a clear gain.'],
+ sonnet:[74.1,74.4,76.4,78.5,'Sonnet did no worse with broken scores than alone, because its own view carried it. The guard still adds 2.0 points over the broken scores, a clear gain.'],
+ haiku:[75.7,76.2,76.5,77.7,'Haiku was hardly moved by the broken scores, so the guard adds only 0.4 points, too small to be sure of.']};
+function guard(m){const g=G[m];['alone','broken','guard','healthy'].forEach((k,i)=>{$('g_'+k).style.width=((g[i]-70)/10*100)+'%';$('v_'+k).textContent=g[i].toFixed(1)});
+  $('gnote').textContent=g[4];document.querySelectorAll('.pick .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+document.querySelectorAll('.pick .sw').forEach(b=>b.onclick=()=>guard(b.dataset.m));guard('opus');
 verdict();show(0);
 </script>
 </body>
