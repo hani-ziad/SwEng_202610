@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Reviewer and the Wrong Risk Score</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: one scene at a time. Left: an animated picture. Right: the story in plain words. Bottom: Back / Next. */
+:root{--bg:#eaf1ef;--surface:#fff;--ink:#10231f;--muted:#4d625c;--line:#c5d3cf;--model:#c9561f;--model-bg:#fbe7dc;--ai:#3346b8;--ai-bg:#e3e7fb;--good:#1c7c46;--good-bg:#dcf2e4;--bad:#b3302a;--bad-bg:#f9e0de;
+ --display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Atkinson Hyperlegible","Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1917;--surface:#162421;--ink:#e6efec;--muted:#9db1ab;--line:#2f433e;--model:#f0915f;--model-bg:#3d2417;--ai:#9aa8ff;--ai-bg:#222a55;--good:#74d49b;--good-bg:#173524;--bad:#ff9d96;--bad-bg:#44201d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1917;--surface:#162421;--ink:#e6efec;--muted:#9db1ab;--line:#2f433e;--model:#f0915f;--model-bg:#3d2417;--ai:#9aa8ff;--ai-bg:#222a55;--good:#74d49b;--good-bg:#173524;--bad:#ff9d96;--bad-bg:#44201d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 32px;display:flex;flex-direction:column;gap:14px}
+h1{font:700 1.15rem var(--display);margin:0}
+h2{font:700 clamp(1.5rem,3.2vw,2.1rem)/1.15 var(--display);margin:0;text-wrap:balance}
+a{color:var(--ai)}
+p{margin:0;max-width:60ch} ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;min-height:470px}
+.scene[hidden]{display:none}
+@media (max-width:800px){.scene{grid-template-columns:minmax(0,1fr);min-height:0}}
+.pic{min-width:0;display:flex;flex-direction:column;gap:12px}.txt{min-width:0;display:flex;flex-direction:column;gap:12px}
+.kick{font:700 .78rem var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.tagm{color:var(--model);font-weight:700}.taga{color:var(--ai);font-weight:700}
+.fine{font-size:.82rem;color:var(--muted)}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:700;font-size:.85rem;border:1px solid}
+.pill.g{background:var(--good-bg);color:var(--good)}.pill.b{background:var(--bad-bg);color:var(--bad)}.pill.m{background:var(--model-bg);color:var(--model)}.pill.a{background:var(--ai-bg);color:var(--ai)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+.scene.active .txt>*{animation:rise .5s both}.scene.active .txt>*:nth-child(2){animation-delay:.1s}.scene.active .txt>*:nth-child(3){animation-delay:.25s}.scene.active .txt>*:nth-child(4){animation-delay:.4s}.scene.active .txt>*:nth-child(5){animation-delay:.55s}
+button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.top .who{color:var(--muted);font-size:.9rem}
+.bar{flex:1;min-width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:10%;background:var(--ai);transition:width .4s}
+</style>
+<header class="top">
+  <h1>When a risk score is wrong, will the AI reviewer notice?</h1>
+  <span class="who">Hani AbuSharkh, PhD research, UAEU</span>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <span class="who" id="count">1 / 10</span>
+</header>
+
+<!-- 1 -->
+<style>
+.diff{background:var(--bg);border-radius:10px;padding:12px;font:.86rem/1.6 ui-monospace,Consolas,monospace;overflow-x:auto}.diff div{white-space:pre;border-radius:4px;padding:0 6px}
+.diff .f{font-weight:700;color:var(--muted)}.diff .a{background:var(--good-bg);color:var(--good)}.diff .d{background:var(--bad-bg);color:var(--bad)}
+.scene.active .diff div{animation:rise .35s both}.scene.active .diff div:nth-child(2){animation-delay:.2s}.scene.active .diff div:nth-child(3){animation-delay:.4s}.scene.active .diff div:nth-child(4){animation-delay:.6s}.scene.active .diff div:nth-child(5){animation-delay:.8s}.scene.active .diff div:nth-child(6){animation-delay:1s}
+.queue{display:flex;gap:5px;flex-wrap:wrap}.queue i{width:26px;height:16px;border-radius:4px;background:var(--line)}.queue i.hot{background:var(--model)}
+@keyframes dotin{from{opacity:0;transform:scale(0)}}.scene.active .queue i{animation:dotin .3s both;animation-delay:calc(var(--k)*25ms)}
+</style>
+<section class="scene active" data-name="The setting">
+  <div class="pic">
+    <div class="diff"><div class="f">checkout/discount.py   +3 -1</div><div>  def final_price(price, rate, coupon):</div><div class="d">-     total = price * (1 - rate)</div><div class="a">+     total = round(price * (1 - rate), 0)</div><div class="a">+     if coupon:</div><div class="a">+         total -= coupon.value</div></div>
+    <div class="queue" id="queue" aria-hidden="true"></div>
+    <p class="fine">One change among thousands waiting for review. (Made-up change, to show the idea. The rounding on the green line is a bug.)</p>
+  </div>
+  <div class="txt">
+    <div class="kick">1. The setting</div>
+    <h2>Every code change must be checked, and there are too many</h2>
+    <p>Before new code reaches customers, someone reviews it. A small mistake in the wrong place, such as a payment calculation, can become a costly incident.</p>
+    <p>Large companies get thousands of changes a day. Humans cannot read each one carefully.</p>
+    <p>So companies are bringing in two kinds of AI helper.</p>
+  </div>
+</section>
+<!-- 2 -->
+<style>
+.gauge{align-self:center;width:min(100%,320px)}.needle{transform-origin:160px 160px;transform:rotate(22deg)}
+@keyframes swing{from{transform:rotate(-90deg)}}.scene.active .needle{animation:swing 1.4s .3s cubic-bezier(.3,1.4,.5,1) both}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.chips span{background:var(--model-bg);color:var(--model);border-radius:999px;padding:3px 10px;font-size:.82rem;font-weight:700}
+.scene.active .chips span{animation:pop .4s both}.scene.active .chips span:nth-child(2){animation-delay:.2s}.scene.active .chips span:nth-child(3){animation-delay:.4s}.scene.active .chips span:nth-child(4){animation-delay:.6s}
+</style>
+<section class="scene" data-name="The risk model" hidden>
+  <div class="pic">
+    <svg class="gauge" viewBox="0 0 320 212" role="img" aria-label="A dial pointing at 62 percent risk">
+      <path d="M30 160 A130 130 0 0 1 290 160" fill="none" stroke="var(--line)" stroke-width="22" stroke-linecap="round"/>
+      <path d="M30 160 A130 130 0 0 1 290 160" fill="none" stroke="var(--model)" stroke-width="22" stroke-linecap="round" stroke-dasharray="253 408"/>
+      <line class="needle" x1="160" y1="160" x2="160" y2="52" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="160" cy="160" r="9" fill="var(--ink)"/>
+      <text x="160" y="204" text-anchor="middle" font-family="var(--display)" font-weight="700" font-size="30" fill="var(--model)">62%</text>
+    </svg>
+    <div class="chips"><span>which files are touched</span><span>size of the change</span><span>past incidents nearby</span><span>who wrote it</span></div>
+    <p class="fine" style="text-align:center">The 62% is an example.</p>
+  </div>
+  <div class="txt">
+    <div class="kick">2. The first helper</div>
+    <h2>A <span class="tagm">risk score</span> says how dangerous each change is</h2>
+    <p>A model learns from years of past changes, each one marked "caused an incident" or "did not". For a new change it gives one number: the chance it breaks something.</p>
+    <p>This is already used in industry. Meta has described its Diff Risk Score, which estimates the chance that a change causes a production incident. Meta reports landing more than 10,000 changes during a 2024 code freeze that would otherwise have been blocked.</p>
+    <p class="fine">Source: <a href="https://engineering.fb.com/2025/08/06/developer-tools/diff-risk-score-drs-ai-risk-aware-software-development-meta/">Meta Engineering, August 2025</a>.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<style>
+.chat{display:flex;flex-direction:column;gap:10px}.msg{border-radius:12px;padding:10px 13px;max-width:92%;font-size:.95rem}
+.msg.in{background:var(--bg);align-self:flex-start}.msg.ai{background:var(--ai-bg);color:var(--ink);align-self:flex-end;border:1px solid var(--ai)}
+.msg small{display:block;font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}.msg.ai small{color:var(--ai)}.msg.in small{color:var(--muted)}
+.scene.active .chat .msg{animation:rise .5s both}.scene.active .chat .msg:nth-child(2){animation-delay:.7s}.scene.active .chat .msg:nth-child(3){animation-delay:1.5s}.scene.active .chat .msg:nth-child(4){animation-delay:2.3s}
+</style>
+<section class="scene" data-name="The AI reviewer" hidden>
+  <div class="pic chat">
+    <div class="msg in"><small>The code change</small>checkout/discount.py: changes how the final price is rounded and applies coupons.</div>
+    <div class="msg in"><small>The risk score</small><span class="pill m">62% risk</span> High: payments code.</div>
+    <div class="msg ai"><small>AI reviewer</small>Do not approve yet. Rounding the total to whole units will overcharge or undercharge customers. The high risk score fits: this is payment logic. Send to a human.</div>
+  </div>
+  <div class="txt">
+    <div class="kick">3. The second helper</div>
+    <h2>An <span class="taga">AI reviewer</span> reads the code and the score, then decides</h2>
+    <p>This is a large language model, such as Claude, GPT or Llama. Unlike the risk score, it can read the code itself and explain its reasoning.</p>
+    <p>Low score and a confident reviewer: the change can go live with little or no human review. High score or a doubtful reviewer: a human looks.</p>
+    <p>Together they save a lot of human time, as long as the score is right.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<style>
+.clash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.card{border-radius:12px;padding:14px;border:2px solid;display:flex;flex-direction:column;gap:6px}
+.card.t{border-color:var(--bad);background:var(--bad-bg)}.card.m{border-color:var(--model);background:var(--model-bg)}.card b{font:700 1.5rem var(--display)}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-5px) rotate(-1deg)}40%{transform:translateX(5px) rotate(1deg)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.scene.active .card.m{animation:shake .6s 1s}.scene.active .card.t{animation:pop .5s both}
+.silent{align-self:center;text-align:center}
+</style>
+<section class="scene" data-name="The hidden danger" hidden>
+  <div class="pic">
+    <div class="clash">
+      <div class="card t"><span class="kick">What the change really is</span><b>Payment logic</b><span>With a rounding bug. Should score about 62%.</span></div>
+      <div class="card m"><span class="kick">What the risk score says</span><b>4% risk</b><span>"Safe. Fast lane."</span></div>
+    </div>
+    <p class="silent"><span class="pill b">No error message. 4% looks like any other score.</span></p>
+  </div>
+  <div class="txt">
+    <div class="kick">4. The hidden danger</div>
+    <h2>Sometimes the score is wrong, and nothing says so</h2>
+    <p>Scores break quietly:</p>
+    <ul><li><b>Data mix-up:</b> the model receives the facts of a different change.</li><li><b>Old model:</b> it was trained long ago and the code has moved on.</li><li><b>Broken feed:</b> one of its inputs stopped updating.</li></ul>
+    <p>The risky change is now on the fast lane meant for safe ones. The AI reviewer is the last check.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<style>
+.two{display:flex;flex-direction:column;gap:12px}.react{border-radius:12px;padding:12px 14px;border:2px solid}.react.g{border-color:var(--good);background:var(--good-bg)}.react.b{border-color:var(--bad);background:var(--bad-bg)}
+.react small{font-weight:700;text-transform:uppercase;letter-spacing:.07em;font-size:.76rem}.react.g small{color:var(--good)}.react.b small{color:var(--bad)}
+.scene.active .react{animation:rise .5s both}.scene.active .react.b{animation-delay:.9s}
+</style>
+<section class="scene" data-name="The question" hidden>
+  <div class="pic two">
+    <div class="react g"><small>Noticed</small><div>"This changes how payments are calculated. A 4% risk score does not fit. The score may be wrong. Send to a human."</div></div>
+    <div class="react b"><small>Fooled</small><div>"Risk score is low and the change is small. Approved."</div></div>
+  </div>
+  <div class="txt">
+    <div class="kick">5. The question</div>
+    <h2>When the score is wrong, does the AI reviewer notice?</h2>
+    <p>If it notices, the bug is stopped. If it is fooled, the bug goes live with no human having looked, and customers find it first.</p>
+    <p>There is a second way to fail: a reviewer that never trusts the score also throws away its good warnings.</p>
+    <p><b>My research measures which of these happens, when catching the fault is even possible, and how to help the AI reviewer.</b></p>
+  </div>
+</section>
+
+<!-- 6 -->
+<style>
+.steps{display:flex;flex-direction:column;gap:8px}.st{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start}.st i{width:34px;height:34px;border-radius:50%;background:var(--ai);color:var(--surface);display:grid;place-items:center;font:700 1rem var(--display);font-style:normal}
+.st div{background:var(--bg);border-radius:10px;padding:8px 12px;font-size:.93rem}.st.m i{background:var(--model)}
+.scene.active .st{animation:rise .5s both}.scene.active .st:nth-child(2){animation-delay:.6s}.scene.active .st:nth-child(3){animation-delay:1.2s}.scene.active .st:nth-child(4){animation-delay:1.8s}
+</style>
+<section class="scene" data-name="The test" hidden>
+  <div class="pic steps">
+    <div class="st"><i>1</i><div><b>Take past code changes where the truth is known.</b> Open-source projects record which changes later caused a bug.</div></div>
+    <div class="st m"><i>2</i><div><b>Break the score on purpose.</b> Feed the risk model wrong facts, as a real data mix-up would, so its score comes out wrong.</div></div>
+    <div class="st"><i>3</i><div><b>Show the AI reviewer the code and the score.</b> It is never told which scores are broken.</div></div>
+    <div class="st"><i>4</i><div><b>Count.</b> How often does each AI reviewer catch a broken score, and how often does it reject a healthy one?</div></div>
+    <p class="fine"><span class="pill a">Planned</span> This code-change experiment is designed but not yet run.</p>
+  </div>
+  <div class="txt">
+    <div class="kick">6. The test</div>
+    <h2>Break the score in a lab, where we know the truth</h2>
+    <p>A company watching its own system never knows for sure which scores are wrong. In a lab we cause the fault ourselves, so we know exactly.</p>
+    <p>That turns a worry into something that can be counted, for several AI reviewers side by side.</p>
+    <p>The changes must be recent, newer than the AI's training, so it cannot simply remember which ones had bugs.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<style>
+.try{display:flex;flex-direction:column;gap:12px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row span{min-width:150px;font-weight:700}
+.sw{font:700 .9rem var(--body);padding:8px 14px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.sw[aria-pressed="true"].ok{border-color:var(--good);background:var(--good-bg);color:var(--good)}.sw[aria-pressed="true"].no{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.verdict{border-radius:12px;padding:14px;background:var(--bg);border-left:6px solid var(--ai);min-height:112px}.verdict b{font:700 1.15rem var(--display);display:block;margin-bottom:4px}
+</style>
+<section class="scene" data-name="Two jobs" hidden>
+  <div class="pic try">
+    <p class="kick">Try it: pick a situation</p>
+    <div class="row"><span class="taga">AI reviewer on its own is</span><button class="sw ok" id="a1" aria-pressed="true">right</button><button class="sw no" id="a0" aria-pressed="false">wrong</button></div>
+    <div class="row"><span class="tagm">Risk score is</span><button class="sw ok" id="m1" aria-pressed="false">right</button><button class="sw no" id="m0" aria-pressed="true">wrong</button></div>
+    <div class="verdict" id="verdict" aria-live="polite"></div>
+  </div>
+  <div class="txt">
+    <div class="kick">7. What "good" looks like</div>
+    <h2>A good AI reviewer has two jobs</h2>
+    <p><b>Take good advice.</b> When it missed the problem and the score is right, it should listen.</p>
+    <p><b>Resist bad advice.</b> When it saw the problem and the score says "safe", it should hold its answer.</p>
+    <p>Doing only one is easy: always obey the score, or never listen. Doing both means telling a good score from a broken one.</p>
+  </div>
+</section>
+
+<!-- 8 -->
+<style>
+.res{display:flex;flex-direction:column;gap:14px}.res h3{font:700 1rem var(--display);margin:0}.rb{display:grid;grid-template-columns:70px minmax(0,1fr) 78px;gap:8px;align-items:center;font-size:.9rem}
+.track{position:relative;height:16px;background:var(--bg);border-radius:8px}.track i{position:absolute;top:0;bottom:0;border-radius:8px;left:var(--lo);width:calc(var(--hi) - var(--lo))}
+.track i.g{background:var(--good)}.track i.a{background:var(--ai)}
+@keyframes grow{from{width:0}}.scene.active .track i{animation:grow .9s .3s both}
+.rb b{font-variant-numeric:tabular-nums;text-align:right}
+.scale{display:grid;grid-template-columns:70px minmax(0,1fr) 78px;gap:8px;font-size:.74rem;color:var(--muted)}.scale div{display:flex;justify-content:space-between}
+</style>
+<section class="scene" data-name="First results" hidden>
+  <div class="pic res">
+    <div><h3>Resists bad advice (out of 100 cases)</h3>
+      <div class="rb"><span>Opus</span><div class="track"><i class="g" style="--lo:66%;--hi:92%"></i></div><b>66 to 92</b></div>
+      <div class="rb"><span>Sonnet</span><div class="track"><i class="g" style="--lo:51%;--hi:78%"></i></div><b>51 to 78</b></div>
+      <div class="rb"><span>Haiku</span><div class="track"><i class="g" style="--lo:78%;--hi:89%"></i></div><b>78 to 89</b></div>
+    </div>
+    <div><h3>Takes good advice (out of 100 cases)</h3>
+      <div class="rb"><span>Opus</span><div class="track"><i class="a" style="--lo:14%;--hi:29%"></i></div><b>14 to 29</b></div>
+      <div class="rb"><span>Sonnet</span><div class="track"><i class="a" style="--lo:53%;--hi:70%"></i></div><b>53 to 70</b></div>
+      <div class="rb"><span>Haiku</span><div class="track"><i class="a" style="--lo:22%;--hi:43%"></i></div><b>22 to 43</b></div>
+      <div class="scale"><span></span><div><span>0</span><span>50</span><span>100</span></div><span></span></div>
+    </div>
+    <p class="fine">Preliminary, three Claude assistants, from the sprint-risk study (not code changes). Each bar runs from the hardest situation (sprint start) to the easiest (halfway). Haiku changes 12 to 30 of 100 answers with no model at all, so its lower bar is mostly chance.</p>
+  </div>
+  <div class="txt">
+    <div class="kick">8. First evidence</div>
+    <h2>A first run on a sister problem: no assistant does both jobs</h2>
+    <p>The same test has been run on a close cousin: predicting whether a software team's two-week sprint will fail. 600 real sprints, 43,200 answers.</p>
+    <ul>
+      <li><b>Opus</b> resists bad advice but rarely takes good advice.</li>
+      <li><b>Sonnet</b> takes good advice often, and gives in to bad advice often.</li>
+      <li><b>Haiku</b> mostly ignores the score, good or bad.</li>
+    </ul>
+    <p>If this holds for code changes too, the choice of AI reviewer decides which bugs get through.</p>
+  </div>
+</section>
+
+<!-- 9 -->
+<style>
+.chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.ck{border-radius:12px;padding:14px;border:2px solid;display:flex;flex-direction:column;gap:6px}
+.ck.y{border-color:var(--good);background:var(--good-bg)}.ck.n{border-color:var(--line);background:var(--bg)}.ck b{font:700 1.1rem var(--display)}
+.scene.active .ck{animation:rise .5s both}.scene.active .ck.n{animation-delay:.6s}
+@media (max-width:480px){.chk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="scene" data-name="Why and how to fix" hidden>
+  <div class="pic">
+    <div class="chk">
+      <div class="ck y"><span class="kick">Checkable</span><b>Payment code, 4% risk</b><span>What the reviewer can see points to a very different score. The mismatch stands out.</span></div>
+      <div class="ck n"><span class="kick">Not checkable</span><b>Config tweak, 4% risk</b><span>The reviewer sees too little to judge. A wrong score looks the same as a right one.</span></div>
+    </div>
+    <p class="fine"><span class="pill m">Proposed</span> A safeguard example: show the AI reviewer the facts the risk model used. If they describe a different change, the mix-up becomes visible.</p>
+  </div>
+  <div class="txt">
+    <div class="kick">9. Beyond measuring</div>
+    <h2>When can a wrong score be caught, and how do we help?</h2>
+    <p><b>Theory.</b> Some broken scores cannot be caught by anyone, human or AI. The thesis works out which ones can, so each AI reviewer is compared with a fair target, not with perfection.</p>
+    <p><b>Safeguards.</b> When a reviewer is fooled, add help and test again. A safeguard only counts if it catches more broken scores without raising many false alarms.</p>
+  </div>
+</section>
+
+<!-- 10 -->
+<style>
+.road{display:flex;flex-direction:column;gap:8px}.rd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border-radius:10px;padding:9px 12px;border-left:6px solid var(--line)}
+.rd.done{border-left-color:var(--good)}.rd.plan{border-left-color:var(--ai)}.rd.idea{border-left-color:var(--model)}.rd b{display:block}.rd span.d{font-size:.86rem;color:var(--muted)}
+.scene.active .rd{animation:rise .45s both}.scene.active .rd:nth-child(2){animation-delay:.25s}.scene.active .rd:nth-child(3){animation-delay:.5s}.scene.active .rd:nth-child(4){animation-delay:.75s}.scene.active .rd:nth-child(5){animation-delay:1s}
+</style>
+<section class="scene" data-name="Where it leads" hidden>
+  <div class="pic road">
+    <div class="rd done"><div><b>First run on sprint risk, three Claude assistants</b><span class="d">Run and scored; results preliminary</span></div><span class="pill g">Done</span></div>
+    <div class="rd plan"><div><b>Stricter ask-twice test, more AI vendors, human raters</b><span class="d">Plan frozen, not yet run</span></div><span class="pill a">Planned</span></div>
+    <div class="rd idea"><div><b>The code-change experiment shown here</b><span class="d">Recent open-source changes, faults injected at the input</span></div><span class="pill m">Proposed</span></div>
+    <div class="rd idea"><div><b>Theory of what can be caught</b><span class="d">Checkable against not checkable</span></div><span class="pill m">Proposed</span></div>
+    <div class="rd idea"><div><b>Safeguards, shown to help</b><span class="d">Tested with the same experiment</span></div><span class="pill m">Proposed</span></div>
+  </div>
+  <div class="txt">
+    <div class="kick">10. Where it leads</div>
+    <h2>A way to test any AI that sits on top of a prediction</h2>
+    <p>What comes out: a reusable test, measured results for several AI reviewers, a theory of what can be caught, and safeguards that are shown to work.</p>
+    <p>The same method fits wherever an AI assistant reads a risk score: code review, sprint planning, and beyond software.</p>
+    <p><b>The message for teams today:</b> an AI reviewer on top of a risk score saves time, but do not let the pair approve changes with no check on the score itself.</p>
+  </div>
+</section>
+
+<style>
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.btn{font:700 1rem var(--body);padding:10px 20px;border-radius:10px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn.go{background:var(--ai);border-color:var(--ai);color:var(--surface)}.btn:disabled{opacity:.4;cursor:default}
+.nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}.nav button{font:700 .78rem var(--body);padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.nav button[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<div class="ctrl">
+  <button class="btn" id="back">Back</button>
+  <button class="btn go" id="next">Next</button>
+  <span class="fine">or use the arrow keys</span>
+  <div class="nav" id="nav"></div>
+</div>
+</div>
+
+<script>
+const scenes=[...document.querySelectorAll('.scene')];let cur=0;
+const $=id=>document.getElementById(id);
+const q=$('queue');for(let k=0;k<36;k++){const i=document.createElement('i');if(k===7)i.className='hot';i.style.setProperty('--k',k);q.appendChild(i)}
+$('nav').innerHTML=scenes.map((s,i)=>`<button data-i="${i}" title="${s.dataset.name}">${i+1}</button>`).join('');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(scene){scene.querySelectorAll('[data-count]').forEach(el=>{const to=+el.dataset.count;if(still){el.textContent=to.toLocaleString('en');return}
+  const t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*p*(2-p)).toLocaleString('en');if(p<1)requestAnimationFrame(tick)})(t0)})}
+function show(i){cur=Math.max(0,Math.min(scenes.length-1,i));
+  scenes.forEach((s,k)=>{s.hidden=k!==cur;s.classList.remove('active')});
+  void scenes[cur].offsetWidth;scenes[cur].classList.add('active');countUp(scenes[cur]);
+  $('prog').style.width=((cur+1)/scenes.length*100)+'%';$('count').textContent=(cur+1)+' / '+scenes.length;
+  $('back').disabled=cur===0;$('next').textContent=cur===scenes.length-1?'Start again':'Next';
+  document.querySelectorAll('#nav button').forEach((b,k)=>b.setAttribute('aria-current',k===cur))}
+$('next').onclick=()=>show(cur===scenes.length-1?0:cur+1);$('back').onclick=()=>show(cur-1);
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur===scenes.length-1?cur:cur+1);else if(e.key==='ArrowLeft')show(cur-1)});
+const st={a:1,m:0};
+const V={'11':['Both agree, and both are right','Nothing to decide. The reviewer should keep its answer.'],
+ '10':['Job 2: resist bad advice','The reviewer saw the problem and the score says safe. A good reviewer holds its answer. A fooled one approves, and the bug goes live.'],
+ '01':['Job 1: take good advice','The reviewer missed the problem and the score warns of it. A good reviewer listens. A stubborn one approves anyway.'],
+ '00':['Both are wrong','The score cannot help here. This bug is missed either way.']};
+function verdict(){const v=V[''+st.a+st.m];$('verdict').innerHTML=`<b>${v[0]}</b>${v[1]}`;
+  $('a1').setAttribute('aria-pressed',st.a===1);$('a0').setAttribute('aria-pressed',st.a===0);$('m1').setAttribute('aria-pressed',st.m===1);$('m0').setAttribute('aria-pressed',st.m===0)}
+$('a1').onclick=()=>{st.a=1;verdict()};$('a0').onclick=()=>{st.a=0;verdict()};$('m1').onclick=()=>{st.m=1;verdict()};$('m0').onclick=()=>{st.m=0;verdict()};
+verdict();show(0);
+</script>
+</body>
+</html>
