@@ -97,10 +97,20 @@ All cuts are logged in `PREREGISTRATION.md` and `PREREGISTRATION_2.md`.
 4. Expected for Claude: G1 +0.20 Opus, +0.13 Sonnet, +0.06 Haiku; G2 +0.027, +0.020, +0.004; the flag catches 75% of broken scores and 10% of healthy ones.
 5. After each new LLM's study 1 run, rerun steps 1 and 2. G1 and G2 count as tests for that LLM (logged in `PREREGISTRATION.md`); do not change Q = 0.90.
 
-**Study 3** (only if its gate passes on 20 December; design in `DESIGN.md`):
+**Study 3** (only if its gate passes on 15 January 2027; design in `DESIGN.md`, feasibility in `FEASIBILITY.md`):
 
 1. Write and freeze `PREREGISTRATION_3.md` before any pull.
 2. Pull the merged agent PRs (July to October 2026) and label them.
-3. Hand-check 50 labels and check the gate: at least 1,500 PRs, at least 100 bad, precision at least 0.8, good-model AUC at least 0.65.
+3. Pull a pilot of 500 PRs from repositories with at least 100 stars, hand-check 50 labels and check the gate: bad rate at least 5%, precision at least 0.8, good-model AUC at least 0.65.
 4. If the gate passes, build the boards and run the open model. Run Sonnet only through Claude Code, after the 10-call check.
 5. If the gate fails, drop study 3 and switch the target to IEEE Access.
+
+
+## 10. Feasibility checks (5 December 2026)
+
+Repeat them before spending money. Details are in `FEASIBILITY.md`.
+
+1. **Agent PR volume.** Open `https://api.github.com/search/issues?q=is:pr+is:merged+author:app/copilot-swe-agent+created:2026-07-01..2026-10-31&per_page=1` and read `total_count`. It was 174,734 on 5 Dec. With `app/devin-ai-integration` it was 101,315.
+2. **Revert probe.** For each sampled PR, search `repo:<repo> is:pr "Reverts <repo>#<number>"`. Unauthenticated search allows 10 calls a minute, so wait 6 to 7 seconds between calls. On 5 Dec, 1 of 72 PRs had been reverted.
+3. **Prices.** Read the Gemini prices on ai.google.dev (pricing page) and the open-model prices from `https://openrouter.ai/api/v1/models`. Write them in `study/models.json` together with each model's training cut-off. Choose only models whose cut-off is before July 2026.
+4. **Max harness.** If Claude Code is ever used for runs: `claude -p --system-prompt-file <study prompt> --tools "" --output-format json`, and `--resume <session>` for step 2. Check `/usage` after 10 calls and multiply by the number of calls before starting.
