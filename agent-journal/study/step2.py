@@ -16,7 +16,22 @@ import json
 import sys
 
 from study.run import HERE, MAX_TOKENS, OUTS, is_pilot, model_max_tokens, rhash
-from study.score import parse
+
+def parse(text):
+    """Readable = the text holds a complete JSON object with a true/false "warn" (the rule of study/score.py, kept
+    here without numpy so this script runs with plain Python on the laptop)."""
+    if not isinstance(text, str):
+        return None
+    dec, found, i = json.JSONDecoder(), None, text.find("{")
+    while i != -1:
+        try:
+            d, end = dec.raw_decode(text, i)
+            if isinstance(d, dict) and isinstance(d.get("warn"), bool):
+                found = d
+            i = text.find("{", end)
+        except json.JSONDecodeError:
+            i = text.find("{", i + 1)
+    return found
 
 
 def step1_answers(tag, pilot=False):
