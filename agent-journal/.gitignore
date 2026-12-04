@@ -11,3 +11,4 @@ __pycache__/
 # call logs live on the laptop while runs continue; archived when all runs are done
 study/outputs/
 study/results/points_scored.csv
+agent-journal/study/results/probe_answers.csv
