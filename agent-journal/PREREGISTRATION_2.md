@@ -83,3 +83,4 @@ About 49 million input tokens per LLM at Claude's token size. Batch prices: Opus
 
 | Date | Change | Reason |
 |---|---|---|
+| 4 Dec 2026, minutes after the freeze, before any call | `study/step2.py` carries its own copy of the answer reader, so it runs with plain Python on the laptop. | No request, measure or test changed; the reader is the same rule as in `study/score.py`. |
