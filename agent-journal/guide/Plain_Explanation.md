@@ -62,3 +62,14 @@ All three answered every board (Opus, Sonnet, Haiku; about $165 in total).
 - **No sign that they remember the issues word for word.** They often guess the project of the old TAWOS issues, but they cannot continue the text.
 - **Not yet a multi-LLM result.** All three come from one company. GPT, Gemini and an open model are next.
 
+## Study 2: asking twice (planned 4 December 2026, not run yet)
+
+The first study has a gap. When the assistant goes against a wrong model, we cannot tell whether it noticed the model was wrong or simply had its own opinion all along. Study 2 closes the gap:
+
+- **Two steps.** The assistant first answers with the board alone. Then, in the same conversation, it sees the model's call and may change its answer. Now we see every change of mind directly.
+- **A control.** In one arm the assistant is only asked to look again, with no model. This shows how often it changes its answer for no reason.
+- **A middle model.** Between the good model and the useless one there is now a mediocre one, so we can see whether the assistant trusts a model more when it is better.
+- **Four wordings and a thinking check**, so the result does not hang on one phrasing or one setting.
+- **People.** Two human raters do the same two steps on 60 boards, for comparison.
+
+The four main questions: does it take good advice, does bad advice talk it out of right answers, does it trust better models more, and does it give way less when the model's call was secretly broken. For the three Claude models this is a follow-up, because we had already seen their first results. For GPT, Gemini and the open model it is a clean test.

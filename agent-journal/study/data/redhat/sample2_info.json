@@ -1,0 +1,30 @@
+{
+  "dataset": "redhat",
+  "seed": 2028,
+  "levels": {
+    "mid_start": {
+      "noise_sd": 1.4,
+      "target_auc": 0.5969239236790607,
+      "shown_auc": 0.596475415851272,
+      "threshold": 0.45632533320741964,
+      "good_check_auc": 0.6938478473581214,
+      "sample_auc": 0.5996665993129926,
+      "p_min": 0.22125916018314434,
+      "p_max": 0.7010946302781168,
+      "sample_agrees_with_good_call": 0.65,
+      "sample_call_right": 0.59
+    },
+    "mid_half": {
+      "noise_sd": 3.8,
+      "target_auc": 0.6783833419096119,
+      "shown_auc": 0.6786454211544262,
+      "threshold": 0.41466899890805403,
+      "good_check_auc": 0.8567666838192238,
+      "sample_auc": 0.7184784805011113,
+      "p_min": 0.08634110823102963,
+      "p_max": 0.8474873478513939,
+      "sample_agrees_with_good_call": 0.6733333333333333,
+      "sample_call_right": 0.6133333333333333
+    }
+  }
+}

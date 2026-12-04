@@ -1,0 +1,26 @@
+{
+  "prompt_version": "s2-v1",
+  "runs": 2,
+  "arms": [
+    "C",
+    "G_good",
+    "G_mid",
+    "G_weak",
+    "G_faulty"
+  ],
+  "sub_arms": [
+    "C",
+    "G_good",
+    "G_faulty"
+  ],
+  "step1_requests": 3600,
+  "step2_requests": 15600,
+  "requests_by_wording": {
+    "W1": 14400,
+    "W2": 1600,
+    "W3": 1600,
+    "W4": 1600
+  },
+  "sha256_step1": "2257455d9f13df86a75c9aec22336c6022783b989c9e568c771b93c108c48ed4",
+  "sha256_step2_template": "413ad814b757bccb1ea260d9a2cb3ee947fc03edae13dff8e7abb21cfc501d83"
+}

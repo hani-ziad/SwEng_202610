@@ -21,6 +21,10 @@ Red Hat issue text is not in git (not redistributed, the journal's rule): `study
 
 The data comes from the journal repository (`journal-ieee-access-2027`), which must sit next to this repository's folder or be named with `JR_REPO`.
 
+## Study 2 (two-step), frozen 4 December 2026
+
+Study 1 asks each LLM once per board. Its Claude results showed that this cannot separate "noticed the fault" from "judged the sprint itself". Study 2 asks twice in one conversation: the LLM answers with the board alone, then sees a risk model's call (or, in a control arm, is only asked to look again) and may change its answer. It adds a mid-quality model, four wordings and a thinking check. Plan and tests: `PREREGISTRATION_2.md`. Code: `study/sample2.py`, `study/build2.py`, `study/step2.py`, `study/score2.py`. Per LLM: 19,200 calls plus 1,600 for the thinking check. Nothing of study 2 has been sent to any LLM yet.
+
 ## How to run (from this folder)
 
 ```

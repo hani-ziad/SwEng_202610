@@ -62,3 +62,12 @@ Then `python -m study.explore` (exploratory, a few minutes) writes `study/result
 ## 6. Optional: comments
 
 Run `data_export/07_comments.sql` in MySQL Workbench, copy `agent_sample_comments.csv` to the journal's `data\raw\tawos_all\`. The board code does not use comments yet.
+
+## 7. Study 2: the two-step study (plan in `PREREGISTRATION_2.md`)
+
+1. Mid model: `python -m study.sample2` (needs `JR_REPO`). It refits the good model, checks that it gives the same scores as `points.csv`, adds the mid model and writes `study/data/<dataset>/points2.csv` and `sample2_info.json`.
+2. Requests: `python -m study.build2` writes `study/requests/s2_step1.jsonl.gz` (3,600 step-1 requests) and `s2_step2_template.jsonl.gz` (15,600 step-2 templates). It reuses the boards of study 1.
+3. Pilot, per LLM: `python -m study.run --model opus --set s2a --pilot`, then `python -m study.step2 --model opus --pilot`, then `python -m study.run --model opus --set s2b --pilot`, then `python -m study.score2 --pilot` (parse rates and lengths only).
+4. Full run, per LLM: `python -m study.run --model opus --set s2a --batch`; when it has finished, `python -m study.step2 --model opus` builds that LLM's step-2 requests from its own step-1 answers (`study/outputs/opus/s2_step2.jsonl.gz`); then `python -m study.run --model opus --set s2b --batch`.
+5. Thinking check: put the other thinking setting in the `opus_alt` entry of `study/models.json` (`"extra"`, and the real model id), then the same three commands with `--model opus_alt` and `--sub`.
+6. Scoring: `python -m study.score2` writes `study/results/s2_summary.csv` (every rate), `s2_hypotheses.csv` (P1 to P4 and the secondary tests with intervals) and `s2_parse.csv`. `python -m study.score2 --selftest` runs the same code on made-up answers.

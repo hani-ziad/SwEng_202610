@@ -1,5 +1,5 @@
 {
-  "note": "Exact ids marked CONFIRM must be copied from the vendor's own list (python -m study.run --list <vendor>) before running. Prices are dollars per million tokens, read from price-tracking sites on 4 Dec 2026, not from the vendors; check them and correct them here before paying. temperature null means the model does not accept one. reasoning true gives the model more output room for its hidden thinking. On 4 Dec 2026 the API refused temperature for Claude Opus 5.5 (\"temperature is deprecated for this model\"), so the Claude models run at their default sampling; run.py also drops temperature for any model that refuses it and logs that it did.",
+  "note": "Exact ids marked CONFIRM must be copied from the vendor's own list (python -m study.run --list <vendor>) before running. Prices are dollars per million tokens, read from price-tracking sites on 4 Dec 2026, not from the vendors; check them and correct them here before paying. temperature null means the model does not accept one. reasoning true gives the model more output room for its hidden thinking. On 4 Dec 2026 the API refused temperature for Claude Opus 5.5 (\"temperature is deprecated for this model\"), so the Claude models run at their default sampling; run.py also drops temperature for any model that refuses it and logs that it did. Study 2 thinking check: each entry ending in _alt is the same model with its other thinking setting (\"extra\" is merged into the request body). The setting must be confirmed with the vendor's documentation and a 10-call check, and written here, before that entry's first call; until then its id starts with CONFIRM and the runner refuses it. \"cutoff\" is the vendor's stated training cut-off, written before a model's first call (PREREGISTRATION_2.md, rule 6).",
   "models": [
     {
       "tag": "opus",
@@ -8,7 +8,8 @@
       "temperature": null,
       "reasoning": false,
       "usd_in": 4,
-      "usd_out": 20
+      "usd_out": 20,
+      "cutoff": "before 1 Jul 2026 (to confirm from the vendor page)"
     },
     {
       "tag": "sonnet",
@@ -18,7 +19,8 @@
       "reasoning": false,
       "usd_in": 2,
       "usd_out": 10,
-      "price_note": "Anthropic list price, from press reports on 4 Dec 2026; check the Console pricing page"
+      "price_note": "Anthropic list price, from press reports on 4 Dec 2026; check the Console pricing page",
+      "cutoff": "before 1 Jul 2026 (to confirm from the vendor page)"
     },
     {
       "tag": "haiku",
@@ -30,7 +32,8 @@
       "usd_out": 0.5,
       "price_note": "for prompts up to 100,000 tokens (all of ours); from press reports on 4 Dec 2026",
       "max_tokens": 4000,
-      "budget_note": "Haiku 5.5 thinks before answering: with 1,000 tokens, 2,378 of 14,400 answers were cut off (4 Dec 2026), so all Haiku requests are sent again with 4,000"
+      "budget_note": "Haiku 5.5 thinks before answering: with 1,000 tokens, 2,378 of 14,400 answers were cut off (4 Dec 2026), so all Haiku requests are sent again with 4,000",
+      "cutoff": "before 1 Jul 2026 (to confirm from the vendor page)"
     },
     {
       "tag": "gpt",
@@ -39,7 +42,8 @@
       "temperature": null,
       "reasoning": true,
       "usd_in": 2,
-      "usd_out": 10
+      "usd_out": 10,
+      "cutoff": "CONFIRM before the first call"
     },
     {
       "tag": "gemini",
@@ -48,7 +52,8 @@
       "temperature": 0,
       "reasoning": true,
       "usd_in": 2,
-      "usd_out": 12
+      "usd_out": 12,
+      "cutoff": "CONFIRM before the first call"
     },
     {
       "tag": "open",
@@ -57,7 +62,75 @@
       "temperature": 0,
       "reasoning": false,
       "usd_in": 0.3,
-      "usd_out": 1.2
+      "usd_out": 1.2,
+      "cutoff": "CONFIRM before the first call"
+    },
+    {
+      "tag": "opus_alt",
+      "vendor": "anthropic",
+      "id": "CONFIRM thinking setting, then put the id of opus here",
+      "temperature": null,
+      "reasoning": false,
+      "usd_in": 4,
+      "usd_out": 20,
+      "extra": {},
+      "sub_only": true
+    },
+    {
+      "tag": "sonnet_alt",
+      "vendor": "anthropic",
+      "id": "CONFIRM thinking setting, then put the id of sonnet here",
+      "temperature": null,
+      "reasoning": false,
+      "usd_in": 2,
+      "usd_out": 10,
+      "extra": {},
+      "sub_only": true
+    },
+    {
+      "tag": "haiku_alt",
+      "vendor": "anthropic",
+      "id": "CONFIRM thinking setting, then put the id of haiku here",
+      "temperature": null,
+      "reasoning": false,
+      "usd_in": 0.1,
+      "usd_out": 0.5,
+      "max_tokens": 4000,
+      "extra": {},
+      "sub_only": true
+    },
+    {
+      "tag": "gpt_alt",
+      "vendor": "openai",
+      "id": "CONFIRM thinking setting, then put the id of gpt here",
+      "temperature": null,
+      "reasoning": true,
+      "usd_in": 2,
+      "usd_out": 10,
+      "extra": {},
+      "sub_only": true
+    },
+    {
+      "tag": "gemini_alt",
+      "vendor": "google",
+      "id": "CONFIRM thinking setting, then put the id of gemini here",
+      "temperature": 0,
+      "reasoning": true,
+      "usd_in": 2,
+      "usd_out": 12,
+      "extra": {},
+      "sub_only": true
+    },
+    {
+      "tag": "open_alt",
+      "vendor": "openrouter",
+      "id": "CONFIRM thinking setting, then put the id of open here",
+      "temperature": 0,
+      "reasoning": false,
+      "usd_in": 0.3,
+      "usd_out": 1.2,
+      "extra": {},
+      "sub_only": true
     }
   ]
 }

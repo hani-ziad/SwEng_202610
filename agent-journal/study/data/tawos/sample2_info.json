@@ -1,0 +1,30 @@
+{
+  "dataset": "tawos",
+  "seed": 2028,
+  "levels": {
+    "mid_start": {
+      "noise_sd": 2.05,
+      "target_auc": 0.6100198412698413,
+      "shown_auc": 0.6104136904761905,
+      "threshold": 0.5462822404795865,
+      "good_check_auc": 0.7200396825396826,
+      "sample_auc": 0.5826813655761024,
+      "p_min": 0.19711236851064343,
+      "p_max": 0.7930957182311604,
+      "sample_agrees_with_good_call": 0.72,
+      "sample_call_right": 0.5533333333333333
+    },
+    "mid_half": {
+      "noise_sd": 4.9,
+      "target_auc": 0.6753694065324933,
+      "shown_auc": 0.6754574678934563,
+      "threshold": 0.5010101199399392,
+      "good_check_auc": 0.8507388130649867,
+      "sample_auc": 0.6663851351351351,
+      "p_min": 0.1501578619271407,
+      "p_max": 0.865664836035108,
+      "sample_agrees_with_good_call": 0.6766666666666666,
+      "sample_call_right": 0.61
+    }
+  }
+}

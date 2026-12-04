@@ -12,3 +12,5 @@ __pycache__/
 study/outputs/
 study/results/points_scored.csv
 study/results/probe_answers.csv
+study/requests/s2_step1.jsonl.gz
+study/requests/s2_step2_template.jsonl.gz

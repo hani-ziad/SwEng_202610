@@ -13,6 +13,9 @@ Models are listed in study/models.json (tag, vendor, exact model id, temperature
     python -m study.run --model opus                     the full grid for that model (10,800 calls)
     python -m study.run --model opus --set probe         the memory probe (200 calls)
     python -m study.run --model opus --set variant       the prompt-wording check (800 calls)
+    python -m study.run --model opus --set s2a --batch   study 2, step 1 (3,600 calls); then python -m study.step2 --model opus
+    python -m study.run --model opus --set s2b --batch   study 2, step 2 (15,600 calls, each continues the LLM's own step-1 answer)
+    python -m study.run --model opus_alt --set s2a --sub --batch   thinking check (then step2 and --set s2b --sub)
     python -m study.run --model sonnet --batch --key-env FRIEND_ANTHROPIC_KEY   use a key from another account
     python -m study.run --model opus --max-usd 40        stop when the estimated spend passes 40 dollars
     python -m study.run --model opus --batch --max-usd 95   Claude batch mode: half price, answers within 24 hours;
@@ -41,7 +44,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SETS = {"main": (HERE / "requests" / "requests.jsonl.gz", "calls.jsonl"),
         "probe": (HERE / "requests" / "probe.jsonl.gz", "probe_calls.jsonl"),
-        "variant": (HERE / "requests" / "variant.jsonl.gz", "variant_calls.jsonl")}
+        "variant": (HERE / "requests" / "variant.jsonl.gz", "variant_calls.jsonl"),
+        # study 2 (two-step): s2a = step 1, the same for every LLM; s2b = step 2, built per LLM by study/step2.py
+        "s2a": (HERE / "requests" / "s2_step1.jsonl.gz", "s2_step1_calls.jsonl"),
+        "s2b": (None, "s2_step2_calls.jsonl")}
 OUTS = HERE / "outputs"
 MAX_TOKENS = 1000  # raised from 500 after the pilot, where 31 of 160 Opus answers were cut off
 PILOT_BOARDS = 20  # per dataset
@@ -67,7 +73,16 @@ def model_max_tokens(tag):
 def rhash(r):
     """Fingerprint of the exact text sent; an answer counts only for the request text it was given."""
     import hashlib
-    return hashlib.sha1((r["system"] + "\n" + r["user"]).encode("utf-8")).hexdigest()[:12]
+    return hashlib.sha1((r["system"] + "\n" + "\n".join(x["content"] for x in msgs(r))).encode("utf-8")).hexdigest()[:12]
+
+
+def msgs(r):
+    """The conversation of one request: one user message, or (study 2, step 2) user, the LLM's own answer, user."""
+    return r.get("messages") or [{"role": "user", "content": r["user"]}]
+
+
+def chars(r):
+    return len(r["system"]) + sum(len(x["content"]) for x in msgs(r))
 
 
 KEY_ENV = {}  # vendor -> environment variable name given with --key-env (a key from another account)
@@ -92,11 +107,12 @@ def get(url, headers):
         return json.loads(r.read().decode())
 
 
-def call(m, system, user):
-    """One request. Returns (text, model id reported, input tokens, output tokens)."""
-    v, mid, temp = m["vendor"], m["id"], m.get("temperature")
+def call(m, system, messages):
+    """One request. Returns (text, model id reported, input tokens, output tokens). "extra" in models.json is merged
+    into the request body (for example a thinking setting); it is logged with every call."""
+    v, mid, temp, extra = m["vendor"], m["id"], m.get("temperature"), m.get("extra") or {}
     if v == "anthropic":
-        body = {"model": mid, "max_tokens": m.get("max_tokens", MAX_TOKENS), "system": system, "messages": [{"role": "user", "content": user}]}
+        body = {"model": mid, "max_tokens": m.get("max_tokens", MAX_TOKENS), "system": system, "messages": messages, **extra}
         if temp is not None:
             body["temperature"] = temp
         r = post("https://api.anthropic.com/v1/messages", {"x-api-key": key(v), "anthropic-version": "2023-06-01"}, body)
@@ -104,16 +120,17 @@ def call(m, system, user):
         return text, r.get("model"), r["usage"]["input_tokens"], r["usage"]["output_tokens"]
     if v in ("openai", "openrouter"):
         url = "https://api.openai.com/v1/chat/completions" if v == "openai" else "https://openrouter.ai/api/v1/chat/completions"
-        body = {"model": mid, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
-                "max_completion_tokens" if v == "openai" else "max_tokens": MAX_TOKENS * (8 if m.get("reasoning") else 1)}
+        body = {"model": mid, "messages": [{"role": "system", "content": system}, *messages],
+                "max_completion_tokens" if v == "openai" else "max_tokens": MAX_TOKENS * (8 if m.get("reasoning") else 1), **extra}
         if temp is not None:
             body["temperature"] = temp
         r = post(url, {"authorization": f"Bearer {key(v)}"}, body)
         u = r.get("usage", {})
         return r["choices"][0]["message"].get("content") or "", r.get("model"), u.get("prompt_tokens"), u.get("completion_tokens")
     if v == "google":
-        body = {"systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": user}]}],
-                "generationConfig": {"maxOutputTokens": MAX_TOKENS * (8 if m.get("reasoning") else 1)}}
+        body = {"systemInstruction": {"parts": [{"text": system}]},
+                "contents": [{"role": "model" if x["role"] == "assistant" else "user", "parts": [{"text": x["content"]}]} for x in messages],
+                "generationConfig": {"maxOutputTokens": MAX_TOKENS * (8 if m.get("reasoning") else 1), **extra}}
         if temp is not None:
             body["generationConfig"]["temperature"] = temp
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{mid}:generateContent"
@@ -163,7 +180,7 @@ def run_batch(a, m, todo, log, spent):
     send = [r for r in todo if r["request_id"] not in pending_ids]
     if send:
         rate_in, rate_out = m["usd_in"] * BATCH_DISCOUNT, m["usd_out"] * BATCH_DISCOUNT
-        cost = lambda r: ((len(r["system"]) + len(r["user"])) / CHARS_PER_TOKEN * rate_in + EST_OUT_TOKENS * rate_out) / 1e6
+        cost = lambda r: (chars(r) / CHARS_PER_TOKEN * rate_in + EST_OUT_TOKENS * rate_out) / 1e6
         if a.max_usd is not None:
             room, keep = a.max_usd - spent - sum(b["est_usd"] for b in state if b["status"] != "ended"), []
             for r in send:  # requests are ordered run 1, then run 2, then run 3, so a cut keeps whole runs first
@@ -177,7 +194,7 @@ def run_batch(a, m, todo, log, spent):
             part = send[i:i + BATCH_CHUNK]
             body = {"requests": [{"custom_id": r["request_id"], "params": {
                 "model": m["id"], "max_tokens": m.get("max_tokens", MAX_TOKENS), "system": r["system"],
-                "messages": [{"role": "user", "content": r["user"]}],
+                "messages": msgs(r), **(m.get("extra") or {}),
                 **({"temperature": m["temperature"]} if m.get("temperature") is not None else {})}} for r in part]}
             res = post(API, _hdr(), body, timeout=600)
             state.append({"id": res["id"], "status": res.get("processing_status", "in_progress"),
@@ -205,7 +222,7 @@ def run_batch(a, m, todo, log, spent):
                         x = json.loads(line)
                         rec = {"request_id": x["custom_id"], "req_hash": b.get("req_hash", {}).get(x["custom_id"]), "pilot": b.get("pilot", False),
                                "max_tokens": b.get("max_tokens", MAX_TOKENS),
-                               "model_tag": a.model, "model_requested": m["id"], "time": b["submitted"], "batch": b["id"]}
+                               "model_tag": a.model, "model_requested": m["id"], "extra": m.get("extra"), "time": b["submitted"], "batch": b["id"]}
                         res = x["result"]
                         if res["type"] == "succeeded":
                             msg = res["message"]; u = msg["usage"]
@@ -232,6 +249,8 @@ def main():
     ap.add_argument("--model"); ap.add_argument("--list"); ap.add_argument("--pilot", action="store_true")
     ap.add_argument("--max-usd", type=float, default=None); ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--set", choices=sorted(SETS), default="main")
+    ap.add_argument("--sub", action="store_true", help="study 2 thinking check: only wording W1, run 1, the 100 sprints "
+                                                       "per dataset of the wording check, arms C, G_good, G_faulty")
     ap.add_argument("--batch", action="store_true", help="Claude only: half price, answers within 24 hours")
     ap.add_argument("--key-env", help="read the API key from this environment variable instead, e.g. a key made in "
                                       "a friend's account that you were added to")
@@ -247,7 +266,22 @@ def main():
     if "CONFIRM" in m["id"]:
         sys.exit(f"Set the exact model id for {a.model} in study/models.json first (python -m study.run --list {m['vendor']}).")
     req_file, log_name = SETS[a.set]
+    if a.set == "s2b":
+        req_file = OUTS / a.model / ("s2_step2_pilot.jsonl.gz" if a.pilot else "s2_step2.jsonl.gz")
+        if not req_file.exists():
+            sys.exit(f"Build the step-2 requests first: python -m study.step2 --model {a.model}" + (" --pilot" if a.pilot else ""))
     reqs = [json.loads(l) for l in gzip.open(req_file, "rt", encoding="utf-8")]
+    if m.get("sub_only") and not a.sub and a.set in ("s2a", "s2b"):
+        sys.exit(f"{a.model} is a thinking-check entry: run it with --sub.")
+    if a.sub:
+        reqs = [r for r in reqs if r.get("sub") and r.get("wording") == "W1" and r["run"] == 1
+                and r["arm"] in ("A1", "C", "G_good", "G_faulty")]
+    if a.pilot and a.set in ("s2a", "s2b"):
+        keep = set()
+        for ds in sorted({r["dataset"] for r in reqs}):
+            boards = sorted({r["board_id"] for r in reqs if r["dataset"] == ds})
+            keep |= set(random.Random(PILOT_SEED).sample(boards, PILOT_BOARDS))
+        reqs = [r for r in reqs if r["run"] == 1 and r["wording"] == "W1" and r["board_id"] in keep]
     if a.pilot and a.set == "main":
         keep = set()
         for ds in sorted({r["dataset"] for r in reqs}):
@@ -278,12 +312,12 @@ def main():
         if state["stop"]:
             return
         rec = {"request_id": r["request_id"], "req_hash": rhash(r), "pilot": a.pilot, "max_tokens": m.get("max_tokens", MAX_TOKENS),
-               "model_tag": a.model, "model_requested": m["id"],
+               "model_tag": a.model, "model_requested": m["id"], "extra": m.get("extra"),
                "time": datetime.now(timezone.utc).isoformat()}
         t0 = time.time()
         for attempt in range(6):
             try:
-                text, reported, tin, tout = call(m, r["system"], r["user"])
+                text, reported, tin, tout = call(m, r["system"], msgs(r))
                 usd = ((tin or 0) * m["usd_in"] + (tout or 0) * m["usd_out"]) / 1e6
                 rec.update(model_reported=reported, seconds=round(time.time() - t0, 2), tokens_in=tin, tokens_out=tout,
                            usd=round(usd, 6), text=text, error=None, attempts=attempt + 1)
