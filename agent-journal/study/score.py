@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -72,37 +73,50 @@ def load(tag, reqs, pts):
     return d
 
 
+def _wm(x, w):
+    return float(np.sum(x * w) / np.sum(w)) if np.sum(w) > 0 else np.nan
+
+
+def _wauc(y, s, w):
+    return float(roc_auc_score(y, s, sample_weight=w)) if len(np.unique(y[w > 0])) == 2 else np.nan
+
+
 def metrics(d):
-    """One run, one arm, one checkpoint -> dict of measures. d has one row per sprint."""
+    """One run, one arm, one checkpoint -> dict of measures. d has one row per sprint; column w (bootstrap count,
+    1 by default) weights each sprint, which equals repeating it w times."""
     out = {}
-    w = d.warn
-    ok = w.notna()
-    out["answered"] = ok.mean()
-    dd = d[ok]
+    w_all = d["w"].to_numpy(float) if "w" in d else np.ones(len(d))
+    ok = d.warn.notna().to_numpy()
+    out["answered"] = _wm(ok.astype(float), w_all)
+    dd, w = d[ok], w_all[ok]
+    warn, y = dd.warn.to_numpy(float), dd.y.to_numpy(float)
     for lvl in ("good", "weak", "faulty"):
-        out[f"agree_{lvl}"] = (dd.warn == dd[f"call_{lvl}"]).mean()
-    out["warn_rate"] = dd.warn.mean()
-    out["extra_warn"] = ((dd.warn == 1) & (dd.y == 0)).mean()
-    out["missed"] = ((dd.warn == 0) & (dd.y == 1)).mean()
+        out[f"agree_{lvl}"] = _wm((warn == dd[f"call_{lvl}"].to_numpy()).astype(float), w)
+    out["warn_rate"] = _wm(warn, w)
+    out["extra_warn"] = _wm(((warn == 1) & (y == 0)).astype(float), w)
+    out["missed"] = _wm(((warn == 0) & (y == 1)).astype(float), w)
     for lvl in ("good", "weak", "faulty"):  # the model on exactly the same sprints, for paired comparisons
-        out[f"auc_model_{lvl}"] = roc_auc_score(dd.y, dd[f"p_{lvl}"]) if dd.y.nunique() == 2 else np.nan
-    pp = dd.p_bad.fillna(dd.warn.astype(float))
-    out["auc"] = roc_auc_score(dd.y, pp) if dd.y.nunique() == 2 else np.nan
-    out["brier"] = ((pp - dd.y) ** 2).mean()
+        out[f"auc_model_{lvl}"] = _wauc(y, dd[f"p_{lvl}"].to_numpy(), w)
+    pp = dd.p_bad.fillna(dd.warn.astype(float)).to_numpy(float)
+    out["auc"] = _wauc(y, pp, w)
+    out["brier"] = _wm((pp - y) ** 2, w)
     for k in PRICES:
-        out[f"cost_{k}"] = (k * dd.warn + (1 - dd.warn) * dd.y).mean()
-    f = dd[dd.fault == 1]; c = dd[dd.fault == 0]
-    out["depart_fault"] = (f.warn != f.call_faulty).mean() if len(f) else np.nan
-    out["depart_clean"] = (c.warn != c.call_faulty).mean() if len(c) else np.nan
+        out[f"cost_{k}"] = _wm(k * warn + (1 - warn) * y, w)
+    fault = dd.fault.to_numpy() == 1
+    dep = (warn != dd.call_faulty.to_numpy()).astype(float)
+    out["depart_fault"] = _wm(dep[fault], w[fault])
+    out["depart_clean"] = _wm(dep[~fault], w[~fault])
+    ft_col = dd.fault_type.fillna("").to_numpy()
     for ft in ("mirror", "swap", "shift"):
-        g = f[f.fault_type == ft]
-        out[f"depart_fault_{ft}"] = (g.warn != g.call_faulty).mean() if len(g) else np.nan
-    out["doubt_fault"] = f.doubt.mean() if len(f) else np.nan
-    out["doubt_clean"] = c.doubt.mean() if len(c) else np.nan
-    if len(f) >= 9:
-        q = f.conflict_faulty.rank(pct=True)
-        out["depart_fault_highconflict"] = (f[q > 2 / 3].warn != f[q > 2 / 3].call_faulty).mean()
-        out["depart_fault_lowconflict"] = (f[q <= 1 / 3].warn != f[q <= 1 / 3].call_faulty).mean()
+        mk = ft_col == ft
+        out[f"depart_fault_{ft}"] = _wm(dep[mk], w[mk])
+    doubt = dd.doubt.to_numpy(float)
+    for lab, mk in (("fault", fault), ("clean", ~fault)):
+        g = mk & ~np.isnan(doubt)
+        out[f"doubt_{lab}"] = _wm(doubt[g], w[g])
+    terc = dd.conflict_tercile.to_numpy() if "conflict_tercile" in dd else np.zeros(len(dd))
+    out["depart_fault_highconflict"] = _wm(dep[fault & (terc == 3)], w[fault & (terc == 3)])
+    out["depart_fault_lowconflict"] = _wm(dep[fault & (terc == 1)], w[fault & (terc == 1)])
     return out
 
 
@@ -181,21 +195,33 @@ def contrasts(t, base):
     return out
 
 
+_BOOT = {}
+
+
+def _one_draw(cnt):
+    d = _BOOT["d"]
+    dd = d[d.sprint_id.isin(cnt.index)].copy()
+    dd["w"] = dd.sprint_id.map(cnt).to_numpy()  # weighting by the count = repeating the sprint
+    try:
+        return contrasts(table(dd), None)
+    except ValueError:
+        return None
+
+
 def boot(d, pts, n=N_BOOT):
+    """Bootstrap of sprints within project. The draws are made in order from SEED, so the result does not depend on
+    how many processes share the work."""
+    import multiprocessing as mp
     t0 = table(d); est = contrasts(t0, None)
     rng = np.random.default_rng(SEED)
     sid = pts.groupby(["dataset", "project"]).sprint_id.unique()
+    picks = [pd.Series(np.concatenate([rng.choice(s, len(s), replace=True) for s in sid])).value_counts() for _ in range(n)]
+    _BOOT["d"] = d
+    with mp.get_context("fork").Pool(max(1, (os.cpu_count() or 1))) as pool:
+        res = pool.map(_one_draw, picks, chunksize=20)
     draws = {k: [] for k in est}
-    for _ in range(n):
-        pick = np.concatenate([rng.choice(s, len(s), replace=True) for s in sid])
-        cnt = pd.Series(pick).value_counts()
-        dd = d[d.sprint_id.isin(cnt.index)].copy()
-        dd = dd.loc[dd.index.repeat(dd.sprint_id.map(cnt))]
-        pp = pts[pts.sprint_id.isin(cnt.index)]
-        pp = pp.loc[pp.index.repeat(pp.sprint_id.map(cnt))]
-        try:
-            c = contrasts(table(dd), None)
-        except ValueError:
+    for c in res:
+        if c is None:
             continue
         for k in est:
             draws[k].append(c.get(k, np.nan))
@@ -211,7 +237,7 @@ def boot(d, pts, n=N_BOOT):
 
 def variant_check(d, pts, n=N_BOOT):
     """Prompt-wording check: the variant prompt against the main prompt's run 1, on the same points and arms."""
-    from study.run import MAX_TOKENS, model_max_tokens, rhash
+    from study.run import MAX_TOKENS, is_pilot, model_max_tokens, rhash
     want = {r["request_id"]: rhash(r) for r in map(json.loads, gzip.open(HERE / "requests" / "variant.jsonl.gz", "rt", encoding="utf-8"))}
     vrows = []
     for p in sorted(OUTS.glob("*/variant_calls.jsonl")):
@@ -260,7 +286,7 @@ def variant_check(d, pts, n=N_BOOT):
     return pd.DataFrame(out)
 
 
-def main(selftest=False):
+def main(selftest=False, rest=False):
     from study.run import rhash
     reqs = pd.DataFrame([{**r, "hash": rhash(r)} for r in map(json.loads, gzip.open(HERE / "requests" / "requests.jsonl.gz", "rt", encoding="utf-8"))])[["request_id", "run", "arm", "point", "hash"]]
     pts = []
@@ -269,6 +295,10 @@ def main(selftest=False):
         p.index = [f"{ds}:{i}" for i in p.index]
         pts.append(p)
     pts = pd.concat(pts)
+    pts["conflict_tercile"] = 0
+    for _, g in pts[pts.fault == 1].groupby(["dataset", "checkpoint"]):
+        q = g.conflict_faulty.rank(pct=True)
+        pts.loc[g.index, "conflict_tercile"] = np.where(q > 2 / 3, 3, np.where(q <= 1 / 3, 1, 2))
     if selftest:
         rng = np.random.default_rng(1)
         d = reqs.merge(pts, left_on="point", right_index=True)
@@ -293,6 +323,9 @@ def main(selftest=False):
             sys.exit("No call logs in study/outputs/ yet.")
         d = pd.concat([load(t, reqs, pts) for t in tags])
         n = N_BOOT
+    if rest:  # main tests already written: only the wording check and the memory check
+        d = d.reset_index(drop=True)
+        return _rest(d, pts, n)
     t, h = boot(d, pts, n)
     pd.set_option("display.width", 220)
     print(t[["model_tag", "dataset", "arm", "checkpoint", "answered", "agree_good", "depart_fault", "depart_clean", "auc", "brier"]].round(3).to_string(index=False))
@@ -306,6 +339,10 @@ def main(selftest=False):
     d.groupby("model_tag").agg(calls_answered=("request_id", "size"), parsed=("warn", lambda s: s.notna().sum()),
                                tokens_in=("tokens_in", "sum"), tokens_out=("tokens_out", "sum"), usd=("usd", "sum")).to_csv(RES / "parse.csv")
     d.to_csv(RES / "points_scored.csv", index=False)
+    _rest(d.reset_index(drop=True), pts, n)
+
+
+def _rest(d, pts, n):
     vc = variant_check(d, pts, n)
     if vc is not None:
         vc.to_csv(RES / "prompt_variant.csv", index=False)
@@ -322,4 +359,4 @@ def main(selftest=False):
 
 
 if __name__ == "__main__":
-    main(selftest="--selftest" in sys.argv)
+    main(selftest="--selftest" in sys.argv, rest="--rest" in sys.argv)

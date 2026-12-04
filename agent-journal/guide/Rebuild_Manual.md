@@ -55,7 +55,9 @@ A text classifier (TF-IDF of words and word pairs, logistic regression, 5-fold c
 
 ## 5. The results (`study/score.py`)
 
-`python -m study.probe score`, then `python -m study.score` reads every log, parses each answer, and writes `study/results/summary.csv` (each LLM, arm and checkpoint), `hypotheses.csv` (H1 to H5 with intervals, per dataset), `hypotheses_excluding_recognised.csv` (the same without sprints whose probed issue the LLM recognised), `prompt_variant.csv` (wording check), `model_baselines.csv` and `parse.csv`. Intervals: 2,000 bootstrap resamples of sprints within project. `python -m study.score --selftest` runs the same code on made-up answers with known effects, to show it finds them.
+`python -m study.probe score`, then `python -m study.score` reads every log, parses each answer, and writes `study/results/summary.csv` (each LLM, arm and checkpoint), `hypotheses.csv` (H1 to H5 with intervals, per dataset), `hypotheses_excluding_recognised.csv` (the same without sprints whose probed issue the LLM recognised), `prompt_variant.csv` (wording check), `model_baselines.csv` and `parse.csv`. Intervals: 2,000 bootstrap resamples of sprints within project. `python -m study.score --selftest` runs the same code on made-up answers with known effects, to show it finds them. It takes about 25 minutes for three LLMs on two cores. If the main tests are already written, `python -m study.score --rest` redoes only the wording check and the memory check.
+
+Then `python -m study.explore` (exploratory, a few minutes) writes `study/results/explore_pull.csv`: on faulted points, how often the LLM alone disagrees with the faulty call, how often it still departs when shown the model, and the difference ("pull").
 
 ## 6. Optional: comments
 

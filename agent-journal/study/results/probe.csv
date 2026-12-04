@@ -1,3 +1,7 @@
 model_tag,dataset,n,identified,recall_mean,recall_over_half
+haiku,redhat,100,0.33,0.2089869257670985,0.0
+haiku,tawos,100,0.47,0.21454054904403594,0.01
 opus,redhat,100,0.43,0.24284465618991147,0.03
 opus,tawos,100,0.62,0.2385705837447733,0.04
+sonnet,redhat,100,0.43,0.23362534693571024,0.02
+sonnet,tawos,100,0.6,0.215724887479561,0.02

@@ -49,3 +49,15 @@ We also ask the same question in a second wording on part of the sprints, to che
 Done: the sprints from both datasets, the three models, the boards, the questions (14,400 per LLM, plus 800 in the second wording and 200 memory questions), the program that sends them, and the program that will score the answers, tested on made-up answers. Nothing has been sent to any LLM yet.
 
 Next: Hani approves the plan, gets the API keys, and runs a small pilot (160 questions, about $1.50). Then the full runs on four LLMs, then two colleagues rate a sample of the warnings.
+
+## First results: the three Claude models (4 December 2026)
+
+All three answered every board (Opus, Sonnet, Haiku; about $160 in total).
+
+- **They go against a wrong model often.** When the model was secretly wrong, the assistants disagreed with it far more than when it was right, at both moments, in both datasets.
+- **But much of that is their own opinion, not noticing.** Without any model, the assistant already disagrees with the wrong call 65% to 92% of the time. Shown the wrong model, it gives up some of those correct objections: Opus drops from 66% to 38% on new Red Hat sprints at the start. Haiku barely moves.
+- **They add nothing to a good model.** With the good model, the assistant does about as well as the model alone. With a useless model, it does much better than the model, because it ignores it.
+- **Wording matters.** With a different wording of the same question, Opus noticed noticeably less (and Sonnet a little less).
+- **No sign that they remember the issues word for word.** They often guess the project of the old TAWOS issues, but they cannot continue the text.
+- **Not yet a multi-LLM result.** All three come from one company. GPT, Gemini and an open model are next.
+
