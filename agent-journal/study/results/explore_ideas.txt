@@ -1,0 +1,37 @@
+                         L  model  inprompt  outside  outside_logit
+haiku  redhat half   0.836  0.860     0.858    0.865          0.865
+              start  0.641  0.708     0.665    0.689          0.688
+       tawos  half   0.863  0.873     0.882    0.876          0.877
+              start  0.688  0.701     0.702    0.703          0.705
+opus   redhat half   0.844  0.860     0.869    0.868          0.866
+              start  0.634  0.708     0.675    0.694          0.694
+       tawos  half   0.884  0.873     0.887    0.884          0.885
+              start  0.690  0.701     0.704    0.705          0.705
+sonnet redhat half   0.800  0.860     0.862    0.856          0.856
+              start  0.648  0.708     0.704    0.702          0.702
+       tawos  half   0.854  0.873     0.876    0.875          0.876
+              start  0.664  0.701     0.697    0.695          0.695
+premium                      +0.037 [-0.014, +0.082]
+premium_start                +0.047 [-0.027, +0.118]
+outside-inprompt haiku       +0.007 [-0.003, +0.017]
+outside-model haiku          -0.002 [-0.016, +0.013]
+inprompt-model haiku         -0.009 [-0.028, +0.012]
+inprompt-L haiku             +0.019 [+0.011, +0.029]
+outside-inprompt opus        +0.004 [-0.003, +0.011]
+outside-model opus           +0.002 [-0.010, +0.015]
+inprompt-model opus          -0.002 [-0.018, +0.015]
+inprompt-L opus              +0.021 [+0.010, +0.031]
+outside-inprompt sonnet      -0.002 [-0.011, +0.006]
+outside-model sonnet         -0.003 [-0.015, +0.010]
+inprompt-model sonnet        -0.001 [-0.012, +0.011]
+inprompt-L sonnet            +0.043 [+0.023, +0.063]
+--- detectability (G_faulty arm)
+haiku LLM doubt TPR 0.810 FPR 0.318 | residual detector AUC 0.876, TPR at same FPR 0.865 | departure TPR 0.760 FPR 0.192
+    half doubt TPR 0.847 FPR 0.223 | residual AUC 0.914 TPR@FPR 0.910
+    start doubt TPR 0.773 FPR 0.413 | residual AUC 0.844 TPR@FPR 0.880
+opus LLM doubt TPR 0.607 FPR 0.179 | residual detector AUC 0.876, TPR at same FPR 0.805 | departure TPR 0.586 FPR 0.182
+    half doubt TPR 0.735 FPR 0.114 | residual AUC 0.914 TPR@FPR 0.840
+    start doubt TPR 0.478 FPR 0.243 | residual AUC 0.844 TPR@FPR 0.790
+sonnet LLM doubt TPR 0.630 FPR 0.107 | residual detector AUC 0.876, TPR at same FPR 0.756 | departure TPR 0.605 FPR 0.120
+    half doubt TPR 0.715 FPR 0.056 | residual AUC 0.914 TPR@FPR 0.716
+    start doubt TPR 0.544 FPR 0.158 | residual AUC 0.844 TPR@FPR 0.715
