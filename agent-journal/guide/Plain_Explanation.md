@@ -76,7 +76,7 @@ The four main questions: does it take good advice, does bad advice talk it out o
 
 ## Where this fits in the thesis (5 December 2026)
 
-This study is now the thesis pilot. The thesis asks whether an AI agent can be trusted to approve code that other AI agents wrote. Three journal papers follow:
+This study is now the pilot of the thesis workstream "Who Checks the AI Approver? Measuring and Bounding the Errors of AI Code Approval for Agent-Written Changes" (folder `who-checks-the-ai-approver`). The thesis asks whether an AI agent can be trusted to approve code that other AI agents wrote. Three journal papers follow:
 
 - **Time:** a live test on new code changes, so the AI cannot have seen the answers.
 - **Selection:** fixing the problem that outcomes are known only for code humans accepted.
