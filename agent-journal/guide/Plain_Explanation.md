@@ -73,3 +73,13 @@ The first study has a gap. When the assistant goes against a wrong model, we can
 - **People.** Two human raters do the same two steps on 60 boards, for comparison.
 
 The four main questions: does it take good advice, does bad advice talk it out of right answers, does it trust better models more, and does it give way less when the model's call was secretly broken. For the three Claude models this is a follow-up, because we had already seen their first results. For GPT, Gemini and the open model it is a clean test.
+
+## Where this fits in the thesis (5 December 2026)
+
+This study is now the thesis pilot. The thesis asks whether an AI agent can be trusted to approve code that other AI agents wrote. Three journal papers follow:
+
+- **Time:** a live test on new code changes, so the AI cannot have seen the answers.
+- **Selection:** fixing the problem that outcomes are known only for code humans accepted.
+- **Guarantee:** an approval rule that keeps wrong approvals under a set limit.
+
+The sprint study answers the first question those papers build on: does showing a risk score to an AI help or hurt its decision? The full plan and literature review are at https://claude.ai/artifact/D1AEB4rb1fZHamXjWbVumV.

@@ -71,3 +71,7 @@ Run `data_export/07_comments.sql` in MySQL Workbench, copy `agent_sample_comment
 4. Full run, per LLM: `python -m study.run --model opus --set s2a --batch`; when it has finished, `python -m study.step2 --model opus` builds that LLM's step-2 requests from its own step-1 answers (`study/outputs/opus/s2_step2.jsonl.gz`); then `python -m study.run --model opus --set s2b --batch`.
 5. Thinking check: put the other thinking setting in the `opus_alt` entry of `study/models.json` (`"extra"`, and the real model id), then the same three commands with `--model opus_alt` and `--sub`.
 6. Scoring: `python -m study.score2` writes `study/results/s2_summary.csv` (every rate), `s2_hypotheses.csv` (P1 to P4 and the secondary tests with intervals) and `s2_parse.csv`. `python -m study.score2 --selftest` runs the same code on made-up answers.
+
+## Thesis context (5 December 2026)
+
+Nothing to rebuild changed. This study became the pilot of the restructured thesis (time, selection, guarantee). The search steps for that plan are in the project guide `claude/phd-proposal-v3/guide/HOW_TO_REDO.md`, section 6.
