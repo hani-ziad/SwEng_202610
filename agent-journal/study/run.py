@@ -13,6 +13,7 @@ Models are listed in study/models.json (tag, vendor, exact model id, temperature
     python -m study.run --model opus                     the full grid for that model (10,800 calls)
     python -m study.run --model opus --set probe         the memory probe (200 calls)
     python -m study.run --model opus --set variant       the prompt-wording check (800 calls)
+    python -m study.run --model sonnet --batch --key-env FRIEND_ANTHROPIC_KEY   use a key from another account
     python -m study.run --model opus --max-usd 40        stop when the estimated spend passes 40 dollars
     python -m study.run --model opus --batch --max-usd 95   Claude batch mode: half price, answers within 24 hours;
                                                          rerun the same command to keep waiting or to send the rest
@@ -61,10 +62,14 @@ def rhash(r):
     return hashlib.sha1((r["system"] + "\n" + r["user"]).encode("utf-8")).hexdigest()[:12]
 
 
+KEY_ENV = {}  # vendor -> environment variable name given with --key-env (a key from another account)
+
+
 def key(vendor):
-    k = os.environ.get(KEYS[vendor])
+    name = KEY_ENV.get(vendor, KEYS[vendor])
+    k = os.environ.get(name)
     if not k:
-        sys.exit(f"Set {KEYS[vendor]} first (see agent-journal/README.md, step 4).")
+        sys.exit(f"Set {name} first (see agent-journal/README.md, step 4).")
     return k
 
 
@@ -217,6 +222,8 @@ def main():
     ap.add_argument("--max-usd", type=float, default=None); ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--set", choices=sorted(SETS), default="main")
     ap.add_argument("--batch", action="store_true", help="Claude only: half price, answers within 24 hours")
+    ap.add_argument("--key-env", help="read the API key from this environment variable instead, e.g. a key made in "
+                                      "a friend's account that you were added to")
     a = ap.parse_args()
     if a.list:
         return list_models(a.list)
@@ -224,6 +231,8 @@ def main():
     if a.model not in models:
         sys.exit(f"--model must be one of {sorted(models)}")
     m = models[a.model]
+    if a.key_env:
+        KEY_ENV[m["vendor"]] = a.key_env
     if "CONFIRM" in m["id"]:
         sys.exit(f"Set the exact model id for {a.model} in study/models.json first (python -m study.run --list {m['vendor']}).")
     req_file, log_name = SETS[a.set]
