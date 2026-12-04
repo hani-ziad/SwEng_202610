@@ -28,7 +28,9 @@
       "reasoning": false,
       "usd_in": 0.1,
       "usd_out": 0.5,
-      "price_note": "for prompts up to 100,000 tokens (all of ours); from press reports on 4 Dec 2026"
+      "price_note": "for prompts up to 100,000 tokens (all of ours); from press reports on 4 Dec 2026",
+      "max_tokens": 4000,
+      "budget_note": "Haiku 5.5 thinks before answering: with 1,000 tokens, 2,378 of 14,400 answers were cut off (4 Dec 2026), so all Haiku requests are sent again with 4,000"
     },
     {
       "tag": "gpt",

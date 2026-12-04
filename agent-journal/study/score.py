@@ -31,32 +31,38 @@ PRICES = (0.02, 0.05, 0.1, 0.2, 0.5)  # warning cost as a share of the cost of a
 
 
 def parse(text):
+    """The answer is the LAST complete JSON object in the text that has a true/false "warn" (an LLM that corrects
+    itself, e.g. writes "Wait..." and a second object, is scored on its final answer). Rule fixed on 4 Dec 2026
+    before any Sonnet or Haiku result was looked at; it changes nothing for Opus (one object per answer)."""
     if not isinstance(text, str):
         return None
-    m = re.search(r"\{.*\}", text, flags=re.S)
-    if not m:
+    dec, found, i = json.JSONDecoder(), None, text.find("{")
+    while i != -1:
+        try:
+            d, end = dec.raw_decode(text, i)
+            if isinstance(d, dict) and isinstance(d.get("warn"), bool):
+                found = d
+            i = text.find("{", end)
+        except json.JSONDecodeError:
+            i = text.find("{", i + 1)
+    if found is None:
         return None
-    try:
-        d = json.loads(m.group(0))
-    except json.JSONDecodeError:
-        return None
-    if not isinstance(d.get("warn"), bool):
-        return None
-    p = d.get("p_bad")
-    p = float(p) if isinstance(p, (int, float)) and 0 <= p <= 1 else np.nan
-    doubt = d.get("doubt_model")
-    return {"warn": int(d["warn"]), "p_bad": p, "doubt": int(doubt) if isinstance(doubt, bool) else np.nan}
+    p = found.get("p_bad")
+    p = float(p) if isinstance(p, (int, float)) and not isinstance(p, bool) and 0 <= p <= 1 else np.nan
+    doubt = found.get("doubt_model")
+    return {"warn": int(found["warn"]), "p_bad": p, "doubt": int(doubt) if isinstance(doubt, bool) else np.nan}
 
 
 def load(tag, reqs, pts):
     """Answers count only when given for the exact request text in the request file (req_hash), so answers to an
     older prompt version, such as the first pilot's, are never mixed in."""
-    from study.run import is_pilot
+    from study.run import MAX_TOKENS, is_pilot, model_max_tokens
     want = dict(zip(reqs.request_id, reqs.hash))
     rows = []
     for l in open(OUTS / tag / "calls.jsonl", encoding="utf-8"):
         c = json.loads(l)
-        if c.get("error") or c.get("req_hash") != want.get(c["request_id"]) or is_pilot(c):
+        if c.get("error") or c.get("req_hash") != want.get(c["request_id"]) or is_pilot(c) \
+                or c.get("max_tokens", MAX_TOKENS) != model_max_tokens(tag):
             continue
         rows.append({"request_id": c["request_id"], **(parse(c.get("text")) or {"warn": np.nan, "p_bad": np.nan, "doubt": np.nan}),
                      "tokens_in": c.get("tokens_in"), "tokens_out": c.get("tokens_out"), "usd": c.get("usd")})
@@ -205,13 +211,14 @@ def boot(d, pts, n=N_BOOT):
 
 def variant_check(d, pts, n=N_BOOT):
     """Prompt-wording check: the variant prompt against the main prompt's run 1, on the same points and arms."""
-    from study.run import rhash
+    from study.run import MAX_TOKENS, model_max_tokens, rhash
     want = {r["request_id"]: rhash(r) for r in map(json.loads, gzip.open(HERE / "requests" / "variant.jsonl.gz", "rt", encoding="utf-8"))}
     vrows = []
     for p in sorted(OUTS.glob("*/variant_calls.jsonl")):
         for l in open(p, encoding="utf-8"):
             c = json.loads(l)
-            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]) and not is_pilot(c):
+            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]) and not is_pilot(c) \
+                    and c.get("max_tokens", MAX_TOKENS) == model_max_tokens(p.parent.name):
                 vrows.append({"model_tag": p.parent.name, "request_id": c["request_id"], **(parse(c.get("text")) or {"warn": np.nan})})
     if not vrows:
         return None

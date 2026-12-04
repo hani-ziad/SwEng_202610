@@ -56,6 +56,14 @@ def is_pilot(c):
     return c["pilot"] if "pilot" in c else "batch" not in c
 
 
+def model_max_tokens(tag):
+    """Answer budget of one model: MAX_TOKENS unless models.json gives max_tokens (models that think first)."""
+    for m in json.loads((HERE / "models.json").read_text())["models"]:
+        if m["tag"] == tag:
+            return m.get("max_tokens", MAX_TOKENS)
+    return MAX_TOKENS
+
+
 def rhash(r):
     """Fingerprint of the exact text sent; an answer counts only for the request text it was given."""
     import hashlib
@@ -88,7 +96,7 @@ def call(m, system, user):
     """One request. Returns (text, model id reported, input tokens, output tokens)."""
     v, mid, temp = m["vendor"], m["id"], m.get("temperature")
     if v == "anthropic":
-        body = {"model": mid, "max_tokens": MAX_TOKENS, "system": system, "messages": [{"role": "user", "content": user}]}
+        body = {"model": mid, "max_tokens": m.get("max_tokens", MAX_TOKENS), "system": system, "messages": [{"role": "user", "content": user}]}
         if temp is not None:
             body["temperature"] = temp
         r = post("https://api.anthropic.com/v1/messages", {"x-api-key": key(v), "anthropic-version": "2023-06-01"}, body)
@@ -150,7 +158,8 @@ def run_batch(a, m, todo, log, spent):
         sys.exit("--batch is for the Claude models only so far; run the others without --batch.")
     state_file = log.parent / f"batches_{a.set}.json"
     state = json.loads(state_file.read_text()) if state_file.exists() else []
-    pending_ids = {cid for b in state if b["status"] != "ended" for cid in b["custom_ids"]}
+    pending_ids = {cid for b in state if b["status"] != "ended" and b.get("max_tokens", MAX_TOKENS) == m.get("max_tokens", MAX_TOKENS)
+                   for cid in b["custom_ids"]}
     send = [r for r in todo if r["request_id"] not in pending_ids]
     if send:
         rate_in, rate_out = m["usd_in"] * BATCH_DISCOUNT, m["usd_out"] * BATCH_DISCOUNT
@@ -167,13 +176,14 @@ def run_batch(a, m, todo, log, spent):
         for i in range(0, len(send), BATCH_CHUNK):
             part = send[i:i + BATCH_CHUNK]
             body = {"requests": [{"custom_id": r["request_id"], "params": {
-                "model": m["id"], "max_tokens": MAX_TOKENS, "system": r["system"],
+                "model": m["id"], "max_tokens": m.get("max_tokens", MAX_TOKENS), "system": r["system"],
                 "messages": [{"role": "user", "content": r["user"]}],
                 **({"temperature": m["temperature"]} if m.get("temperature") is not None else {})}} for r in part]}
             res = post(API, _hdr(), body, timeout=600)
             state.append({"id": res["id"], "status": res.get("processing_status", "in_progress"),
                           "submitted": datetime.now(timezone.utc).isoformat(), "custom_ids": [r["request_id"] for r in part],
                           "req_hash": {r["request_id"]: rhash(r) for r in part}, "pilot": a.pilot,
+                          "max_tokens": m.get("max_tokens", MAX_TOKENS),
                           "est_usd": round(sum(cost(r) for r in part), 2)})
             state_file.write_text(json.dumps(state, indent=1))
             print(f"Sent batch {res['id']}: {len(part)} requests, about ${state[-1]['est_usd']:.2f}", flush=True)
@@ -194,6 +204,7 @@ def run_batch(a, m, todo, log, spent):
                     for line in resp:
                         x = json.loads(line)
                         rec = {"request_id": x["custom_id"], "req_hash": b.get("req_hash", {}).get(x["custom_id"]), "pilot": b.get("pilot", False),
+                               "max_tokens": b.get("max_tokens", MAX_TOKENS),
                                "model_tag": a.model, "model_requested": m["id"], "time": b["submitted"], "batch": b["id"]}
                         res = x["result"]
                         if res["type"] == "succeeded":
@@ -251,7 +262,8 @@ def main():
     if log.exists():
         for l in open(log):
             c = json.loads(l)
-            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]) and is_pilot(c) == a.pilot:
+            if not c.get("error") and c.get("req_hash") == want.get(c["request_id"]) and is_pilot(c) == a.pilot \
+                    and c.get("max_tokens", MAX_TOKENS) == m.get("max_tokens", MAX_TOKENS):
                 done.add(c["request_id"])
             spent += c.get("usd") or 0.0
     todo = [r for r in reqs if r["request_id"] not in done]
@@ -265,7 +277,8 @@ def main():
     def one(r):
         if state["stop"]:
             return
-        rec = {"request_id": r["request_id"], "req_hash": rhash(r), "pilot": a.pilot, "model_tag": a.model, "model_requested": m["id"],
+        rec = {"request_id": r["request_id"], "req_hash": rhash(r), "pilot": a.pilot, "max_tokens": m.get("max_tokens", MAX_TOKENS),
+               "model_tag": a.model, "model_requested": m["id"],
                "time": datetime.now(timezone.utc).isoformat()}
         t0 = time.time()
         for attempt in range(6):
