@@ -1,8 +1,8 @@
 # Study 2 (two-step): plan and hypotheses
 
-Version 1. **FROZEN on 4 December 2026 (Dubai), on Hani AbuSharkh's instruction ("go"), before any study-2 call to any LLM.** Every later change goes in the log at the end with its date and reason, applies to every LLM, and every result is reported whatever it shows.
+Version 1. **FROZEN on 4 December 2026 at 20:37 (Dubai), on Hani AbuSharkh's instruction ("go"), before any study-2 call to any LLM.** Every later change goes in the log at the end with its date and reason, applies to every LLM, and every result is reported whatever it shows.
 
-Frozen state: code at commit FROZEN_COMMIT (repository SwEng_202610, folder agent-journal). SHA-256 of the uncompressed request files: step 1 `SHA_STEP1` (3,600 requests), step-2 template `SHA_STEP2` (15,600 requests).
+Frozen state: code at commit 67284af (repository SwEng_202610, folder agent-journal). SHA-256 of the uncompressed request files: step 1 `2257455d9f13df86a75c9aec22336c6022783b989c9e568c771b93c108c48ed4` (3,600 requests), step-2 template `413ad814b757bccb1ea260d9a2cb3ee947fc03edae13dff8e7abb21cfc501d83` (15,600 requests).
 
 ## Why a second study
 
