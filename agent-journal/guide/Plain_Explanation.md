@@ -52,7 +52,7 @@ Next: Hani approves the plan, gets the API keys, and runs a small pilot (160 que
 
 ## First results: the three Claude models (4 December 2026)
 
-All three answered every board (Opus, Sonnet, Haiku; about $160 in total).
+All three answered every board (Opus, Sonnet, Haiku; about $165 in total).
 
 - **They go against a wrong model often.** When the model was secretly wrong, the assistants disagreed with it far more than when it was right, at both moments, in both datasets.
 - **But much of that is their own opinion, not noticing.** Without any model, the assistant already disagrees with the wrong call 65% to 92% of the time. Shown the wrong model, it gives up some of those correct objections: Opus drops from 66% to 38% on new Red Hat sprints at the start. Haiku barely moves.
