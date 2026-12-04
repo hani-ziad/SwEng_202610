@@ -8,7 +8,7 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \begin{document}
 {\LARGE\bfseries Multi-LLM agent journal paper: work plan}\\[2pt]
-{\small Hani AbuSharkh. Saved 4 December 2026; status updated the same day. Question: when the risk model is wrong, does the AI assistant notice, and does that depend on which LLM it is?}
+{\small Hani AbuSharkh. Saved 4 December 2026; status updated the same day. Question: when the risk model is wrong, does the AI assistant notice, and does that depend on which LLM it is?\\ Two studies: study 1 (one call per board; done for the three Claude models) and study 2 (two steps in one conversation, with a mid-quality model, four wordings, a thinking check and a human baseline; frozen 4 December 2026 at 20:37, not run yet). Still to spend for everything: about \$750.}
 
 \medskip
 \renewcommand{\arraystretch}{1.35}
@@ -17,7 +17,7 @@
 \textbf{\#} & \textbf{Step} & \textbf{Who} & \textbf{Notes} & \textbf{Status (4 Dec 2026)}\\
 \midrule
 \endhead
-\rowcolor{done}1 & Write the one-page study design & Claude & Question, arms, sample size, hypotheses (DESIGN.md) & Drafted 4 Dec; Hani to approve\\
+\rowcolor{done}1 & Write the one-page study design & Claude & Question, arms, sample size, hypotheses (DESIGN.md) & Done; study 2 added\\
 \rowcolor{done}2 & Agree the design with Dr Salah & Hani & He should approve before anything is built & Done (Hani, 4 Dec)\\
 \rowcolor{done}3 & Choose the target journal & Hani & IEEE journal & Decided: IEEE; exact journal to confirm\\
 \rowcolor{you}4 & Get API keys and a budget for three or four vendors & Hani & Anthropic, OpenAI, Google and one open model. See page 2 & Anthropic done; OpenAI, Google, open model to do\\
@@ -26,7 +26,7 @@
 \rowcolor{done}7 & Add issue descriptions and comments to the boards & Claude & Titles and descriptions at the start, masked; Red Hat text pulled from public Jira. Comments need 07\_comments.sql (optional) & Done 4 Dec (without comments)\\
 \rowcolor{done}8 & Build the risk model at three quality levels & Claude & Good (AUC about 0.7 start, 0.85 halfway), weak (0.57--0.65), faulty (a third of calls wrong: flipped, swapped or shifted). AUCs from a time-ordered check & Done 4 Dec (v2)\\
 \rowcolor{done}9 & Write the run script & Claude & study/run.py: four vendors, no installs, resumable, spending cap, every call logged. Scoring, memory probe, wording and identifiability checks written and tested & Done 4 Dec (v3)\\
-\rowcolor{me}10 & Record the plan and hypotheses before any run & Claude & PREREGISTRATION.md; Hani approves it & Drafted 4 Dec; Hani to approve\\
+\rowcolor{me}10 & Record the plan and hypotheses before any run & Claude & PREREGISTRATION.md and PREREGISTRATION\_2.md & Both frozen 4 Dec\\
 \rowcolor{you}11 & Run the pilot and the full grid & Hani & One command on the laptop with his keys & Claude models done (about \$165); others to do\\
 \rowcolor{you}12 & Rate a sample of warnings, blind & Hani and two raters & Claude prepares the sheets & Claude will say when\\
 \rowcolor{me}13 & Score results, intervals and costs & Claude & From the files the runs produce & Claude models scored; rerun later\\
