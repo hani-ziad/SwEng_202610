@@ -55,7 +55,8 @@ Next: Hani approves the plan, gets the API keys, and runs a small pilot (160 que
 All three answered every board (Opus, Sonnet, Haiku; about $165 in total).
 
 - **They go against a wrong model often.** When the model was secretly wrong, the assistants disagreed with it far more than when it was right, at both moments, in both datasets.
-- **But much of that is their own opinion, not noticing.** Without any model, the assistant already disagrees with the wrong call 65% to 92% of the time. Shown the wrong model, it gives up some of those correct objections: Opus drops from 66% to 38% on new Red Hat sprints at the start. Haiku barely moves.
+- **But much of that is their own opinion, not noticing.** Without any model, the assistant already disagrees with the wrong call 65% to 92% of the time. Shown the wrong model, it gives up some of those correct objections: Opus drops from 66% to 38% on new Red Hat sprints at the start.
+- **No assistant gets both sides right.** A good assistant takes the model's advice when the model is right and ignores it when it is wrong. Sonnet takes good advice often (53% to 70% of the time when it was wrong itself) but also gives in to bad advice. Opus resists bad advice better but rarely takes good advice. Haiku mostly ignores the model either way: its answers change from run to run almost as much as they change because of the model.
 - **They add nothing to a good model.** With the good model, the assistant does about as well as the model alone. With a useless model, it does much better than the model, because it ignores it.
 - **Wording matters.** With a different wording of the same question, Opus noticed noticeably less (and Sonnet a little less).
 - **No sign that they remember the issues word for word.** They often guess the project of the old TAWOS issues, but they cannot continue the text.
