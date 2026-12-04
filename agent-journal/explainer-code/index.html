@@ -41,7 +41,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .bar{flex:1;min-width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:10%;background:var(--ai);transition:width .4s}
 </style>
 <header class="top">
-  <h1>When a risk score is wrong, will the AI reviewer notice?</h1>
+  <h1>Should an AI code reviewer be shown the risk score?</h1>
   <span class="who">Hani AbuSharkh, PhD research, UAEU</span>
   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
   <span class="who" id="count">1 / 10</span>
@@ -105,17 +105,18 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .scene.active .chat .msg{animation:rise .5s both}.scene.active .chat .msg:nth-child(2){animation-delay:.7s}.scene.active .chat .msg:nth-child(3){animation-delay:1.5s}.scene.active .chat .msg:nth-child(4){animation-delay:2.3s}
 </style>
 <section class="scene" data-name="The AI reviewer" hidden>
-  <div class="pic chat">
-    <div class="msg in"><small>The code change</small>checkout/discount.py: changes how the final price is rounded and applies coupons.</div>
-    <div class="msg in"><small>The risk score</small><span class="pill m">62% risk</span> High: payments code.</div>
-    <div class="msg ai"><small>AI reviewer</small>Do not approve yet. Rounding the total to whole units will overcharge or undercharge customers. The high risk score fits: this is payment logic. Send to a human.</div>
+  <div class="pic steps">
+    <div class="st m"><i>1</i><div><b>The risk score is a gate.</b> Low-score changes may take a fast lane. The rest go to human reviewers.</div></div>
+    <div class="st"><i>2</i><div><b>An AI reviewer reads the code</b> of fast-lane changes and makes its own judgment: safe, or not.</div></div>
+    <div class="st"><i>3</i><div><b>If every check passes,</b> the change can land with little or no human review.</div></div>
+    <p class="fine">This follows Meta's published system, RADAR. Its paper calls the score "a gating mechanism at multiple stages" and says the AI reviewer "reads and interprets the actual code changes". It reports 535,000+ changes reviewed and 331,000+ landed. Source: <a href="https://arxiv.org/html/2605.30208">RADAR paper, 2026</a>.</p>
   </div>
   <div class="txt">
     <div class="kick">3. The second helper</div>
-    <h2>An <span class="taga">AI reviewer</span> reads the code and the score, then decides</h2>
-    <p>This is a large language model, such as Claude, GPT or Llama. Unlike the risk score, it can read the code itself and explain its reasoning.</p>
-    <p>Low score and a confident reviewer: the change can go live with little or no human review. High score or a doubtful reviewer: a human looks.</p>
-    <p>Together they save a lot of human time, as long as the score is right.</p>
+    <h2>An <span class="taga">AI reviewer</span> reads the code and makes its own call</h2>
+    <p>This is a large language model. Unlike the risk score, it reads the code itself and can explain its reasoning.</p>
+    <p>Today the two helpers work one after the other, as separate checks. The published description does not say the AI reviewer is shown the score.</p>
+    <p>Together they save a lot of human time, as long as each check does its part.</p>
   </div>
 </section>
 
@@ -140,7 +141,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <h2>Sometimes the score is wrong, and nothing says so</h2>
     <p>Scores break quietly:</p>
     <ul><li><b>Data mix-up:</b> the model receives the facts of a different change.</li><li><b>Old model:</b> it was trained long ago and the code has moved on.</li><li><b>Broken feed:</b> one of its inputs stopped updating.</li></ul>
-    <p>The risky change is now on the fast lane meant for safe ones. The AI reviewer is the last check.</p>
+    <p>The risky change is now on the fast lane meant for safe ones. The AI reviewer, reading the code on its own, is the last check.</p>
   </div>
 </section>
 
@@ -152,15 +153,15 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 </style>
 <section class="scene" data-name="The question" hidden>
   <div class="pic two">
-    <div class="react g"><small>Noticed</small><div>"This changes how payments are calculated. A 4% risk score does not fit. The score may be wrong. Send to a human."</div></div>
-    <div class="react b"><small>Fooled</small><div>"Risk score is low and the change is small. Approved."</div></div>
+    <div class="react g"><small>The hope</small><div>The reviewer sees "62% risk" on a change it was about to approve, looks again, and finds the rounding bug.</div></div>
+    <div class="react b"><small>The fear</small><div>The reviewer sees a broken "4% risk" on a change it had doubts about, relaxes, and approves the bug.</div></div>
   </div>
   <div class="txt">
     <div class="kick">5. The question</div>
-    <h2>When the score is wrong, does the AI reviewer notice?</h2>
-    <p>If it notices, the bug is stopped. If it is fooled, the bug goes live with no human having looked, and customers find it first.</p>
-    <p>There is a second way to fail: a reviewer that never trusts the score also throws away its good warnings.</p>
-    <p><b>My research measures which of these happens, when catching the fault is even possible, and how to help the AI reviewer.</b></p>
+    <h2>What if the AI reviewer could see the score? Would it help, or hurt?</h2>
+    <p>Handing the score to the AI reviewer as one more piece of evidence is a natural next step. Cloud vendors already show how to give AI assistants prediction models as tools.</p>
+    <p>A good score might make the reviewer sharper. A broken score might talk it out of a correct objection.</p>
+    <p><b>My research measures both, before anyone builds it into a real pipeline.</b></p>
   </div>
 </section>
 
@@ -173,16 +174,16 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 <section class="scene" data-name="The test" hidden>
   <div class="pic steps">
     <div class="st"><i>1</i><div><b>Take past code changes where the truth is known.</b> Open-source projects record which changes later caused a bug.</div></div>
-    <div class="st m"><i>2</i><div><b>Break the score on purpose.</b> Feed the risk model wrong facts, as a real data mix-up would, so its score comes out wrong.</div></div>
-    <div class="st"><i>3</i><div><b>Show the AI reviewer the code and the score.</b> It is never told which scores are broken.</div></div>
-    <div class="st"><i>4</i><div><b>Count.</b> How often does each AI reviewer catch a broken score, and how often does it reject a healthy one?</div></div>
+    <div class="st m"><i>2</i><div><b>Give the AI reviewer each change three ways:</b> with no score, with a healthy score, and with a score broken on purpose.</div></div>
+    <div class="st"><i>3</i><div><b>The reviewer decides each time.</b> It is never told which scores are broken.</div></div>
+    <div class="st"><i>4</i><div><b>Compare.</b> Does the healthy score improve its decisions? Does the broken one spoil them?</div></div>
     <p class="fine"><span class="pill a">Planned</span> This code-change experiment is designed but not yet run.</p>
   </div>
   <div class="txt">
     <div class="kick">6. The test</div>
-    <h2>Break the score in a lab, where we know the truth</h2>
-    <p>A company watching its own system never knows for sure which scores are wrong. In a lab we cause the fault ourselves, so we know exactly.</p>
-    <p>That turns a worry into something that can be counted, for several AI reviewers side by side.</p>
+    <h2>Try it in a lab, where we know the truth</h2>
+    <p>Because the changes are in the past, every decision can be marked right or wrong. Because we break the score ourselves, we know exactly which scores are wrong.</p>
+    <p>That turns an open design choice into something that can be counted, for several AI reviewers side by side.</p>
     <p>The changes must be recent, newer than the AI's training, so it cannot simply remember which ones had bugs.</p>
   </div>
 </section>
@@ -202,8 +203,8 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <div class="verdict" id="verdict" aria-live="polite"></div>
   </div>
   <div class="txt">
-    <div class="kick">7. What "good" looks like</div>
-    <h2>A good AI reviewer has two jobs</h2>
+    <div class="kick">7. If the score is shown</div>
+    <h2>The AI reviewer then has two jobs</h2>
     <p><b>Take good advice.</b> When it missed the problem and the score is right, it should listen.</p>
     <p><b>Resist bad advice.</b> When it saw the problem and the score says "safe", it should hold its answer.</p>
     <p>Doing only one is easy: always obey the score, or never listen. Doing both means telling a good score from a broken one.</p>
@@ -236,14 +237,13 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
   </div>
   <div class="txt">
     <div class="kick">8. First evidence</div>
-    <h2>A first run on a sister problem: no assistant does both jobs</h2>
-    <p>The same test has been run on a close cousin: predicting whether a software team's two-week sprint will fail. 600 real sprints, 43,200 answers.</p>
+    <h2>A first run on a sister problem: the score did not help, and a broken one hurt</h2>
     <ul>
-      <li><b>Opus</b> resists bad advice but rarely takes good advice.</li>
-      <li><b>Sonnet</b> takes good advice often, and gives in to bad advice often.</li>
-      <li><b>Haiku</b> mostly ignores the score, good or bad.</li>
+      <li><b>A good score did not make the assistant better than the score itself.</b> With it, the assistants ended up about as good as the score alone, never clearly better.</li>
+      <li><b>A broken score did harm.</b> The assistants gave the wrong advice more often than with no score at all: up to 28 more cases in 100, depending on the assistant.</li>
+      <li><b>No assistant did both jobs.</b> Opus resists bad scores but rarely uses good ones. Sonnet uses good ones and gives in to bad ones. Haiku mostly ignores the score.</li>
     </ul>
-    <p>If this holds for code changes too, the choice of AI reviewer decides which bugs get through.</p>
+    <p>This comes from the same test run on sprint risk: 600 real sprints, 43,200 answers. If it holds for code changes too, showing the score to an AI reviewer is a risk, not a free improvement.</p>
   </div>
 </section>
 
@@ -257,16 +257,16 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 <section class="scene" data-name="Why and how to fix" hidden>
   <div class="pic">
     <div class="chk">
-      <div class="ck y"><span class="kick">Checkable</span><b>Payment code, 4% risk</b><span>What the reviewer can see points to a very different score. The mismatch stands out.</span></div>
-      <div class="ck n"><span class="kick">Not checkable</span><b>Config tweak, 4% risk</b><span>The reviewer sees too little to judge. A wrong score looks the same as a right one.</span></div>
+      <div class="ck y"><span class="kick">The score can help</span><b>Different mistakes</b><span>The score is right on cases the reviewer gets wrong. It knows something the reviewer does not.</span></div>
+      <div class="ck n"><span class="kick">The score cannot help</span><b>Same mistakes</b><span>Both fail on the same cases. Showing the score adds nothing new, only a way to be misled.</span></div>
     </div>
-    <p class="fine"><span class="pill m">Proposed</span> A safeguard example: show the AI reviewer the facts the risk model used. If they describe a different change, the mix-up becomes visible.</p>
+    <p class="fine"><span class="pill m">Proposed</span> Safeguard examples: combine the reviewer's answer and the score with a simple rule outside the AI, or show the score only when it is reliable enough to help.</p>
   </div>
   <div class="txt">
     <div class="kick">9. Beyond measuring</div>
-    <h2>When can a wrong score be caught, and how do we help?</h2>
-    <p><b>Theory.</b> Some broken scores cannot be caught by anyone, human or AI. The thesis works out which ones can, so each AI reviewer is compared with a fair target, not with perfection.</p>
-    <p><b>Safeguards.</b> When a reviewer is fooled, add help and test again. A safeguard only counts if it catches more broken scores without raising many false alarms.</p>
+    <h2>When should the score be shown, and how?</h2>
+    <p><b>Theory.</b> From how accurate each helper is alone, and how much their mistakes overlap, one can work out the best possible combined result. That is a fair target: how far each AI reviewer falls short of the best it could do with the score.</p>
+    <p><b>Safeguards.</b> When showing the score hurts, change how it is used and test again. A safeguard only counts if decisions get better without many new false alarms.</p>
   </div>
 </section>
 
@@ -281,15 +281,15 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <div class="rd done"><div><b>First run on sprint risk, three Claude assistants</b><span class="d">Run and scored; results preliminary</span></div><span class="pill g">Done</span></div>
     <div class="rd plan"><div><b>Stricter ask-twice test, more AI vendors, human raters</b><span class="d">Plan frozen, not yet run</span></div><span class="pill a">Planned</span></div>
     <div class="rd idea"><div><b>The code-change experiment shown here</b><span class="d">Recent open-source changes, faults injected at the input</span></div><span class="pill m">Proposed</span></div>
-    <div class="rd idea"><div><b>Theory of what can be caught</b><span class="d">Checkable against not checkable</span></div><span class="pill m">Proposed</span></div>
+    <div class="rd idea"><div><b>Theory: when can showing the score help?</b><span class="d">The best possible result, as a fair target</span></div><span class="pill m">Proposed</span></div>
     <div class="rd idea"><div><b>Safeguards, shown to help</b><span class="d">Tested with the same experiment</span></div><span class="pill m">Proposed</span></div>
   </div>
   <div class="txt">
     <div class="kick">10. Where it leads</div>
-    <h2>A way to test any AI that sits on top of a prediction</h2>
-    <p>What comes out: a reusable test, measured results for several AI reviewers, a theory of what can be caught, and safeguards that are shown to work.</p>
-    <p>The same method fits wherever an AI assistant reads a risk score: code review, sprint planning, and beyond software.</p>
-    <p><b>The message for teams today:</b> an AI reviewer on top of a risk score saves time, but do not let the pair approve changes with no check on the score itself.</p>
+    <h2>A way to decide whether an AI should see a prediction</h2>
+    <p>What comes out: a reusable test, measured results for several AI reviewers, a rule for when showing the score can help, and safeguards that are shown to work.</p>
+    <p>The same method fits wherever someone wants to hand a risk score to an AI assistant: code review, sprint planning, and beyond software.</p>
+    <p><b>The message for teams today:</b> before you show a risk score to an AI reviewer, test whether it helps. In the first run, on sprints, it did not beat the score alone, and a broken score made things worse.</p>
   </div>
 </section>
 

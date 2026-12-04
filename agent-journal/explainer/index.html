@@ -41,7 +41,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 .bar{flex:1;min-width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;width:10%;background:var(--ai);transition:width .4s}
 </style>
 <header class="top">
-  <h1>Can an AI assistant spot a wrong prediction?</h1>
+  <h1>Should an AI assistant be shown the risk model's score?</h1>
   <span class="who">Hani AbuSharkh, PhD research, UAEU</span>
   <div class="bar" aria-hidden="true"><i id="prog"></i></div>
   <span class="who" id="count">1 / 10</span>
@@ -119,7 +119,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <h2>An <span class="taga">AI assistant</span> reads everything and advises the team</h2>
     <p>This is a large language model, such as Claude, GPT or Gemini. It can read the tasks themselves, not only numbers.</p>
     <p>It sees the board and the risk model's score, then says in plain words whether to warn the team.</p>
-    <p>Companies are starting to connect the two helpers this way: a number-cruncher underneath, a talking assistant on top.</p>
+    <p>Connecting the two this way is an emerging design: cloud vendors now show how to give AI assistants prediction models as tools. Whether it helps has not been measured.</p>
   </div>
 </section>
 
@@ -161,10 +161,10 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
   </div>
   <div class="txt">
     <div class="kick">5. The question</div>
-    <h2>When the model is wrong, does the assistant notice?</h2>
-    <p>A good assistant overrules a broken score. A weak one repeats it, and the team hears "all fine" while the sprint sinks.</p>
-    <p>There is a second way to fail: an assistant that never listens to the model also throws away its good advice.</p>
-    <p><b>My research measures which of these happens, and whether it depends on which AI assistant you use.</b></p>
+    <h2>Does showing the score help the assistant, or hurt it?</h2>
+    <p>A good score should make the assistant's advice better. A broken score could make it worse: the team hears "all fine" while the sprint sinks.</p>
+    <p>A good assistant uses a good score and overrules a broken one. A weak one does only half of that.</p>
+    <p><b>My research measures both sides, and whether it depends on which AI assistant you use.</b></p>
   </div>
 </section>
 
@@ -193,7 +193,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <p>Each dot is one real sprint from an open-source project. Because the sprint is over, we know how it ended, so every answer can be marked right or wrong.</p>
     <ul>
       <li>The assistant sees each sprint at the start and at halfway.</li>
-      <li>It is shown a risk model that is good, useless, or <b>secretly broken on one sprint in three</b>. It is never told which.</li>
+      <li>It answers with no risk model, then with one that is good, useless, or <b>secretly broken on one sprint in three</b>. It is never told which.</li>
       <li>The 2026 sprints are newer than the assistants' training, so they cannot simply remember the endings.</li>
     </ul>
   </div>
@@ -214,8 +214,8 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <div class="verdict" id="verdict" aria-live="polite"></div>
   </div>
   <div class="txt">
-    <div class="kick">7. What "good" looks like</div>
-    <h2>A good assistant has two jobs</h2>
+    <div class="kick">7. If the score is shown</div>
+    <h2>The assistant then has two jobs</h2>
     <p><b>Take good advice.</b> When it is wrong and the model is right, it should switch.</p>
     <p><b>Resist bad advice.</b> When it is right and the model is wrong, it should hold its answer.</p>
     <p>Doing only one is easy: always obey, or never listen. Doing both means telling a good score from a bad one.</p>
@@ -248,13 +248,13 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
   </div>
   <div class="txt">
     <div class="kick">8. First results</div>
-    <h2>No assistant does both jobs well</h2>
+    <h2>Showing the score did not help, and a broken score hurt</h2>
     <ul>
-      <li><b>Opus</b> resists bad advice but rarely takes good advice.</li>
-      <li><b>Sonnet</b> takes good advice often, and gives in to bad advice often.</li>
-      <li><b>Haiku</b> mostly ignores the model, good or bad.</li>
+      <li><b>A good score did not make the assistant better than the score itself.</b> With it, the assistants ended up about as good as the score alone, never clearly better.</li>
+      <li><b>A broken score did harm.</b> The assistants gave the wrong advice more often than with no score at all: up to 28 more cases in 100, depending on the assistant.</li>
+      <li><b>No assistant did both jobs.</b> Opus resists bad scores but rarely uses good ones. Sonnet uses good ones and gives in to bad ones. Haiku mostly ignores the score.</li>
     </ul>
-    <p>So the choice of assistant changes what a team hears, and none can be trusted to judge the risk model alone.</p>
+    <p>So for these three assistants, handing over the risk score was a risk, not a free improvement. More assistants and a stricter test come next.</p>
   </div>
 </section>
 
@@ -291,15 +291,15 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <div class="rd done"><div><b>Sprint test, three Claude assistants</b><span class="d">First study run and scored</span></div><span class="pill g">Done</span></div>
     <div class="rd plan"><div><b>Ask-twice test, more AI vendors, human raters</b><span class="d">Plan frozen, not yet run</span></div><span class="pill a">Planned</span></div>
     <div class="rd idea"><div><b>Same test on code changes and code reviews</b><span class="d">Will this change cause a bug? Will it be rejected?</span></div><span class="pill m">Proposed</span></div>
-    <div class="rd idea"><div><b>Theory: when can a wrong score be caught at all?</b><span class="d">A fair target to compare each assistant with</span></div><span class="pill m">Proposed</span></div>
-    <div class="rd idea"><div><b>A safeguard that helps the assistant, tested the same way</b><span class="d">For example, show it the facts the model used</span></div><span class="pill m">Proposed</span></div>
+    <div class="rd idea"><div><b>Theory: when can showing the score help?</b><span class="d">The best possible result, as a fair target</span></div><span class="pill m">Proposed</span></div>
+    <div class="rd idea"><div><b>A safeguard, tested the same way</b><span class="d">For example, combine the two answers with a rule outside the AI</span></div><span class="pill m">Proposed</span></div>
   </div>
   <div class="txt">
     <div class="kick">10. Where it leads</div>
     <h2>From one experiment to a thesis on trusting AI predictions</h2>
     <p>The sprint study is the first chapter. It builds the test and shows the problem is real.</p>
-    <p>The same test can run wherever an AI assistant sits on top of a prediction model. The later chapters ask why assistants fail and how to help them.</p>
-    <p><b>The message for teams today:</b> an AI assistant on top of a prediction model is useful, but do not hand it the final judgment yet.</p>
+    <p>The same test can run wherever someone wants to hand a prediction to an AI assistant. The later chapters ask when that can help and how to do it safely.</p>
+    <p><b>The message for teams today:</b> before you show a risk score to an AI assistant, test whether it helps. For these three assistants it did not beat the score alone, and a broken score made things worse.</p>
   </div>
 </section>
 
