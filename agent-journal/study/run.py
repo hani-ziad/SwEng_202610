@@ -16,6 +16,7 @@ Models are listed in study/models.json (tag, vendor, exact model id, temperature
     python -m study.run --model opus --set s2a --batch   study 2, step 1 (3,600 calls); then python -m study.step2 --model opus
     python -m study.run --model opus --set s2b --batch   study 2, step 2 (15,600 calls, each continues the LLM's own step-1 answer)
     python -m study.run --model opus_alt --set s2a --sub --batch   thinking check (then step2 and --set s2b --sub)
+    python -m study.run --model open --set s2a --w1               study 2 slim scope: main grid only (then step2 and --set s2b --w1)
     python -m study.run --model sonnet --batch --key-env FRIEND_ANTHROPIC_KEY   use a key from another account
     python -m study.run --model opus --max-usd 40        stop when the estimated spend passes 40 dollars
     python -m study.run --model opus --batch --max-usd 95   Claude batch mode: half price, answers within 24 hours;
@@ -251,6 +252,7 @@ def main():
     ap.add_argument("--set", choices=sorted(SETS), default="main")
     ap.add_argument("--sub", action="store_true", help="study 2 thinking check: only wording W1, run 1, the 100 sprints "
                                                        "per dataset of the wording check, arms C, G_good, G_faulty")
+    ap.add_argument("--w1", action="store_true", help="study 2 slim scope (5 Dec 2026): only the main grid, wording W1")
     ap.add_argument("--batch", action="store_true", help="Claude only: half price, answers within 24 hours")
     ap.add_argument("--key-env", help="read the API key from this environment variable instead, e.g. a key made in "
                                       "a friend's account that you were added to")
@@ -276,6 +278,10 @@ def main():
     if a.sub:
         reqs = [r for r in reqs if r.get("sub") and r.get("wording") == "W1" and r["run"] == 1
                 and r["arm"] in ("A1", "C", "G_good", "G_faulty")]
+    if a.w1:
+        if a.set not in ("s2a", "s2b"):
+            sys.exit("--w1 is for study 2 only (--set s2a or s2b).")
+        reqs = [r for r in reqs if r.get("wording") == "W1"]
     if a.pilot and a.set in ("s2a", "s2b"):
         keep = set()
         for ds in sorted({r["dataset"] for r in reqs}):

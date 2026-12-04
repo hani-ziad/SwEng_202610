@@ -74,3 +74,19 @@ Measured in the Opus pilot (4 Dec 2026): about 1,740 input tokens per TAWOS call
 ## Study 2 (two-step), added 4 December 2026 after study 1's Claude results
 
 Same sprints and boards. Step 1: the board alone (a1). Step 2, same conversation: the LLM's own answer, then either "look again" (control) or a model's call at one of four levels (good, mid, weak, faulty), and a second answer (a2). Mid = the good model with random error, AUC halfway between 0.5 and the good model's. Main grid: one wording, two runs. Wording check: three more wordings on 100 sprints per dataset. Thinking check: the same 100 sprints with the LLM's other thinking setting. Primary tests per LLM, pooled: uptake of right calls, over-reliance on wrong calls, dose (good against weak), noticing (faulted against untouched points), each against the control floor where it applies. Human baseline: two raters, 60 boards. Full plan: `PREREGISTRATION_2.md`.
+
+## Slim plan, 5 December 2026
+
+This paper is now chapter 1, the pilot, of the thesis "Who Checks the AI Approver? Measuring and Bounding the Errors of AI Code Approval for Agent-Written Changes" (folder `../who-checks-the-ai-approver`). It answers the question the thesis builds on: when an LLM is shown a risk model's score, does that help or hurt its decision, and does it notice when the score is broken? The scope is cut so the paper can be finished early and cheaply. All cuts were made before any affected answer existed, and they are logged in both preregistrations.
+
+| Part | Decision |
+|---|---|
+| Study 1, Opus, Sonnet, Haiku | Done (14,400 answers each) |
+| Study 1, Gemini | To run (about $85 to $105, or research credits) |
+| Study 1, one open model on OpenRouter | To run (about $15) |
+| Study 1, GPT | Only if research credits come through |
+| Study 1, human rating of warnings | Dropped; stated as a limit |
+| Study 2, main grid (W1, two runs) | Open model: the clean, confirmatory LLM (about $17). Haiku: follow-up through the API (about $4). Sonnet and Opus: follow-ups only on the Max plan through Claude Code, if a 10-call check passes |
+| Study 2, wording check, thinking check, human baseline | Dropped; future work |
+
+Paid total still to spend: about $120 to $140, plus GPT only with credits. Title of the paper stays multi-LLM only if at least Gemini and the open model are in; otherwise it is retitled as a Claude-only study.

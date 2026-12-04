@@ -72,6 +72,17 @@ Run `data_export/07_comments.sql` in MySQL Workbench, copy `agent_sample_comment
 5. Thinking check: put the other thinking setting in the `opus_alt` entry of `study/models.json` (`"extra"`, and the real model id), then the same three commands with `--model opus_alt` and `--sub`.
 6. Scoring: `python -m study.score2` writes `study/results/s2_summary.csv` (every rate), `s2_hypotheses.csv` (P1 to P4 and the secondary tests with intervals) and `s2_parse.csv`. `python -m study.score2 --selftest` runs the same code on made-up answers.
 
-## Thesis context (5 December 2026)
+## 8. Slim plan (5 December 2026)
 
-Nothing to rebuild changed. This study became the pilot of the restructured thesis (time, selection, guarantee). The search steps for that plan are in the project guide `claude/phd-proposal-v3/guide/HOW_TO_REDO.md`, section 6.
+This study is now chapter 1, the pilot, of the thesis in `../who-checks-the-ai-approver`. What still has to be run, in order:
+
+1. **Keys.** Set `STUDY_GEMINI_KEY` and `STUDY_OPENROUTER_KEY` on the laptop (never in a chat). In `study/models.json`, replace the `CONFIRM` ids for `gemini` and `open` with the ids that `python -m study.run --list google` and `--list openrouter` print, and write each model's training cut-off.
+2. **Study 1 for Gemini and the open model.** Per model, run the pilot (`--pilot`), then the grid, the wording check (`--set variant`) and the probe (`--set probe`), then `python -m study.score`.
+3. **Study 2, main grid only.** For the open model and Haiku, run `python -m study.run --model open --set s2a --w1`, then `python -m study.step2 --model open`, then `python -m study.run --model open --set s2b --w1`. Run the pilot first, with `--pilot` added to each of the three commands. Then run `python -m study.score2`; it skips the wording and thinking checks when their answers are missing.
+4. **Sonnet and Opus on the Max plan (only if the check passes).** Send 10 study 2 requests through Claude Code. Check three things: the system prompt is the study's own, no tools are used, and step 2 continues the real step-1 conversation. If all three hold, run the W1 main grid that way and log `harness = claude-code`. Otherwise, leave both models out of study 2 and say so in the paper.
+5. **Not run (dropped 5 Dec):**
+   - human rating;
+   - study 2's wording check, thinking check and human baseline;
+   - GPT, unless research credits come through.
+
+All cuts are logged in `PREREGISTRATION.md` and `PREREGISTRATION_2.md`.

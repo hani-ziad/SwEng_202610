@@ -76,10 +76,13 @@ The four main questions: does it take good advice, does bad advice talk it out o
 
 ## Where this fits in the thesis (5 December 2026)
 
-This study is now the pilot of the thesis workstream "Who Checks the AI Approver? Measuring and Bounding the Errors of AI Code Approval for Agent-Written Changes" (folder `who-checks-the-ai-approver`). The thesis asks whether an AI agent can be trusted to approve code that other AI agents wrote. Three journal papers follow:
+This study is now the first chapter, the pilot, of the thesis "Who Checks the AI Approver?". That thesis asks whether an AI can be trusted to approve code that other AI agents wrote. This study answers the question that comes first: when an AI is shown a risk score, does the score help it or lead it astray, and does it notice when the score is broken?
 
-- **Time:** a live test on new code changes, so the AI cannot have seen the answers.
-- **Selection:** fixing the problem that outcomes are known only for code humans accepted.
-- **Guarantee:** an approval rule that keeps wrong approvals under a set limit.
+To finish it sooner and cheaper, the plan was cut on 5 December, before any of the affected answers existed:
 
-The sprint study answers the first question those papers build on: does showing a risk score to an AI help or hurt its decision? The full plan and literature review are at https://claude.ai/artifact/D1AEB4rb1fZHamXjWbVumV.
+- **Two non-Claude models added.** Google's Gemini and one open model join the three Claude models, so the paper is really multi-LLM. GPT joins only if free research credits arrive.
+- **The second study is smaller.** It runs only its main version. The open model is the clean test; Haiku, and Sonnet and Opus if they can run on the Max plan, are follow-ups.
+- **People are no longer involved.** The human raters and the extra wording and thinking checks are dropped, and the paper says so.
+- **Cost.** About $120 to $140 still to spend.
+
+An animated walk-through of the study is in `explainer/index.html`. The full plan and literature review are at https://claude.ai/artifact/D1AEB4rb1fZHamXjWbVumV.
